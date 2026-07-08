@@ -19,6 +19,8 @@ This file tracks all implemented widget documentation entries.
 | Widget | Route | Directory | Status |
 |---|---|---|---|
 | Text | `/widget/text` | `lib/features/text_docs/` | Done |
+| Icon | `/widget/icon` | `lib/features/icon_docs/` | Done |
+| Card | `/widget/card` | `lib/features/card_docs/` | Done |
 
 ### Navigation
 _No widgets implemented yet._
@@ -30,6 +32,6 @@ _No widgets implemented yet._
 These widgets are candidates for future implementation via `/new-widget`:
 - Layout: Row, Column, Stack, Padding, Center, SizedBox, Wrap, Expanded, Flexible
 - Input: TextField, Checkbox, Switch, Slider, DropdownButton, FloatingActionButton
-- Display: Icon, Image, Card, ListTile, Chip, Divider, CircleAvatar, Badge
+- Display: Image, ListTile, Chip, Divider, CircleAvatar, Badge
 - Navigation: AppBar, BottomNavigationBar, Drawer, TabBar, NavigationRail
 - Feedback: SnackBar, Dialog, CircularProgressIndicator, LinearProgressIndicator, Tooltip

@@ -13,6 +13,30 @@ import '../text_docs/bloc/text_bloc.dart';
 import '../text_docs/text_preview.dart';
 import '../text_docs/text_properties.dart';
 import '../text_docs/text_code.dart';
+import '../switch_docs/bloc/switch_bloc.dart';
+import '../switch_docs/switch_preview.dart';
+import '../switch_docs/switch_properties.dart';
+import '../switch_docs/switch_code.dart';
+import '../slider_docs/bloc/slider_bloc.dart';
+import '../slider_docs/slider_preview.dart';
+import '../slider_docs/slider_properties.dart';
+import '../slider_docs/slider_code.dart';
+import '../icon_docs/bloc/icon_bloc.dart';
+import '../icon_docs/icon_preview.dart';
+import '../icon_docs/icon_properties.dart';
+import '../icon_docs/icon_code.dart';
+import '../card_docs/bloc/card_bloc.dart';
+import '../card_docs/card_preview.dart';
+import '../card_docs/card_properties.dart';
+import '../card_docs/card_code.dart';
+import '../padding_docs/bloc/padding_bloc.dart';
+import '../padding_docs/padding_preview.dart';
+import '../padding_docs/padding_properties.dart';
+import '../padding_docs/padding_code.dart';
+import '../row_docs/bloc/row_bloc.dart';
+import '../row_docs/row_preview.dart';
+import '../row_docs/row_properties.dart';
+import '../row_docs/row_code.dart';
 
 final List<WidgetEntry> widgetCatalog = [
   WidgetEntry(
@@ -27,22 +51,7 @@ final List<WidgetEntry> widgetCatalog = [
     generateCode: (bloc) => ContainerCodeGenerator.generate(
       (bloc as ContainerConfigBloc).state,
     ),
-    documentation: '''
-# Container
-
-A convenience widget that combines common painting, positioning, and sizing widgets.
-
-## Description
-A `Container` surrounds the child with padding and then applies additional constraints to the padded extent. It can also apply decorations (like backgrounds, borders, or rounded corners) or transform it in 3D space.
-
-## Key Properties
-* **width & height**: Controls the sizing constraints.
-* **color**: Background color of the container. If decoration is used, color must be defined inside it instead.
-* **padding**: Empty space inside the container borders.
-* **margin**: Empty space outside the container borders.
-* **alignment**: Aligns the child within the container.
-* **borderRadius**: Rounds the corners of the container (requires decoration).
-''',
+    documentation: 'assets/docs/container.md',
   ),
   WidgetEntry(
     name: 'Button',
@@ -56,23 +65,7 @@ A `Container` surrounds the child with padding and then applies additional const
     generateCode: (bloc) => ButtonCodeGenerator.generate(
       (bloc as ButtonConfigBloc).state,
     ),
-    documentation: '''
-# Button
-
-Material Design buttons let users take actions and make choices with a single tap.
-
-## Description
-This interactive explorer showcases three main types of Material Design buttons:
-* **ElevatedButton**: High-emphasis buttons with drop shadows, best used for primary actions.
-* **OutlinedButton**: Medium-emphasis buttons with borders, best used for secondary actions.
-* **TextButton**: Low-emphasis buttons without borders or shadows, best used for tertiary actions.
-
-## Key Properties
-* **buttonType**: Switches the button style between Elevated, Outlined, and Text.
-* **isEnabled**: If false, disables the button (onPressed is set to null).
-* **hasIcon**: Toggle to show an icon next to the text label.
-* **backgroundColor & foregroundColor**: Customizes the button style scheme.
-''',
+    documentation: 'assets/docs/button.md',
   ),
   WidgetEntry(
     name: 'Text',
@@ -86,21 +79,90 @@ This interactive explorer showcases three main types of Material Design buttons:
     generateCode: (bloc) => TextCodeGenerator.generate(
       (bloc as TextConfigBloc).state,
     ),
-    documentation: '''
-# Text
-
-The `Text` widget displays a string of text with a single style.
-
-## Description
-A run of text with single-style. The string might break across multiple lines or might all be displayed on the same line depending on the layout constraints. The style parameter is optional; if omitted, the text inherits style values from its parent DefaultTextStyle.
-
-## Key Properties
-* **fontSize**: Sizing of the font in logical pixels.
-* **fontWeight**: Thickness of the glyphs (w100 to w900).
-* **color**: Foreground text paint color.
-* **textAlign**: Alignment of text horizontally.
-* **overflow**: Controls handling of overflowing text (clip, ellipsis, fade).
-* **decoration**: Applies underlines, line-throughs, or strike-through lines.
-''',
+    documentation: 'assets/docs/text.md',
+  ),
+  WidgetEntry(
+    name: 'Switch',
+    description: 'A Material Design selection control that allows users to toggle a setting on or off.',
+    category: WidgetCategory.input,
+    routeName: 'switch',
+    icon: Icons.toggle_on,
+    createBloc: () => SwitchConfigBloc(),
+    buildPreview: () => const SwitchPreview(),
+    buildProperties: () => const SwitchProperties(),
+    generateCode: (bloc) => SwitchCodeGenerator.generate(
+      (bloc as SwitchConfigBloc).state,
+    ),
+    documentation: 'assets/docs/switch.md',
+  ),
+  WidgetEntry(
+    name: 'Slider',
+    description: 'A Material Design control for selecting a single value from a range of values.',
+    category: WidgetCategory.input,
+    routeName: 'slider',
+    icon: Icons.linear_scale,
+    createBloc: () => SliderConfigBloc(),
+    buildPreview: () => const SliderPreview(),
+    buildProperties: () => const SliderProperties(),
+    generateCode: (bloc) => SliderCodeGenerator.generate(
+      (bloc as SliderConfigBloc).state,
+    ),
+    documentation: 'assets/docs/slider.md',
+  ),
+  WidgetEntry(
+    name: 'Icon',
+    description: 'A graphical icon helper widget.',
+    category: WidgetCategory.display,
+    routeName: 'icon',
+    icon: Icons.star,
+    createBloc: () => IconConfigBloc(),
+    buildPreview: () => const IconPreview(),
+    buildProperties: () => const IconProperties(),
+    generateCode: (bloc) => IconCodeGenerator.generate(
+      (bloc as IconConfigBloc).state,
+    ),
+    documentation: 'assets/docs/icon.md',
+  ),
+  WidgetEntry(
+    name: 'Card',
+    description: 'A Material Design card with slightly rounded corners and an elevation shadow.',
+    category: WidgetCategory.display,
+    routeName: 'card',
+    icon: Icons.credit_card,
+    createBloc: () => CardConfigBloc(),
+    buildPreview: () => const CardPreview(),
+    buildProperties: () => const CardProperties(),
+    generateCode: (bloc) => CardCodeGenerator.generate(
+      (bloc as CardConfigBloc).state,
+    ),
+    documentation: 'assets/docs/card.md',
+  ),
+  WidgetEntry(
+    name: 'Padding',
+    description: 'A widget that insets its child by the given padding.',
+    category: WidgetCategory.layout,
+    routeName: 'padding',
+    icon: Icons.space_bar,
+    createBloc: () => PaddingConfigBloc(),
+    buildPreview: () => const PaddingPreview(),
+    buildProperties: () => const PaddingProperties(),
+    generateCode: (bloc) => PaddingCodeGenerator.generate(
+      (bloc as PaddingConfigBloc).state,
+    ),
+    documentation: 'assets/docs/padding.md',
+  ),
+  WidgetEntry(
+    name: 'Row',
+    description: 'A widget that displays its children in a horizontal array.',
+    category: WidgetCategory.layout,
+    routeName: 'row',
+    icon: Icons.view_column,
+    createBloc: () => RowConfigBloc(),
+    buildPreview: () => const RowPreview(),
+    buildProperties: () => const RowProperties(),
+    generateCode: (bloc) => RowCodeGenerator.generate(
+      (bloc as RowConfigBloc).state,
+    ),
+    documentation: 'assets/docs/row.md',
   ),
 ];

@@ -297,12 +297,37 @@ class _CatalogShellState extends State<CatalogShell> {
                 ),
                 const Divider(height: 1),
                 Expanded(
-                  child: Markdown(
-                    data: entry.documentation,
-                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
-                      p: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
-                    ),
-                  ),
+                  child: entry.documentation.startsWith('assets/')
+                      ? FutureBuilder<String>(
+                          future: DefaultAssetBundle.of(context).loadString(entry.documentation),
+                          builder: (context, snapshot) {
+                            if (snapshot.connectionState == ConnectionState.waiting) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            }
+                            if (snapshot.hasError) {
+                              return Center(
+                                child: Text(
+                                  'Error loading documentation: ${snapshot.error}',
+                                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                                ),
+                              );
+                            }
+                            return Markdown(
+                              data: snapshot.data ?? '',
+                              styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+                                p: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
+                              ),
+                            );
+                          },
+                        )
+                      : Markdown(
+                          data: entry.documentation,
+                          styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+                            p: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
+                          ),
+                        ),
                 ),
               ],
             ),
