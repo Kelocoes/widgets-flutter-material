@@ -190,3 +190,14 @@ Manual checks:
 7. Generated code reflects current properties with beautiful Monokai dark styling
 8. Copy button works
 9. Reset button restores defaults
+
+---
+
+## Step 10: Implement Automated Tests
+
+Every new widget entry must be accompanied by automated verification test cases:
+1. Open `test/widget_test.dart`.
+2. Add a `testWidgets` assertion block under the **Smoke and Integration** group to check that the newly registered widget displays in the list options.
+3. Add a `testWidgets` assertion block under the **BLoC State Management** group to verify the default state, copyWith transformations, property update events, and resetting parameters to defaults.
+4. Execute `flutter test` to ensure zero compilation or assertion regressions occur.
+
