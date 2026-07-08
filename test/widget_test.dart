@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_design/app/app.dart';
-import 'package:flutter_design/features/catalog/widget_catalog.dart';
 import 'package:flutter_design/shared/widgets/sidebar/navigation_panel.dart';
 import 'package:flutter_design/features/container_docs/bloc/container_bloc.dart';
-import 'package:flutter_design/features/container_docs/bloc/container_state.dart';
 import 'package:flutter_design/features/container_docs/bloc/container_event.dart';
 import 'package:flutter_design/features/button_docs/bloc/button_bloc.dart';
 import 'package:flutter_design/features/button_docs/bloc/button_state.dart';

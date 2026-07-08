@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/constants/widget_categories.dart';
 import '../../core/models/widget_entry.dart';
 import '../container_docs/bloc/container_bloc.dart';
@@ -52,6 +53,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as ContainerConfigBloc).state,
     ),
     documentation: 'assets/docs/container.md',
+    buildProvider: (bloc, child) => BlocProvider<ContainerConfigBloc>.value(
+      value: bloc as ContainerConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Button',
@@ -66,6 +71,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as ButtonConfigBloc).state,
     ),
     documentation: 'assets/docs/button.md',
+    buildProvider: (bloc, child) => BlocProvider<ButtonConfigBloc>.value(
+      value: bloc as ButtonConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Text',
@@ -80,6 +89,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as TextConfigBloc).state,
     ),
     documentation: 'assets/docs/text.md',
+    buildProvider: (bloc, child) => BlocProvider<TextConfigBloc>.value(
+      value: bloc as TextConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Switch',
@@ -94,6 +107,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as SwitchConfigBloc).state,
     ),
     documentation: 'assets/docs/switch.md',
+    buildProvider: (bloc, child) => BlocProvider<SwitchConfigBloc>.value(
+      value: bloc as SwitchConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Slider',
@@ -108,6 +125,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as SliderConfigBloc).state,
     ),
     documentation: 'assets/docs/slider.md',
+    buildProvider: (bloc, child) => BlocProvider<SliderConfigBloc>.value(
+      value: bloc as SliderConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Icon',
@@ -122,6 +143,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as IconConfigBloc).state,
     ),
     documentation: 'assets/docs/icon.md',
+    buildProvider: (bloc, child) => BlocProvider<IconConfigBloc>.value(
+      value: bloc as IconConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Card',
@@ -136,6 +161,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as CardConfigBloc).state,
     ),
     documentation: 'assets/docs/card.md',
+    buildProvider: (bloc, child) => BlocProvider<CardConfigBloc>.value(
+      value: bloc as CardConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Padding',
@@ -150,6 +179,10 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as PaddingConfigBloc).state,
     ),
     documentation: 'assets/docs/padding.md',
+    buildProvider: (bloc, child) => BlocProvider<PaddingConfigBloc>.value(
+      value: bloc as PaddingConfigBloc,
+      child: child,
+    ),
   ),
   WidgetEntry(
     name: 'Row',
@@ -164,5 +197,9 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as RowConfigBloc).state,
     ),
     documentation: 'assets/docs/row.md',
+    buildProvider: (bloc, child) => BlocProvider<RowConfigBloc>.value(
+      value: bloc as RowConfigBloc,
+      child: child,
+    ),
   ),
 ];

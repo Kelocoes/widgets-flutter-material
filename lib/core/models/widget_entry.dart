@@ -12,8 +12,8 @@ class WidgetEntry {
   final Widget Function() buildPreview;
   final Widget Function() buildProperties;
   final String Function(Bloc bloc) generateCode;
-
   final String documentation;
+  final Widget Function(Bloc bloc, Widget child) buildProvider;
 
   const WidgetEntry({
     required this.name,
@@ -26,5 +26,6 @@ class WidgetEntry {
     required this.buildProperties,
     required this.generateCode,
     required this.documentation,
+    required this.buildProvider,
   });
 }
