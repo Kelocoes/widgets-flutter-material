@@ -12,6 +12,18 @@ import '../button_docs/bloc/button_bloc.dart';
 import '../button_docs/bloc/button_state.dart';
 import '../text_docs/bloc/text_bloc.dart';
 import '../text_docs/bloc/text_state.dart';
+import '../switch_docs/bloc/switch_bloc.dart';
+import '../switch_docs/bloc/switch_state.dart';
+import '../slider_docs/bloc/slider_bloc.dart';
+import '../slider_docs/bloc/slider_state.dart';
+import '../icon_docs/bloc/icon_bloc.dart';
+import '../icon_docs/bloc/icon_state.dart';
+import '../card_docs/bloc/card_bloc.dart';
+import '../card_docs/bloc/card_state.dart';
+import '../padding_docs/bloc/padding_bloc.dart';
+import '../padding_docs/bloc/padding_state.dart';
+import '../row_docs/bloc/row_bloc.dart';
+import '../row_docs/bloc/row_state.dart';
 import 'widget_catalog.dart';
 
 class CatalogShell extends StatefulWidget {
@@ -91,6 +103,36 @@ class _CatalogShellState extends State<CatalogShell> {
       } else if (entry.name == 'Text') {
         return BlocProvider<TextConfigBloc>.value(
           value: _activeBloc as TextConfigBloc,
+          child: child,
+        );
+      } else if (entry.name == 'Switch') {
+        return BlocProvider<SwitchConfigBloc>.value(
+          value: _activeBloc as SwitchConfigBloc,
+          child: child,
+        );
+      } else if (entry.name == 'Slider') {
+        return BlocProvider<SliderConfigBloc>.value(
+          value: _activeBloc as SliderConfigBloc,
+          child: child,
+        );
+      } else if (entry.name == 'Icon') {
+        return BlocProvider<IconConfigBloc>.value(
+          value: _activeBloc as IconConfigBloc,
+          child: child,
+        );
+      } else if (entry.name == 'Card') {
+        return BlocProvider<CardConfigBloc>.value(
+          value: _activeBloc as CardConfigBloc,
+          child: child,
+        );
+      } else if (entry.name == 'Padding') {
+        return BlocProvider<PaddingConfigBloc>.value(
+          value: _activeBloc as PaddingConfigBloc,
+          child: child,
+        );
+      } else if (entry.name == 'Row') {
+        return BlocProvider<RowConfigBloc>.value(
+          value: _activeBloc as RowConfigBloc,
           child: child,
         );
       }
@@ -199,6 +241,282 @@ class _CatalogShellState extends State<CatalogShell> {
         );
       } else if (entry.name == 'Text') {
         content = BlocBuilder<TextConfigBloc, TextConfigState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Properties', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: entry.buildProperties()),
+                      ],
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Generated Code', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: CodeViewer(code: entry.generateCode(_activeBloc!))),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      } else if (entry.name == 'Switch') {
+        content = BlocBuilder<SwitchConfigBloc, SwitchConfigState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Properties', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: entry.buildProperties()),
+                      ],
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Generated Code', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: CodeViewer(code: entry.generateCode(_activeBloc!))),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      } else if (entry.name == 'Slider') {
+        content = BlocBuilder<SliderConfigBloc, SliderConfigState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Properties', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: entry.buildProperties()),
+                      ],
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Generated Code', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: CodeViewer(code: entry.generateCode(_activeBloc!))),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      } else if (entry.name == 'Icon') {
+        content = BlocBuilder<IconConfigBloc, IconConfigState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Properties', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: entry.buildProperties()),
+                      ],
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Generated Code', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: CodeViewer(code: entry.generateCode(_activeBloc!))),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      } else if (entry.name == 'Card') {
+        content = BlocBuilder<CardConfigBloc, CardConfigState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Properties', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: entry.buildProperties()),
+                      ],
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Generated Code', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: CodeViewer(code: entry.generateCode(_activeBloc!))),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      } else if (entry.name == 'Padding') {
+        content = BlocBuilder<PaddingConfigBloc, PaddingConfigState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Properties', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: entry.buildProperties()),
+                      ],
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                          child: Text('Generated Code', style: headerStyle),
+                        ),
+                        const Divider(height: 1),
+                        Expanded(child: CodeViewer(code: entry.generateCode(_activeBloc!))),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      } else if (entry.name == 'Row') {
+        content = BlocBuilder<RowConfigBloc, RowConfigState>(
           builder: (context, state) {
             return Column(
               children: [
