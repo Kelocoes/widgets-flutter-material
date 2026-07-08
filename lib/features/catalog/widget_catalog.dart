@@ -39,6 +39,13 @@ import '../row_docs/row_preview.dart';
 import '../row_docs/row_properties.dart';
 import '../row_docs/row_code.dart';
 
+/// Creates a typed [buildProvider] function for a given BLoC type.
+Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
+    (bloc, child) => BlocProvider<B>.value(
+          value: cast(bloc),
+          child: child,
+        );
+
 final List<WidgetEntry> widgetCatalog = [
   WidgetEntry(
     name: 'Container',
@@ -53,10 +60,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as ContainerConfigBloc).state,
     ),
     documentation: 'assets/docs/container.md',
-    buildProvider: (bloc, child) => BlocProvider<ContainerConfigBloc>.value(
-      value: bloc as ContainerConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<ContainerConfigBloc>((b) => b as ContainerConfigBloc),
   ),
   WidgetEntry(
     name: 'Button',
@@ -71,10 +75,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as ButtonConfigBloc).state,
     ),
     documentation: 'assets/docs/button.md',
-    buildProvider: (bloc, child) => BlocProvider<ButtonConfigBloc>.value(
-      value: bloc as ButtonConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<ButtonConfigBloc>((b) => b as ButtonConfigBloc),
   ),
   WidgetEntry(
     name: 'Text',
@@ -89,10 +90,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as TextConfigBloc).state,
     ),
     documentation: 'assets/docs/text.md',
-    buildProvider: (bloc, child) => BlocProvider<TextConfigBloc>.value(
-      value: bloc as TextConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<TextConfigBloc>((b) => b as TextConfigBloc),
   ),
   WidgetEntry(
     name: 'Switch',
@@ -107,10 +105,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as SwitchConfigBloc).state,
     ),
     documentation: 'assets/docs/switch.md',
-    buildProvider: (bloc, child) => BlocProvider<SwitchConfigBloc>.value(
-      value: bloc as SwitchConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<SwitchConfigBloc>((b) => b as SwitchConfigBloc),
   ),
   WidgetEntry(
     name: 'Slider',
@@ -125,10 +120,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as SliderConfigBloc).state,
     ),
     documentation: 'assets/docs/slider.md',
-    buildProvider: (bloc, child) => BlocProvider<SliderConfigBloc>.value(
-      value: bloc as SliderConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<SliderConfigBloc>((b) => b as SliderConfigBloc),
   ),
   WidgetEntry(
     name: 'Icon',
@@ -143,10 +135,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as IconConfigBloc).state,
     ),
     documentation: 'assets/docs/icon.md',
-    buildProvider: (bloc, child) => BlocProvider<IconConfigBloc>.value(
-      value: bloc as IconConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<IconConfigBloc>((b) => b as IconConfigBloc),
   ),
   WidgetEntry(
     name: 'Card',
@@ -161,10 +150,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as CardConfigBloc).state,
     ),
     documentation: 'assets/docs/card.md',
-    buildProvider: (bloc, child) => BlocProvider<CardConfigBloc>.value(
-      value: bloc as CardConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<CardConfigBloc>((b) => b as CardConfigBloc),
   ),
   WidgetEntry(
     name: 'Padding',
@@ -179,10 +165,7 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as PaddingConfigBloc).state,
     ),
     documentation: 'assets/docs/padding.md',
-    buildProvider: (bloc, child) => BlocProvider<PaddingConfigBloc>.value(
-      value: bloc as PaddingConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<PaddingConfigBloc>((b) => b as PaddingConfigBloc),
   ),
   WidgetEntry(
     name: 'Row',
@@ -197,9 +180,6 @@ final List<WidgetEntry> widgetCatalog = [
       (bloc as RowConfigBloc).state,
     ),
     documentation: 'assets/docs/row.md',
-    buildProvider: (bloc, child) => BlocProvider<RowConfigBloc>.value(
-      value: bloc as RowConfigBloc,
-      child: child,
-    ),
+    buildProvider: _provider<RowConfigBloc>((b) => b as RowConfigBloc),
   ),
 ];
