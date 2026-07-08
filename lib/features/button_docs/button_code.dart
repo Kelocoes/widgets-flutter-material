@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'bloc/button_state.dart';
+import '../../shared/utils/code_gen_utils.dart';
 
 class ButtonCodeGenerator {
   static String generate(ButtonConfigState state) {
@@ -49,10 +50,10 @@ class ButtonCodeGenerator {
       buffer.writeln('  style: $typeName.styleFrom(');
       
       if (hasCustomBg) {
-        buffer.writeln('    backgroundColor: ${_colorToString(state.backgroundColor)},');
+        buffer.writeln('    backgroundColor: ${CodeGenUtils.colorToString(state.backgroundColor)},');
       }
       if (hasCustomFg) {
-        buffer.writeln('    foregroundColor: ${_colorToString(state.foregroundColor)},');
+        buffer.writeln('    foregroundColor: ${CodeGenUtils.colorToString(state.foregroundColor)},');
       }
       if (hasCustomElevation) {
         buffer.writeln('    elevation: ${state.elevation.toStringAsFixed(0)},');
@@ -67,20 +68,5 @@ class ButtonCodeGenerator {
 
     buffer.write(')');
     return buffer.toString();
-  }
-
-  static String _colorToString(Color color) {
-    if (color == Colors.blue) return 'Colors.blue';
-    if (color == Colors.red) return 'Colors.red';
-    if (color == Colors.green) return 'Colors.green';
-    if (color == Colors.yellow) return 'Colors.yellow';
-    if (color == Colors.orange) return 'Colors.orange';
-    if (color == Colors.purple) return 'Colors.purple';
-    if (color == Colors.pink) return 'Colors.pink';
-    if (color == Colors.teal) return 'Colors.teal';
-    if (color == Colors.white) return 'Colors.white';
-    if (color == Colors.black) return 'Colors.black';
-    if (color == Colors.transparent) return 'Colors.transparent';
-    return 'Color(0xFF${color.toARGB32().toRadixString(16).substring(2).toUpperCase()})';
   }
 }

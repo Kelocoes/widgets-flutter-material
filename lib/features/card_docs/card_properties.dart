@@ -6,6 +6,8 @@ import 'bloc/card_state.dart';
 import '../../shared/widgets/property_controls/slider_property.dart';
 import '../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class CardProperties extends StatelessWidget {
   const CardProperties({super.key});
@@ -25,8 +27,7 @@ class CardProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Card Settings', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Card Settings'),
             SliderProperty(
               label: 'Elevation',
               value: state.elevation,
@@ -44,8 +45,7 @@ class CardProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Colors', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Colors'),
             ColorPickerProperty(
               label: 'Background Color',
               value: state.color,
@@ -59,8 +59,7 @@ class CardProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Layout & Behavior', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Layout & Behavior'),
             DropdownProperty<Clip>(
               label: 'Clip Behavior',
               value: state.clipBehavior,
@@ -76,12 +75,7 @@ class CardProperties extends StatelessWidget {
               onChanged: (v) => bloc.add(UpdateMarginAll(v)),
             ),
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetCardConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetCardConfig())),
           ],
         );
       },

@@ -5,6 +5,8 @@ import 'bloc/switch_event.dart';
 import 'bloc/switch_state.dart';
 import '../../shared/widgets/property_controls/toggle_property.dart';
 import '../../shared/widgets/property_controls/color_picker_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class SwitchProperties extends StatelessWidget {
   const SwitchProperties({super.key});
@@ -18,8 +20,7 @@ class SwitchProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('State', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('State'),
             ToggleProperty(
               label: 'Current Value',
               value: state.value,
@@ -33,8 +34,7 @@ class SwitchProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Custom Colors', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Custom Colors'),
             
             // Active Color
             ToggleProperty(
@@ -107,12 +107,7 @@ class SwitchProperties extends StatelessWidget {
               ),
             ],
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetSwitchConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetSwitchConfig())),
           ],
         );
       },

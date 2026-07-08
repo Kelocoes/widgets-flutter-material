@@ -6,6 +6,8 @@ import 'bloc/icon_state.dart';
 import '../../shared/widgets/property_controls/slider_property.dart';
 import '../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class IconProperties extends StatelessWidget {
   const IconProperties({super.key});
@@ -31,8 +33,7 @@ class IconProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Icon Selection', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Icon Selection'),
             DropdownProperty<IconData>(
               label: 'Selected Icon',
               value: state.selectedIcon,
@@ -41,8 +42,7 @@ class IconProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Appearance', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Appearance'),
             SliderProperty(
               label: 'Size',
               value: state.size,
@@ -57,12 +57,7 @@ class IconProperties extends StatelessWidget {
               onChanged: (v) => bloc.add(UpdateColor(v)),
             ),
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetIconConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetIconConfig())),
           ],
         );
       },

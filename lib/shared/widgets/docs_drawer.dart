@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
+
+/// A documentation side-drawer that renders markdown content.
+///
+/// If [documentation] starts with `assets/`, the content is loaded from the
+/// asset bundle asynchronously; otherwise the string is treated as raw markdown.
+class DocsDrawer extends StatelessWidget {
+  final String documentation;
+
+  const DocsDrawer({super.key, required this.documentation});
+
+  @override
+  Widget build(BuildContext context) {
+    final markdownStyle =
+        MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+      p: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
+    );
+
+    return Drawer(
+      width: 450,
+      child: Container(
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AppBar(
+              title: const Text('Documentation'),
+              automaticallyImplyLeading: false,
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: documentation.startsWith('assets/')
+                  ? FutureBuilder<String>(
+                      future: DefaultAssetBundle.of(context)
+                          .loadString(documentation),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        }
+                        if (snapshot.hasError) {
+                          return Center(
+                            child: Text(
+                              'Error loading documentation: ${snapshot.error}',
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          );
+                        }
+                        return Markdown(
+                          data: snapshot.data ?? '',
+                          styleSheet: markdownStyle,
+                        );
+                      },
+                    )
+                  : Markdown(
+                      data: documentation,
+                      styleSheet: markdownStyle,
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -6,6 +6,8 @@ import 'bloc/row_state.dart';
 import '../../shared/widgets/property_controls/slider_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
 import '../../shared/widgets/property_controls/toggle_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class RowProperties extends StatelessWidget {
   const RowProperties({super.key});
@@ -39,8 +41,7 @@ class RowProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Alignments', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Alignments'),
             DropdownProperty<MainAxisAlignment>(
               label: 'Main Axis Alignment',
               value: state.mainAxisAlignment,
@@ -56,8 +57,7 @@ class RowProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Sizes & Spacing', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Sizes & Spacing'),
             DropdownProperty<MainAxisSize>(
               label: 'Main Axis Size',
               value: state.mainAxisSize,
@@ -74,8 +74,7 @@ class RowProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Item Heights', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Item Heights'),
             SliderProperty(
               label: 'Item 1 Height',
               value: state.item1Height,
@@ -101,20 +100,14 @@ class RowProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Debugging', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Debugging'),
             ToggleProperty(
               label: 'Show Row Debug Border',
               value: state.showDebugBorders,
               onChanged: (v) => bloc.add(const ToggleDebugBorders()),
             ),
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetRowConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetRowConfig())),
           ],
         );
       },

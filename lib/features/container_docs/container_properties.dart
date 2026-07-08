@@ -7,6 +7,8 @@ import '../../shared/widgets/property_controls/slider_property.dart';
 import '../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
 import '../../shared/widgets/property_controls/toggle_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class ContainerProperties extends StatelessWidget {
   const ContainerProperties({super.key});
@@ -31,8 +33,7 @@ class ContainerProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Dimensions', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Dimensions'),
             SliderProperty(
               label: 'Width',
               value: state.width,
@@ -50,8 +51,7 @@ class ContainerProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Appearance', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Appearance'),
             ColorPickerProperty(
               label: 'Color',
               value: state.color,
@@ -67,8 +67,7 @@ class ContainerProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Spacing', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Spacing'),
             SliderProperty(
               label: 'Padding',
               value: state.paddingAll,
@@ -86,8 +85,7 @@ class ContainerProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Alignment & Child', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Alignment & Child'),
             DropdownProperty<Alignment>(
               label: 'Alignment',
               value: state.alignment,
@@ -107,12 +105,7 @@ class ContainerProperties extends StatelessWidget {
               onChanged: (v) => bloc.add(const ToggleDebugBorders()),
             ),
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetContainerConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetContainerConfig())),
           ],
         );
       },

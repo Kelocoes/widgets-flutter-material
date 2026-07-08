@@ -8,6 +8,8 @@ import '../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
 import '../../shared/widgets/property_controls/toggle_property.dart';
 import '../../shared/widgets/property_controls/text_field_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class TextProperties extends StatelessWidget {
   const TextProperties({super.key});
@@ -21,8 +23,7 @@ class TextProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Content', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Content'),
             TextFieldProperty(
               label: 'Text Value',
               value: state.text,
@@ -30,8 +31,7 @@ class TextProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Typography', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Typography'),
             SliderProperty(
               label: 'Font Size',
               value: state.fontSize,
@@ -68,8 +68,7 @@ class TextProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Appearance', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Appearance'),
             ColorPickerProperty(
               label: 'Color',
               value: state.color,
@@ -89,8 +88,7 @@ class TextProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Layout', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Layout'),
             DropdownProperty<TextAlign>(
               label: 'Text Align',
               value: state.textAlign,
@@ -130,12 +128,7 @@ class TextProperties extends StatelessWidget {
               ),
             ],
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetTextConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetTextConfig())),
           ],
         );
       },

@@ -6,6 +6,8 @@ import 'bloc/padding_state.dart';
 import '../../shared/widgets/property_controls/slider_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
 import '../../shared/widgets/property_controls/toggle_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class PaddingProperties extends StatelessWidget {
   const PaddingProperties({super.key});
@@ -24,8 +26,7 @@ class PaddingProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Padding Type', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Padding Type'),
             DropdownProperty<String>(
               label: 'EdgeInsets Type',
               value: state.paddingType,
@@ -34,8 +35,7 @@ class PaddingProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Offsets', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Offsets'),
             if (state.paddingType == 'all') ...[
               SliderProperty(
                 label: 'All Directions',
@@ -95,20 +95,14 @@ class PaddingProperties extends StatelessWidget {
             ],
             const SizedBox(height: 16),
 
-            Text('Debugging', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Debugging'),
             ToggleProperty(
               label: 'Show Debug Borders',
               value: state.showDebugBorders,
               onChanged: (v) => bloc.add(const ToggleDebugBorders()),
             ),
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetPaddingConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetPaddingConfig())),
           ],
         );
       },

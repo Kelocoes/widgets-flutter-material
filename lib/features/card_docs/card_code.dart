@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'bloc/card_state.dart';
+import '../../shared/utils/code_gen_utils.dart';
 
 class CardCodeGenerator {
   static String generate(CardConfigState state) {
@@ -10,10 +11,10 @@ class CardCodeGenerator {
       buffer.writeln('  elevation: ${state.elevation.toStringAsFixed(1)},');
     }
     if (state.shadowColor != Colors.black) {
-      buffer.writeln('  shadowColor: ${_colorToString(state.shadowColor)},');
+      buffer.writeln('  shadowColor: ${CodeGenUtils.colorToString(state.shadowColor)},');
     }
     if (state.color != Colors.white) {
-      buffer.writeln('  color: ${_colorToString(state.color)},');
+      buffer.writeln('  color: ${CodeGenUtils.colorToString(state.color)},');
     }
     if (state.clipBehavior != Clip.none) {
       buffer.writeln('  clipBehavior: ${state.clipBehavior},');
@@ -39,20 +40,5 @@ class CardCodeGenerator {
 
     buffer.write(')');
     return buffer.toString();
-  }
-
-  static String _colorToString(Color color) {
-    if (color == Colors.blue) return 'Colors.blue';
-    if (color == Colors.red) return 'Colors.red';
-    if (color == Colors.green) return 'Colors.green';
-    if (color == Colors.yellow) return 'Colors.yellow';
-    if (color == Colors.orange) return 'Colors.orange';
-    if (color == Colors.purple) return 'Colors.purple';
-    if (color == Colors.pink) return 'Colors.pink';
-    if (color == Colors.teal) return 'Colors.teal';
-    if (color == Colors.white) return 'Colors.white';
-    if (color == Colors.black) return 'Colors.black';
-    if (color == Colors.transparent) return 'Colors.transparent';
-    return 'Color(0xFF${color.toARGB32().toRadixString(16).substring(2).toUpperCase()})';
   }
 }

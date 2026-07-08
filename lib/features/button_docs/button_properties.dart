@@ -8,6 +8,8 @@ import '../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
 import '../../shared/widgets/property_controls/toggle_property.dart';
 import '../../shared/widgets/property_controls/text_field_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class ButtonProperties extends StatelessWidget {
   const ButtonProperties({super.key});
@@ -26,8 +28,7 @@ class ButtonProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Type', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Type'),
             DropdownProperty<ButtonType>(
               label: 'Button Type',
               value: state.buttonType,
@@ -40,8 +41,7 @@ class ButtonProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Content', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Content'),
             TextFieldProperty(
               label: 'Label Text',
               value: state.labelText,
@@ -70,8 +70,7 @@ class ButtonProperties extends StatelessWidget {
             ],
             const SizedBox(height: 16),
 
-            Text('Style', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Style'),
             ColorPickerProperty(
               label: 'Main/Accent Color',
               value: state.backgroundColor,
@@ -102,12 +101,7 @@ class ButtonProperties extends StatelessWidget {
               onChanged: (v) => bloc.add(UpdateBorderRadius(v)),
             ),
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetButtonConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetButtonConfig())),
           ],
         );
       },
