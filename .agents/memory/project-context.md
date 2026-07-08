@@ -49,7 +49,6 @@ Three-panel layout (Sidebar is collapsible via Appbar leading button):
 ```
 
 ## Project Directory Structure
-```
 flutter-design/
 ├── .agents/                          # Agent configuration
 │   ├── AGENTS.md                     # Index file (read first)
@@ -64,6 +63,22 @@ flutter-design/
 ├── docs/                             # Human-readable project docs
 │   ├── architecture.md
 │   └── adding-widgets.md
+├── test/
+│   └── e2e/                          # Playwright E2E test suite
+│       ├── package.json              # @playwright/test dependency
+│       ├── playwright.config.js      # Chromium, localhost:8080, screenshots
+│       ├── helpers.js                # Shared test utilities
+│       ├── navigation.spec.js        # App shell & routing tests
+│       ├── container.spec.js         # Container widget tests
+│       ├── button.spec.js            # Button widget tests
+│       ├── text.spec.js              # Text widget tests
+│       ├── icon.spec.js              # Icon widget tests
+│       ├── card.spec.js              # Card widget tests
+│       ├── switch.spec.js            # Switch widget tests
+│       ├── slider.spec.js            # Slider widget tests
+│       ├── padding.spec.js           # Padding widget tests
+│       ├── row.spec.js               # Row widget tests
+│       └── README.md                 # Setup and run instructions
 ├── web/
 │   └── index.html
 ├── lib/
@@ -79,27 +94,38 @@ flutter-design/
 │   │       └── widget_entry.dart
 │   ├── features/
 │   │   ├── catalog/
-│   │   │   ├── widget_catalog.dart   # Central widget registry
-│   │   │   └── catalog_shell.dart    # Shell with 3-panel layout
-│   │   ├── <widget_name>_docs/       # One per widget
-│   │   │   ├── bloc/
-│   │   │   │   ├── <widget_name>_bloc.dart
-│   │   │   │   ├── <widget_name>_event.dart
-│   │   │   │   └── <widget_name>_state.dart
-│   │   │   ├── <widget_name>_preview.dart
-│   │   │   ├── <widget_name>_properties.dart
-│   │   │   └── <widget_name>_code.dart
+│   │   │   ├── widget_catalog.dart   # Central registry; uses _provider<B>() helper
+│   │   │   └── catalog_shell.dart    # Shell (~105 lines); delegates to shared widgets
+│   │   └── <widget_name>_docs/       # One per widget
+│   │       ├── bloc/
+│   │       │   ├── <widget_name>_bloc.dart
+│   │       │   ├── <widget_name>_event.dart
+│   │       │   └── <widget_name>_state.dart
+│   │       ├── <widget_name>_preview.dart
+│   │       ├── <widget_name>_properties.dart
+│   │       └── <widget_name>_code.dart
 │   └── shared/
+│       ├── utils/
+│       │   └── code_gen_utils.dart   # colorToString, alignmentToString, etc.
 │       └── widgets/
 │           ├── three_panel_layout.dart
 │           ├── phone_mockup.dart
 │           ├── code_viewer.dart
+│           ├── panel_section.dart    # Titled header + Divider + Expanded child
+│           ├── right_panel.dart      # Properties + Generated Code sections
+│           ├── docs_drawer.dart      # Documentation side drawer (markdown)
+│           ├── widget_not_found.dart # Error page for unknown widget routes
+│           ├── sidebar/
+│           │   └── navigation_panel.dart
 │           └── property_controls/
 │               ├── color_picker_property.dart
 │               ├── slider_property.dart
 │               ├── dropdown_property.dart
 │               ├── toggle_property.dart
-│               └── text_field_property.dart
+│               ├── text_field_property.dart
+│               ├── property_section_header.dart  # Section label widget
+│               └── reset_button.dart             # Divider + reset OutlinedButton
+├── TASK.md                           # Refactoring & testing plan (multi-agent prompt)
 ├── pubspec.yaml
 └── analysis_options.yaml
 ```

@@ -163,6 +163,8 @@ class <WidgetName>Properties extends StatelessWidget {
 | `DropdownProperty<T>` | `dropdown_property.dart` | `label`, `value`, `items` (Map<String,T>), `onChanged` |
 | `ToggleProperty` | `toggle_property.dart` | `label`, `value`, `onChanged` |
 | `TextFieldProperty` | `text_field_property.dart` | `label`, `value`, `onChanged` |
+| `PropertySectionHeader` | `property_section_header.dart` | `title` (positional) |
+| `ResetButton` | `reset_button.dart` | `onReset` (VoidCallback) |
 
 ## Code Generator Convention
 ```dart
@@ -171,7 +173,12 @@ class <WidgetName>CodeGenerator {
     final buffer = StringBuffer();
     buffer.writeln('<WidgetName>(');
     // Only include non-default properties (cleaner output)
-    // Use _colorToString() for Color values
+    // Use CodeGenUtils.colorToString() for Color values
+    // Use CodeGenUtils.alignmentToString() for Alignment values
+    // Use CodeGenUtils.textAlignToString() for TextAlign values
+    // Use CodeGenUtils.textOverflowToString() for TextOverflow values
+    // Use CodeGenUtils.textDecorationToString() for TextDecoration values
+    // Use CodeGenUtils.fontWeightToString() for FontWeight values
     // Use proper 2-space indentation
     // Output must be valid, directly pasteable Dart code
     buffer.writeln(')');
@@ -181,12 +188,40 @@ class <WidgetName>CodeGenerator {
 ```
 
 **Color string rules:**
-- Check Material color constants first (e.g., `Colors.blue`)
-- Fall back to `Color(0xAARRGGBB)` hex format
-- Provide a shared `_colorToString(Color)` utility
+- Import `import '../../shared/utils/code_gen_utils.dart';` in every `*_code.dart`
+- Call `CodeGenUtils.colorToString(color)` — do NOT create a private `_colorToString` method
+- Similarly use `CodeGenUtils.alignmentToString`, `CodeGenUtils.textAlignToString`, etc.
+- All helpers are centralized in `lib/shared/utils/code_gen_utils.dart`
+
+## Properties Panel Convention
+```dart
+class <WidgetName>Properties extends StatelessWidget {
+  // ...
+  Widget build(BuildContext context) {
+    return BlocBuilder<...>(
+      builder: (context, state) {
+        final bloc = context.read<...>();
+        return ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            // Use PropertySectionHeader instead of Text + SizedBox(height:8)
+            const PropertySectionHeader('Section Name'),
+            // ... controls ...
+            const SizedBox(height: 16),
+            // Use ResetButton at the bottom instead of Divider + OutlinedButton.icon
+            ResetButton(onReset: () => bloc.add(const Reset<WidgetName>Config())),
+          ],
+        );
+      },
+    );
+  }
+}
+```
 
 ## Widget Catalog Registration
-When adding a new widget, add a `WidgetEntry` to `lib/features/catalog/widget_catalog.dart`:
+When adding a new widget, add a `WidgetEntry` to `lib/features/catalog/widget_catalog.dart`.
+
+A file-level helper `_provider<B>()` already exists — use it for `buildProvider`:
 ```dart
 WidgetEntry(
   name: '<WidgetName>',              // PascalCase display name
@@ -200,11 +235,13 @@ WidgetEntry(
   generateCode: (bloc) => <WidgetName>CodeGenerator.generate(
     (bloc as <WidgetName>ConfigBloc).state,
   ),
+  // Use the _provider helper — do NOT write an inline lambda
+  buildProvider: _provider<<WidgetName>ConfigBloc>((b) => b as <WidgetName>ConfigBloc),
 ),
 ```
 
 **No route modification needed.** The router uses dynamic `:widgetName` parameter
-that resolves against `routeName` in the catalog. Adding a WidgetEntry is sufficient.
+that resolves against `routeName` in the catalog. Adding a `WidgetEntry` is sufficient.
 
 ## Import Conventions
 - Use relative imports within a feature
