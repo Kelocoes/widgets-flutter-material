@@ -1,0 +1,3 @@
+- generic [ref=e3]:
+  - button "Enable accessibility" [ref=e11]
+  - textbox [active] [ref=e15]: "Container( child: const Center( child: Text('Content'), ), )"

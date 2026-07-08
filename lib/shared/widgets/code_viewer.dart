@@ -45,6 +45,7 @@ class _CodeViewerState extends State<CodeViewer> {
     final List<TextSpan> spans = [];
 
     void traverse(Node node, List<TextSpan> currentSpans) {
+      // Monokai Sublime contains custom keys. If node.className is null or not found, style remains null.
       final style = theme[node.className];
 
       if (node.value != null) {
@@ -76,9 +77,7 @@ class _CodeViewerState extends State<CodeViewer> {
 
   @override
   Widget build(BuildContext context) {
-    // Generate code line strings to render gutters
     final lines = widget.code.split('\n');
-    final maxLineNumberWidth = lines.length.toString().length * 10.0 + 16.0;
 
     // Parse code into highlighting nodes using Dart grammar parser
     final highlightResult = highlight.parse(widget.code, language: 'dart');
@@ -117,55 +116,56 @@ class _CodeViewerState extends State<CodeViewer> {
                 bottom: Radius.circular(12),
               ),
             ),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.vertical,
+            child: SelectionArea(
               child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Gutter layout displaying line numbers
-                    Container(
-                      width: maxLineNumberWidth,
-                      padding: const EdgeInsets.only(top: 16, bottom: 16, left: 8, right: 8),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF1E1F1C), // Slightly darker gutter shade
-                        border: Border(
-                          right: BorderSide(color: Colors.white10, width: 1),
+                scrollDirection: Axis.vertical,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Gutter layout displaying line numbers, styled clean and pleasant
+                      Container(
+                        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF1E1F1C), // Slightly darker gutter shade
+                          border: Border(
+                            right: BorderSide(color: Colors.white10, width: 1),
+                          ),
                         ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: List.generate(
-                          lines.length,
-                          (index) => Text(
-                            '${index + 1}',
-                            style: AppTheme.codeStyle.copyWith(
-                              color: Colors.white30,
-                              fontSize: 13,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: List.generate(
+                            lines.length,
+                            (index) => Text(
+                              '${index + 1}',
+                              style: AppTheme.codeStyle.copyWith(
+                                color: Colors.white24, // Subtle line numbers
+                                fontSize: 13,
+                                height: 1.5, // Matches the height of codeStyle lines exactly!
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    // SelectableText.rich Syntax Highlighting View Area
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-                      child: SelectableText.rich(
-                        TextSpan(
-                          children: highlightedSpans,
-                          style: AppTheme.codeStyle.copyWith(
-                            fontSize: 13,
-                            color: const Color(0xFFF8F8F2), // Monokai text default fallback color
+                      // SelectableText.rich Syntax Highlighting View Area
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                        child: SelectableText.rich(
+                          TextSpan(
+                            children: highlightedSpans,
+                            style: AppTheme.codeStyle.copyWith(
+                              fontSize: 13,
+                              height: 1.5, // Matches height of gutter line numbers exactly!
+                              color: const Color(0xFFF8F8F2), // Monokai text default fallback color
+                            ),
                           ),
+                          // Disable default popup menus so native cursor selection drags easily
+                          enableInteractiveSelection: true,
                         ),
-                        // Force desktop cursor behavior
-                        cursorWidth: 2,
-                        cursorColor: Colors.amberAccent,
-                        showCursor: false,
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
