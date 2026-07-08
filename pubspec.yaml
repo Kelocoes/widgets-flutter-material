@@ -19,6 +19,7 @@ dependencies:
 
   # Syntax Highlighting
   flutter_highlight: ^0.7.0
+  highlight: ^0.7.0
 
   # Color Picker
   flex_color_picker: ^3.6.2

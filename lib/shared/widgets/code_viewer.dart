@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_highlight/flutter_highlight.dart';
+import 'package:highlight/highlight.dart' show highlight, Node;
 import 'package:flutter_highlight/themes/monokai-sublime.dart';
 import '../../app/theme.dart';
 
@@ -40,11 +40,49 @@ class _CodeViewerState extends State<CodeViewer> {
     });
   }
 
+  // Helper method to recursively convert highlight.dart Nodes to TextSpans using monokaiSublimeTheme colors
+  List<TextSpan> _convertNodes(List<Node> nodes, Map<String, TextStyle> theme) {
+    final List<TextSpan> spans = [];
+
+    void traverse(Node node, List<TextSpan> currentSpans) {
+      final style = theme[node.className];
+
+      if (node.value != null) {
+        currentSpans.add(
+          TextSpan(
+            text: node.value,
+            style: style,
+          ),
+        );
+      } else if (node.children != null) {
+        final List<TextSpan> childrenSpans = [];
+        for (final child in node.children!) {
+          traverse(child, childrenSpans);
+        }
+        currentSpans.add(
+          TextSpan(
+            style: style,
+            children: childrenSpans,
+          ),
+        );
+      }
+    }
+
+    for (final node in nodes) {
+      traverse(node, spans);
+    }
+    return spans;
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Generate code line strings to render gutters alongside selectable highlighted code blocks
+    // Generate code line strings to render gutters
     final lines = widget.code.split('\n');
-    final maxLineNumberWidth = lines.length.toString().length * 10.0 + 8.0;
+    final maxLineNumberWidth = lines.length.toString().length * 10.0 + 16.0;
+
+    // Parse code into highlighting nodes using Dart grammar parser
+    final highlightResult = highlight.parse(widget.code, language: 'dart');
+    final List<TextSpan> highlightedSpans = _convertNodes(highlightResult.nodes ?? [], monokaiSublimeTheme);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -79,51 +117,55 @@ class _CodeViewerState extends State<CodeViewer> {
                 bottom: Radius.circular(12),
               ),
             ),
-            // Wrap in SelectionArea to enable text selection/highlighting for all inner elements
-            child: SelectionArea(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.vertical,
               child: SingleChildScrollView(
-                scrollDirection: Axis.vertical,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Gutter layout displaying line numbers
-                      Container(
-                        width: maxLineNumberWidth,
-                        padding: const EdgeInsets.only(top: 16, bottom: 16, left: 8, right: 8),
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF1E1F1C), // Slightly darker gutter shade
-                          borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(12),
-                          ),
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Gutter layout displaying line numbers
+                    Container(
+                      width: maxLineNumberWidth,
+                      padding: const EdgeInsets.only(top: 16, bottom: 16, left: 8, right: 8),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF1E1F1C), // Slightly darker gutter shade
+                        border: Border(
+                          right: BorderSide(color: Colors.white10, width: 1),
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: List.generate(
-                            lines.length,
-                            (index) => Text(
-                              '${index + 1}',
-                              style: AppTheme.codeStyle.copyWith(
-                                color: Colors.white30,
-                                fontSize: 13,
-                              ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: List.generate(
+                          lines.length,
+                          (index) => Text(
+                            '${index + 1}',
+                            style: AppTheme.codeStyle.copyWith(
+                              color: Colors.white30,
+                              fontSize: 13,
                             ),
                           ),
                         ),
                       ),
-                      // Syntax Highlighting View Area
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-                        child: HighlightView(
-                          widget.code,
-                          language: 'dart',
-                          theme: monokaiSublimeTheme,
-                          textStyle: AppTheme.codeStyle.copyWith(fontSize: 13),
+                    ),
+                    // SelectableText.rich Syntax Highlighting View Area
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                      child: SelectableText.rich(
+                        TextSpan(
+                          children: highlightedSpans,
+                          style: AppTheme.codeStyle.copyWith(
+                            fontSize: 13,
+                            color: const Color(0xFFF8F8F2), // Monokai text default fallback color
+                          ),
                         ),
+                        // Force desktop cursor behavior
+                        cursorWidth: 2,
+                        cursorColor: Colors.amberAccent,
+                        showCursor: false,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
