@@ -14,6 +14,10 @@ class AppTheme {
       textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
       scaffoldBackgroundColor: const Color(0xFF121212),
       dividerColor: Colors.white12,
+      appBarTheme: const AppBarTheme(
+        scrolledUnderElevation: 0, // Disable color shifts when scrolling content under appbar
+        backgroundColor: Color(0xFF121212), // Keep flat dark theme background
+      ),
     );
   }
 
