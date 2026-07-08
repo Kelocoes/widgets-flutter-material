@@ -45,7 +45,8 @@ class _CodeViewerState extends State<CodeViewer> {
     final List<TextSpan> spans = [];
 
     void traverse(Node node, List<TextSpan> currentSpans) {
-      // Monokai Sublime contains custom keys. If node.className is null or not found, style remains null.
+      // Look up style directly using node.className as key from monokaiSublimeTheme map.
+      // If className is not found in theme, style resolves to null.
       final style = theme[node.className];
 
       if (node.value != null) {
@@ -116,6 +117,7 @@ class _CodeViewerState extends State<CodeViewer> {
                 bottom: Radius.circular(12),
               ),
             ),
+            // Wrap in SelectionArea to enable browser native mouse highlight selection across the entire text row block
             child: SelectionArea(
               child: SingleChildScrollView(
                 scrollDirection: Axis.vertical,
@@ -160,8 +162,9 @@ class _CodeViewerState extends State<CodeViewer> {
                               color: const Color(0xFFF8F8F2), // Monokai text default fallback color
                             ),
                           ),
-                          // Disable default popup menus so native cursor selection drags easily
                           enableInteractiveSelection: true,
+                          // Avoid taking focus immediately on render
+                          focusNode: FocusNode(skipTraversal: true, canRequestFocus: false),
                         ),
                       ),
                     ],
