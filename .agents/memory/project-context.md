@@ -112,3 +112,10 @@ flutter-design/
 | Display | `display` | `Icons.text_fields` | Text, Icon, Image, Card, ListTile |
 | Navigation | `navigation` | `Icons.menu` | AppBar, BottomNavigationBar, Drawer |
 | Feedback | `feedback` | `Icons.notifications` | SnackBar, Dialog, ProgressIndicator |
+
+## Git Workflow Policy
+All agent sessions must manage the local git repository workflow guidelines:
+- After implementing user requirements or changes, always run `git add .` and `git commit -m "<brief message>"`.
+- **CRITICAL**: Never run `git push`. Keep commits strictly local to this workspace configuration.
+- Persist modifications in `.agents/memory/` documents.
+
