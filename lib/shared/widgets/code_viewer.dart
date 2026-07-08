@@ -24,7 +24,7 @@ class _CodeViewerState extends State<CodeViewer> {
   }
 
   void _copyToClipboard() {
-    if (_copied) return; // Prevent double copies and multiple trigger setups
+    if (_copied) return;
     Clipboard.setData(ClipboardData(text: widget.code));
     setState(() {
       _copied = true;
@@ -42,6 +42,10 @@ class _CodeViewerState extends State<CodeViewer> {
 
   @override
   Widget build(BuildContext context) {
+    // Generate code line strings to render gutters alongside selectable highlighted code blocks
+    final lines = widget.code.split('\n');
+    final maxLineNumberWidth = lines.length.toString().length * 10.0 + 8.0;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -70,18 +74,57 @@ class _CodeViewerState extends State<CodeViewer> {
         Expanded(
           child: Container(
             decoration: const BoxDecoration(
-              color: Color(0xFF272822), // Monokai sublime dark background color
+              color: Color(0xFF272822), // Monokai Sublime dark background color
               borderRadius: BorderRadius.vertical(
                 bottom: Radius.circular(12),
               ),
             ),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: HighlightView(
-                widget.code,
-                language: 'dart',
-                theme: monokaiSublimeTheme,
-                textStyle: AppTheme.codeStyle,
+            // Wrap in SelectionArea to enable text selection/highlighting for all inner elements
+            child: SelectionArea(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.vertical,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Gutter layout displaying line numbers
+                      Container(
+                        width: maxLineNumberWidth,
+                        padding: const EdgeInsets.only(top: 16, bottom: 16, left: 8, right: 8),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF1E1F1C), // Slightly darker gutter shade
+                          borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(12),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: List.generate(
+                            lines.length,
+                            (index) => Text(
+                              '${index + 1}',
+                              style: AppTheme.codeStyle.copyWith(
+                                color: Colors.white30,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      // Syntax Highlighting View Area
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                        child: HighlightView(
+                          widget.code,
+                          language: 'dart',
+                          theme: monokaiSublimeTheme,
+                          textStyle: AppTheme.codeStyle.copyWith(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
