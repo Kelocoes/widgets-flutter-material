@@ -7,6 +7,8 @@ import '../../shared/widgets/property_controls/slider_property.dart';
 import '../../shared/widgets/property_controls/toggle_property.dart';
 import '../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../shared/widgets/property_controls/text_field_property.dart';
+import '../../shared/widgets/property_controls/property_section_header.dart';
+import '../../shared/widgets/property_controls/reset_button.dart';
 
 class SliderProperties extends StatelessWidget {
   const SliderProperties({super.key});
@@ -20,8 +22,7 @@ class SliderProperties extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Value & Range', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Value & Range'),
             SliderProperty(
               label: 'Current Value',
               value: state.value,
@@ -57,8 +58,7 @@ class SliderProperties extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('Divisions & Labels', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Divisions & Labels'),
             ToggleProperty(
               label: 'Use Divisions',
               value: state.divisions != null,
@@ -101,8 +101,7 @@ class SliderProperties extends StatelessWidget {
             ],
             const SizedBox(height: 16),
 
-            Text('Colors', style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
+            const PropertySectionHeader('Colors'),
             ToggleProperty(
               label: 'Customize Active Color',
               value: state.activeColor != null,
@@ -135,12 +134,7 @@ class SliderProperties extends StatelessWidget {
               ),
             ],
 
-            const Divider(height: 32),
-            OutlinedButton.icon(
-              onPressed: () => bloc.add(const ResetSliderConfig()),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset to Defaults'),
-            ),
+            ResetButton(onReset: () => bloc.add(const ResetSliderConfig())),
           ],
         );
       },
