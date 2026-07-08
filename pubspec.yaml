@@ -1,0 +1,38 @@
+name: flutter_design
+description: Interactive Material Design documentation for Flutter widgets
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+
+  # Routing
+  go_router: ^15.1.2
+
+  # Syntax Highlighting
+  flutter_highlight: ^0.7.0
+
+  # Color Picker
+  flex_color_picker: ^3.6.2
+
+  # Typography
+  google_fonts: ^6.2.1
+
+  # Markdown Renderer
+  flutter_markdown: ^0.7.3+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
