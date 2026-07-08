@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'bloc/slider_state.dart';
+import '../../shared/utils/code_gen_utils.dart';
 
 class SliderCodeGenerator {
   static String generate(SliderConfigState state) {
@@ -17,10 +17,10 @@ class SliderCodeGenerator {
       buffer.writeln('  divisions: ${state.divisions},');
     }
     if (state.activeColor != null) {
-      buffer.writeln('  activeColor: ${_colorToString(state.activeColor!)},');
+      buffer.writeln('  activeColor: ${CodeGenUtils.colorToString(state.activeColor!)},');
     }
     if (state.inactiveColor != null) {
-      buffer.writeln('  inactiveColor: ${_colorToString(state.inactiveColor!)},');
+      buffer.writeln('  inactiveColor: ${CodeGenUtils.colorToString(state.inactiveColor!)},');
     }
     if (state.label != null) {
       final resolvedLabel = state.label!.replaceAll('{value}', state.value.toStringAsFixed(state.divisions != null ? 0 : 1));
@@ -39,18 +39,4 @@ class SliderCodeGenerator {
     return buffer.toString();
   }
 
-  static String _colorToString(Color color) {
-    if (color == Colors.blue) return 'Colors.blue';
-    if (color == Colors.red) return 'Colors.red';
-    if (color == Colors.green) return 'Colors.green';
-    if (color == Colors.yellow) return 'Colors.yellow';
-    if (color == Colors.orange) return 'Colors.orange';
-    if (color == Colors.purple) return 'Colors.purple';
-    if (color == Colors.pink) return 'Colors.pink';
-    if (color == Colors.teal) return 'Colors.teal';
-    if (color == Colors.white) return 'Colors.white';
-    if (color == Colors.black) return 'Colors.black';
-    if (color == Colors.transparent) return 'Colors.transparent';
-    return 'Color(0x${color.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()})';
-  }
 }
