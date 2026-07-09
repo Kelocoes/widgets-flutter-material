@@ -38,7 +38,6 @@ import '../row_docs/bloc/row_bloc.dart';
 import '../row_docs/row_preview.dart';
 import '../row_docs/row_properties.dart';
 import '../row_docs/row_code.dart';
-<<<<<<< HEAD
 import '../image_docs/bloc/image_bloc.dart';
 import '../image_docs/image_preview.dart';
 import '../image_docs/image_properties.dart';
@@ -47,12 +46,10 @@ import '../checkbox_docs/bloc/checkbox_bloc.dart';
 import '../checkbox_docs/checkbox_preview.dart';
 import '../checkbox_docs/checkbox_properties.dart';
 import '../checkbox_docs/checkbox_code.dart';
-=======
 import '../text_field_docs/bloc/text_field_bloc.dart';
 import '../text_field_docs/text_field_preview.dart';
 import '../text_field_docs/text_field_properties.dart';
 import '../text_field_docs/text_field_code.dart';
->>>>>>> subagent-TextField-Implementer-self-8f991ef9
 
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
