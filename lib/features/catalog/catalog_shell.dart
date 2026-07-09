@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../shared/widgets/three_panel_layout.dart';
-import '../../shared/widgets/phone_mockup.dart';
 import '../../shared/widgets/sidebar/navigation_panel.dart';
 import '../../shared/widgets/right_panel.dart';
 import '../../shared/widgets/docs_drawer.dart';
@@ -90,18 +89,14 @@ class _CatalogShellState extends State<CatalogShell> {
               context.go('/widget/$route');
             },
           ),
-          center: Center(
-            child: PhoneMockup(
-              child: MaterialApp(
-                debugShowCheckedModeBanner: false,
-                theme: ThemeData.light(),
-                home: Scaffold(
-                  backgroundColor: Colors.white,
-                  body: entry.buildProvider(
-                    _activeBloc!,
-                    entry.buildPreview(),
-                  ),
-                ),
+          center: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData.light(),
+            home: Scaffold(
+              backgroundColor: Colors.white,
+              body: entry.buildProvider(
+                _activeBloc!,
+                entry.buildPreview(),
               ),
             ),
           ),

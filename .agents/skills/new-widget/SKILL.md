@@ -196,8 +196,17 @@ Manual checks:
 ## Step 10: Implement Automated Tests
 
 Every new widget entry must be accompanied by automated verification test cases:
-1. Open `test/widget_test.dart`.
-2. Add a `testWidgets` assertion block under the **Smoke and Integration** group to check that the newly registered widget displays in the list options.
-3. Add a `testWidgets` assertion block under the **BLoC State Management** group to verify the default state, copyWith transformations, property update events, and resetting parameters to defaults.
-4. Execute `flutter test` to ensure zero compilation or assertion regressions occur.
+
+### Widget and BLoC tests (in the `test/` directory)
+1. Open or create `test/widget_test.dart`.
+2. Verify that the newly registered widget displays in the catalog navigation list.
+3. Test BLoC state management: check default state, copyWith functions, and reset events.
+4. Run tests with `flutter test`.
+
+### Integration Flow tests (in the `integration_test/` directory)
+1. Following the official Flutter integration testing guide (https://docs.flutter.dev/testing/integration-tests), write flow tests under `integration_test/`.
+2. Add or update tests to simulate user flows (e.g., selecting the widget, modifying its properties in the panel, and validating the visual updates).
+3. Execute integration tests using:
+   `flutter test integration_test/app_test.dart`
+
 
