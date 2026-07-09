@@ -64,19 +64,14 @@ dependencies:
 - Dynamic route: `/widget/:widgetName`
 - Resolves `:widgetName` against `widgetCatalog[].routeName`
 
-### Phone Mockup (lib/shared/widgets/phone_mockup.dart)
-- Custom widget (no external dependency)
-- 320x640 with 14px padding (frame bezel)
-- Outer border radius: 44
-- Inner clip border radius: 32
-- Dynamic island notch: 90x24 at top
-- Drop shadow: black 40% opacity, blur 30, offset (0, 15)
-- Inner content wrapped in its own MaterialApp (light theme for preview)
+### Center Canvas Preview (lib/features/catalog/catalog_shell.dart)
+- Phone mockup was removed to allow the preview widget to fill the entire central canvas area.
+- The preview widget is wrapped in a MaterialApp (light theme) and Scaffold (white background) to ensure Material properties render correctly in full scale.
 
 ### Three Panel Layout
 - Sidebar: fixed 280px SizedBox
-- Center: Expanded flex 3
-- Right: Expanded flex 2
+- Center Canvas: Expanded flex 3 (full size preview)
+- Right Panel: Expanded flex 2 (properties + generated code)
 - VerticalDivider between panels
 
 ### Container Properties
@@ -127,13 +122,14 @@ dependencies:
 flutter analyze
 flutter build web --release
 flutter test
+flutter test integration_test/app_test.dart
 ```
 
 ### Manual Checklist
 - [ ] Three-panel layout renders correctly
 - [ ] Sidebar shows 3 widgets grouped by category
 - [ ] Navigation updates URL and content
-- [ ] Phone mockup displays widget with realistic frame
+- [ ] Center canvas displays widget in full panel space
 - [ ] Container: all 8 properties modify preview in real-time
 - [ ] Button: type switching, colors, icon toggle work
 - [ ] Text: fontSize, weight, color, all controls update preview
