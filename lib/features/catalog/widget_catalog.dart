@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/constants/widget_categories.dart';
 import '../../core/models/widget_entry.dart';
@@ -38,6 +38,10 @@ import '../row_docs/bloc/row_bloc.dart';
 import '../row_docs/row_preview.dart';
 import '../row_docs/row_properties.dart';
 import '../row_docs/row_code.dart';
+import '../text_field_docs/bloc/text_field_bloc.dart';
+import '../text_field_docs/text_field_preview.dart';
+import '../text_field_docs/text_field_properties.dart';
+import '../text_field_docs/text_field_code.dart';
 
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
@@ -181,5 +185,20 @@ final List<WidgetEntry> widgetCatalog = [
     ),
     documentation: 'assets/docs/row.md',
     buildProvider: _provider<RowConfigBloc>((b) => b as RowConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'TextField',
+    description: 'A Material Design text field widget for text input.',
+    category: WidgetCategory.input,
+    routeName: 'text-field',
+    icon: Icons.edit,
+    createBloc: () => TextFieldConfigBloc(),
+    buildPreview: () => const TextFieldPreview(),
+    buildProperties: () => const TextFieldProperties(),
+    generateCode: (bloc) => TextFieldCodeGenerator.generate(
+      (bloc as TextFieldConfigBloc).state,
+    ),
+    documentation: 'assets/docs/text_field.md',
+    buildProvider: _provider<TextFieldConfigBloc>((b) => b as TextFieldConfigBloc),
   ),
 ];
