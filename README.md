@@ -30,13 +30,3 @@ To run flow-based integration tests using Flutter's native test package:
   ```bash
   flutter test integration_test/app_test.dart
   ```
-
-### 3. Playwright E2E Tests
-To run Playwright end-to-end tests:
-```bash
-cd test/e2e
-npm install
-npx playwright install chromium
-npm test
-```
-*(Note: Requires the Flutter app to be running at http://localhost:8080)*
