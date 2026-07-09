@@ -25,6 +25,7 @@ This file tracks all implemented widget documentation entries.
 | Text | `/widget/text` | `lib/features/text_docs/` | Done |
 | Icon | `/widget/icon` | `lib/features/icon_docs/` | Done |
 | Card | `/widget/card` | `lib/features/card_docs/` | Done |
+| Image | `/widget/image` | `lib/features/image_docs/` | Done |
 
 ### Navigation
 _No widgets implemented yet._

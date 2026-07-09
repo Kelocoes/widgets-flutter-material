@@ -38,6 +38,10 @@ import '../row_docs/bloc/row_bloc.dart';
 import '../row_docs/row_preview.dart';
 import '../row_docs/row_properties.dart';
 import '../row_docs/row_code.dart';
+import '../image_docs/bloc/image_bloc.dart';
+import '../image_docs/image_preview.dart';
+import '../image_docs/image_properties.dart';
+import '../image_docs/image_code.dart';
 
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
@@ -181,5 +185,20 @@ final List<WidgetEntry> widgetCatalog = [
     ),
     documentation: 'assets/docs/row.md',
     buildProvider: _provider<RowConfigBloc>((b) => b as RowConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Image',
+    description: 'A widget that displays an image, supporting sizing, fitting, alignment, and repeat options.',
+    category: WidgetCategory.display,
+    routeName: 'image',
+    icon: Icons.image,
+    createBloc: () => ImageConfigBloc(),
+    buildPreview: () => const ImagePreview(),
+    buildProperties: () => const ImageProperties(),
+    generateCode: (bloc) => ImageCodeGenerator.generate(
+      (bloc as ImageConfigBloc).state,
+    ),
+    documentation: 'assets/docs/image.md',
+    buildProvider: _provider<ImageConfigBloc>((b) => b as ImageConfigBloc),
   ),
 ];
