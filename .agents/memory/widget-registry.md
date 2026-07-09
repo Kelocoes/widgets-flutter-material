@@ -15,6 +15,7 @@ This file tracks all implemented widget documentation entries.
 ### Input
 | Widget | Route | Directory | Status |
 |---|---|---|---|
+| Checkbox | `/widget/checkbox` | `lib/features/checkbox_docs/` | Done |
 | ElevatedButton | `/widget/button` | `lib/features/button_docs/` | Done |
 | Switch | `/widget/switch` | `lib/features/switch_docs/` | Done |
 | Slider | `/widget/slider` | `lib/features/slider_docs/` | Done |
@@ -36,7 +37,7 @@ _No widgets implemented yet._
 ## Planned Widgets (Backlog)
 These widgets are candidates for future implementation via `/new-widget`:
 - Layout: Column, Stack, Center, SizedBox, Wrap, Expanded, Flexible, GridView
-- Input: TextField, Checkbox, DropdownButton, FloatingActionButton, Radio, DatePicker
+- Input: TextField, DropdownButton, FloatingActionButton, Radio, DatePicker
 - Display: Image, ListTile, Chip, Divider, CircleAvatar, Badge, Tooltip, DataTable
 - Navigation: AppBar, BottomNavigationBar, Drawer, TabBar, NavigationRail, BottomAppBar
 - Feedback: SnackBar, Dialog, CircularProgressIndicator, LinearProgressIndicator, AlertDialog

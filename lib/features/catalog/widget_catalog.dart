@@ -42,6 +42,10 @@ import '../image_docs/bloc/image_bloc.dart';
 import '../image_docs/image_preview.dart';
 import '../image_docs/image_properties.dart';
 import '../image_docs/image_code.dart';
+import '../checkbox_docs/bloc/checkbox_bloc.dart';
+import '../checkbox_docs/checkbox_preview.dart';
+import '../checkbox_docs/checkbox_properties.dart';
+import '../checkbox_docs/checkbox_code.dart';
 
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
@@ -51,6 +55,21 @@ Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =
         );
 
 final List<WidgetEntry> widgetCatalog = [
+  WidgetEntry(
+    name: 'Checkbox',
+    description: 'A Material Design control that allows users to toggle a setting or select multiple items.',
+    category: WidgetCategory.input,
+    routeName: 'checkbox',
+    icon: Icons.check_box,
+    createBloc: () => CheckboxConfigBloc(),
+    buildPreview: () => const CheckboxPreview(),
+    buildProperties: () => const CheckboxProperties(),
+    generateCode: (bloc) => CheckboxCodeGenerator.generate(
+      (bloc as CheckboxConfigBloc).state,
+    ),
+    documentation: 'assets/docs/checkbox.md',
+    buildProvider: _provider<CheckboxConfigBloc>((b) => b as CheckboxConfigBloc),
+  ),
   WidgetEntry(
     name: 'Container',
     description: 'A convenience widget that combines common painting, positioning, and sizing.',
