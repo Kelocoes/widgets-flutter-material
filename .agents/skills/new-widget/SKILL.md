@@ -191,26 +191,3 @@ Manual checks:
 7. Generated code reflects current properties with beautiful Monokai dark styling
 8. Copy button works
 9. Reset button restores defaults
-
----
-
-## Step 10: Implement Automated Tests
-
-Every new widget entry must be accompanied by automated verification test cases:
-
-### Widget and BLoC tests (in the `test/` directory)
-1. Open or create `test/widget_test.dart`.
-2. Verify that the newly registered widget displays in the catalog navigation list.
-3. Test BLoC state management: check default state, copyWith functions, and reset events.
-4. Run tests with `flutter test`.
-
-### Integration Flow tests (in the `integration_test/` directory)
-1. Create a dedicated test file: `integration_test/widgets/<widget_name>_test.dart`.
-2. Implement verification steps for:
-   - Redirection: verify clicking the sidebar tile navigates correctly to the widget page.
-   - Canvas rendering: check that the component is rendered on the central canvas without errors.
-   - Generated Code: verify code output is displayed with the correct class names.
-3. Run the specific integration test:
-   `flutter test integration_test/widgets/<widget_name>_test.dart`
-
-

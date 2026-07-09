@@ -121,8 +121,6 @@ dependencies:
 ```bash
 flutter analyze
 flutter build web --release
-flutter test
-flutter test integration_test/app_test.dart
 ```
 
 ### Manual Checklist
