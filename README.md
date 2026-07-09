@@ -1,17 +1,42 @@
-# flutter_design
+# Flutter Design
 
-A new Flutter project.
+Interactive Material Design documentation app built with Flutter Web.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### Run the App on Web (Port 8080)
+To start the application locally on port 8080, run the following command:
+```bash
+flutter run -d web-server --web-port 8080
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Running Tests
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+This project supports unit, widget, integration, and E2E testing.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 1. Unit & Widget Tests
+To run local unit and widget tests:
+```bash
+flutter test
+```
+
+### 2. Flutter Integration Tests
+To run flow-based integration tests using Flutter's native test package:
+- All integration tests:
+  ```bash
+  flutter test integration_test/
+  ```
+- A specific test file:
+  ```bash
+  flutter test integration_test/app_test.dart
+  ```
+
+### 3. Playwright E2E Tests
+To run Playwright end-to-end tests:
+```bash
+cd test/e2e
+npm install
+npx playwright install chromium
+npm test
+```
+*(Note: Requires the Flutter app to be running at http://localhost:8080)*

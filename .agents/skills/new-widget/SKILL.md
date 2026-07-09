@@ -3,6 +3,7 @@ name: new-widget
 description: >
   Research a Flutter Material widget from official documentation and implement
   it as a new interactive documentation entry in the flutter-design app.
+  Accepts a parameter representing the widget name (e.g. `/new-widget card`).
   This skill contains all conventions, file locations, patterns, and
   integration steps needed to add a widget from scratch.
 ---
@@ -204,9 +205,12 @@ Every new widget entry must be accompanied by automated verification test cases:
 4. Run tests with `flutter test`.
 
 ### Integration Flow tests (in the `integration_test/` directory)
-1. Following the official Flutter integration testing guide (https://docs.flutter.dev/testing/integration-tests), write flow tests under `integration_test/`.
-2. Add or update tests to simulate user flows (e.g., selecting the widget, modifying its properties in the panel, and validating the visual updates).
-3. Execute integration tests using:
-   `flutter test integration_test/app_test.dart`
+1. Create a dedicated test file: `integration_test/widgets/<widget_name>_test.dart`.
+2. Implement verification steps for:
+   - Redirection: verify clicking the sidebar tile navigates correctly to the widget page.
+   - Canvas rendering: check that the component is rendered on the central canvas without errors.
+   - Generated Code: verify code output is displayed with the correct class names.
+3. Run the specific integration test:
+   `flutter test integration_test/widgets/<widget_name>_test.dart`
 
 
