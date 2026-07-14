@@ -10,10 +10,10 @@ class ExpansionTileConfigState extends Equatable {
   final ListTileControlAffinity controlAffinity;
   final Color backgroundColor;
   final Color collapsedBackgroundColor;
-  final Color textColor;
-  final Color collapsedTextColor;
-  final Color iconColor;
-  final Color collapsedIconColor;
+  final Color? textColor;
+  final Color? collapsedTextColor;
+  final Color? iconColor;
+  final Color? collapsedIconColor;
   final bool showDebugBorders;
 
   const ExpansionTileConfigState({
@@ -25,10 +25,10 @@ class ExpansionTileConfigState extends Equatable {
     this.controlAffinity = ListTileControlAffinity.trailing,
     this.backgroundColor = Colors.transparent,
     this.collapsedBackgroundColor = Colors.transparent,
-    this.textColor = Colors.blue,
-    this.collapsedTextColor = Colors.white,
-    this.iconColor = Colors.blue,
-    this.collapsedIconColor = Colors.white,
+    this.textColor,
+    this.collapsedTextColor,
+    this.iconColor,
+    this.collapsedIconColor,
     this.showDebugBorders = false,
   });
 
@@ -42,9 +42,13 @@ class ExpansionTileConfigState extends Equatable {
     Color? backgroundColor,
     Color? collapsedBackgroundColor,
     Color? textColor,
+    bool clearTextColor = false,
     Color? collapsedTextColor,
+    bool clearCollapsedTextColor = false,
     Color? iconColor,
+    bool clearIconColor = false,
     Color? collapsedIconColor,
+    bool clearCollapsedIconColor = false,
     bool? showDebugBorders,
   }) {
     return ExpansionTileConfigState(
@@ -56,10 +60,10 @@ class ExpansionTileConfigState extends Equatable {
       controlAffinity: controlAffinity ?? this.controlAffinity,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       collapsedBackgroundColor: collapsedBackgroundColor ?? this.collapsedBackgroundColor,
-      textColor: textColor ?? this.textColor,
-      collapsedTextColor: collapsedTextColor ?? this.collapsedTextColor,
-      iconColor: iconColor ?? this.iconColor,
-      collapsedIconColor: collapsedIconColor ?? this.collapsedIconColor,
+      textColor: clearTextColor ? null : (textColor ?? this.textColor),
+      collapsedTextColor: clearCollapsedTextColor ? null : (collapsedTextColor ?? this.collapsedTextColor),
+      iconColor: clearIconColor ? null : (iconColor ?? this.iconColor),
+      collapsedIconColor: clearCollapsedIconColor ? null : (collapsedIconColor ?? this.collapsedIconColor),
       showDebugBorders: showDebugBorders ?? this.showDebugBorders,
     );
   }

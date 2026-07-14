@@ -83,13 +83,13 @@ class ExpansionTileProperties extends StatelessWidget {
             const SizedBox(height: 8),
             ColorPickerProperty(
               label: 'Text Color',
-              value: state.textColor,
+              value: state.textColor ?? Theme.of(context).colorScheme.primary,
               onChanged: (v) => bloc.add(UpdateTextColor(v)),
             ),
             const SizedBox(height: 8),
             ColorPickerProperty(
               label: 'Icon Color',
-              value: state.iconColor,
+              value: state.iconColor ?? Theme.of(context).colorScheme.primary,
               onChanged: (v) => bloc.add(UpdateIconColor(v)),
             ),
             const SizedBox(height: 16),
@@ -103,13 +103,13 @@ class ExpansionTileProperties extends StatelessWidget {
             const SizedBox(height: 8),
             ColorPickerProperty(
               label: 'Collapsed Text Color',
-              value: state.collapsedTextColor,
+              value: state.collapsedTextColor ?? Theme.of(context).colorScheme.onSurface,
               onChanged: (v) => bloc.add(UpdateCollapsedTextColor(v)),
             ),
             const SizedBox(height: 8),
             ColorPickerProperty(
               label: 'Collapsed Icon Color',
-              value: state.collapsedIconColor,
+              value: state.collapsedIconColor ?? Theme.of(context).colorScheme.onSurface,
               onChanged: (v) => bloc.add(UpdateCollapsedIconColor(v)),
             ),
             const SizedBox(height: 16),

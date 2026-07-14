@@ -29,17 +29,17 @@ class ExpansionTileCodeGenerator {
     if (state.collapsedBackgroundColor != Colors.transparent) {
       buffer.writeln('  collapsedBackgroundColor: ${CodeGenUtils.colorToString(state.collapsedBackgroundColor)},');
     }
-    if (state.textColor != Colors.blue) {
-      buffer.writeln('  textColor: ${CodeGenUtils.colorToString(state.textColor)},');
+    if (state.textColor != null) {
+      buffer.writeln('  textColor: ${CodeGenUtils.colorToString(state.textColor!)},');
     }
-    if (state.collapsedTextColor != Colors.white) {
-      buffer.writeln('  collapsedTextColor: ${CodeGenUtils.colorToString(state.collapsedTextColor)},');
+    if (state.collapsedTextColor != null) {
+      buffer.writeln('  collapsedTextColor: ${CodeGenUtils.colorToString(state.collapsedTextColor!)},');
     }
-    if (state.iconColor != Colors.blue) {
-      buffer.writeln('  iconColor: ${CodeGenUtils.colorToString(state.iconColor)},');
+    if (state.iconColor != null) {
+      buffer.writeln('  iconColor: ${CodeGenUtils.colorToString(state.iconColor!)},');
     }
-    if (state.collapsedIconColor != Colors.white) {
-      buffer.writeln('  collapsedIconColor: ${CodeGenUtils.colorToString(state.collapsedIconColor)},');
+    if (state.collapsedIconColor != null) {
+      buffer.writeln('  collapsedIconColor: ${CodeGenUtils.colorToString(state.collapsedIconColor!)},');
     }
 
     buffer.writeln('  children: const [');
