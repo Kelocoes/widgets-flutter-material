@@ -10,6 +10,18 @@ To start the application locally on port 8080, run the following command:
 flutter run -d web-server --web-port 8080
 ```
 
+### Build and Serve for Production (Port 3000)
+To build the production web assets and serve them locally:
+1. Build the web app:
+   ```bash
+   flutter build web
+   ```
+2. Serve the build directory using `npx serve` on port 3000:
+   ```bash
+   npx serve build/web -l 3000
+   ```
+
+
 ## Running Tests
 
 This project supports unit, widget, integration, and E2E testing.

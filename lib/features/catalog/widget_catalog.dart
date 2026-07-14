@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/constants/widget_categories.dart';
 import '../../core/models/widget_entry.dart';
+import '../snack_bar_docs/bloc/snack_bar_bloc.dart';
+import '../snack_bar_docs/snack_bar_preview.dart';
+import '../snack_bar_docs/snack_bar_properties.dart';
+import '../snack_bar_docs/snack_bar_code.dart';
+import '../alert_dialog_docs/bloc/alert_dialog_bloc.dart';
+import '../alert_dialog_docs/alert_dialog_preview.dart';
+import '../alert_dialog_docs/alert_dialog_properties.dart';
+import '../alert_dialog_docs/alert_dialog_code.dart';
 import '../container_docs/bloc/container_bloc.dart';
 import '../container_docs/container_preview.dart';
 import '../container_docs/container_properties.dart';
@@ -50,6 +58,38 @@ import '../text_field_docs/bloc/text_field_bloc.dart';
 import '../text_field_docs/text_field_preview.dart';
 import '../text_field_docs/text_field_properties.dart';
 import '../text_field_docs/text_field_code.dart';
+import '../navigation_bar_docs/bloc/navigation_bar_bloc.dart';
+import '../navigation_bar_docs/navigation_bar_preview.dart';
+import '../navigation_bar_docs/navigation_bar_properties.dart';
+import '../navigation_bar_docs/navigation_bar_code.dart';
+import '../navigation_rail_docs/bloc/navigation_rail_bloc.dart';
+import '../navigation_rail_docs/navigation_rail_preview.dart';
+import '../navigation_rail_docs/navigation_rail_properties.dart';
+import '../navigation_rail_docs/navigation_rail_code.dart';
+import '../floating_action_button_docs/bloc/floating_action_button_bloc.dart';
+import '../floating_action_button_docs/floating_action_button_preview.dart';
+import '../floating_action_button_docs/floating_action_button_properties.dart';
+import '../floating_action_button_docs/floating_action_button_code.dart';
+import '../segmented_button_docs/bloc/segmented_button_bloc.dart';
+import '../segmented_button_docs/segmented_button_preview.dart';
+import '../segmented_button_docs/segmented_button_properties.dart';
+import '../segmented_button_docs/segmented_button_code.dart';
+import '../chip_docs/bloc/chip_bloc.dart';
+import '../chip_docs/chip_preview.dart';
+import '../chip_docs/chip_properties.dart';
+import '../chip_docs/chip_code.dart';
+import '../badge_docs/bloc/badge_bloc.dart';
+import '../badge_docs/badge_preview.dart';
+import '../badge_docs/badge_properties.dart';
+import '../badge_docs/badge_code.dart';
+import '../drawer_docs/bloc/drawer_bloc.dart';
+import '../drawer_docs/drawer_preview.dart';
+import '../drawer_docs/drawer_properties.dart';
+import '../drawer_docs/drawer_code.dart';
+import '../list_tile_docs/bloc/list_tile_bloc.dart';
+import '../list_tile_docs/list_tile_preview.dart';
+import '../list_tile_docs/list_tile_properties.dart';
+import '../list_tile_docs/list_tile_code.dart';
 
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
@@ -238,5 +278,155 @@ final List<WidgetEntry> widgetCatalog = [
     ),
     documentation: 'assets/docs/text_field.md',
     buildProvider: _provider<TextFieldConfigBloc>((b) => b as TextFieldConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'FloatingActionButton',
+    description: 'A Floating Action Button (FAB) represents the primary action of a screen.',
+    category: WidgetCategory.input,
+    routeName: 'floating-action-button',
+    icon: Icons.add_circle,
+    createBloc: () => FloatingActionButtonConfigBloc(),
+    buildPreview: () => const FloatingActionButtonPreview(),
+    buildProperties: () => const FloatingActionButtonProperties(),
+    generateCode: (bloc) => FloatingActionButtonCodeGenerator.generate(
+      (bloc as FloatingActionButtonConfigBloc).state,
+    ),
+    documentation: 'assets/docs/floating_action_button.md',
+    buildProvider: _provider<FloatingActionButtonConfigBloc>((b) => b as FloatingActionButtonConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'SegmentedButton',
+    description: 'A SegmentedButton allows users to select a value from a small set of options.',
+    category: WidgetCategory.input,
+    routeName: 'segmented-button',
+    icon: Icons.splitscreen,
+    createBloc: () => SegmentedButtonConfigBloc(),
+    buildPreview: () => const SegmentedButtonPreview(),
+    buildProperties: () => const SegmentedButtonProperties(),
+    generateCode: (bloc) => SegmentedButtonCodeGenerator.generate(
+      (bloc as SegmentedButtonConfigBloc).state,
+    ),
+    documentation: 'assets/docs/segmented_button.md',
+    buildProvider: _provider<SegmentedButtonConfigBloc>((b) => b as SegmentedButtonConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'SnackBar',
+    description: 'A temporary message that snackbars at the bottom of the screen.',
+    category: WidgetCategory.feedback,
+    routeName: 'snack-bar',
+    icon: Icons.info_outline,
+    createBloc: () => SnackBarConfigBloc(),
+    buildPreview: () => const SnackBarPreview(),
+    buildProperties: () => const SnackBarProperties(),
+    generateCode: (bloc) => SnackBarCodeGenerator.generate(
+      (bloc as SnackBarConfigBloc).state,
+    ),
+    documentation: 'assets/docs/snack_bar.md',
+    buildProvider: _provider<SnackBarConfigBloc>((b) => b as SnackBarConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'AlertDialog',
+    description: 'A dialog that alerts the user with an urgent message and actions.',
+    category: WidgetCategory.feedback,
+    routeName: 'alert-dialog',
+    icon: Icons.warning_amber_outlined,
+    createBloc: () => AlertDialogConfigBloc(),
+    buildPreview: () => const AlertDialogPreview(),
+    buildProperties: () => const AlertDialogProperties(),
+    generateCode: (bloc) => AlertDialogCodeGenerator.generate(
+      (bloc as AlertDialogConfigBloc).state,
+    ),
+    documentation: 'assets/docs/alert_dialog.md',
+    buildProvider: _provider<AlertDialogConfigBloc>((b) => b as AlertDialogConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Drawer',
+    description: 'A Material Design panel that slides in horizontally from the edge of a Scaffold to show navigation links.',
+    category: WidgetCategory.navigation,
+    routeName: 'drawer',
+    icon: Icons.menu,
+    createBloc: () => DrawerConfigBloc(),
+    buildPreview: () => const DrawerPreview(),
+    buildProperties: () => const DrawerProperties(),
+    generateCode: (bloc) => DrawerCodeGenerator.generate(
+      (bloc as DrawerConfigBloc).state,
+    ),
+    documentation: 'assets/docs/drawer.md',
+    buildProvider: _provider<DrawerConfigBloc>((b) => b as DrawerConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'ListTile',
+    description: 'A single fixed-height row that typically contains some text as well as a leading or trailing icon.',
+    category: WidgetCategory.display,
+    routeName: 'list-tile',
+    icon: Icons.list,
+    createBloc: () => ListTileConfigBloc(),
+    buildPreview: () => const ListTilePreview(),
+    buildProperties: () => const ListTileProperties(),
+    generateCode: (bloc) => ListTileCodeGenerator.generate(
+      (bloc as ListTileConfigBloc).state,
+    ),
+    documentation: 'assets/docs/list_tile.md',
+    buildProvider: _provider<ListTileConfigBloc>((b) => b as ListTileConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'NavigationBar',
+    description: 'A Material Design 3 bottom navigation bar for switching between primary destinations.',
+    category: WidgetCategory.navigation,
+    routeName: 'navigation-bar',
+    icon: Icons.space_bar,
+    createBloc: () => NavigationBarConfigBloc(),
+    buildPreview: () => const NavigationBarPreview(),
+    buildProperties: () => const NavigationBarProperties(),
+    generateCode: (bloc) => NavigationBarCodeGenerator.generate(
+      (bloc as NavigationBarConfigBloc).state,
+    ),
+    documentation: 'assets/docs/navigation_bar.md',
+    buildProvider: _provider<NavigationBarConfigBloc>((b) => b as NavigationBarConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'NavigationRail',
+    description: 'A Material Design widget displayed on the side of an app for navigation.',
+    category: WidgetCategory.navigation,
+    routeName: 'navigation-rail',
+    icon: Icons.menu_open,
+    createBloc: () => NavigationRailConfigBloc(),
+    buildPreview: () => const NavigationRailPreview(),
+    buildProperties: () => const NavigationRailProperties(),
+    generateCode: (bloc) => NavigationRailCodeGenerator.generate(
+      (bloc as NavigationRailConfigBloc).state,
+    ),
+    documentation: 'assets/docs/navigation_rail.md',
+    buildProvider: _provider<NavigationRailConfigBloc>((b) => b as NavigationRailConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Chip',
+    description: 'A compact Material Design element that represents an attribute, text, entity, or action.',
+    category: WidgetCategory.display,
+    routeName: 'chip',
+    icon: Icons.label,
+    createBloc: () => ChipConfigBloc(),
+    buildPreview: () => const ChipPreview(),
+    buildProperties: () => const ChipProperties(),
+    generateCode: (bloc) => ChipCodeGenerator.generate(
+      (bloc as ChipConfigBloc).state,
+    ),
+    documentation: 'assets/docs/chip.md',
+    buildProvider: _provider<ChipConfigBloc>((b) => b as ChipConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Badge',
+    description: 'A Material Design badge widget used to decorate a child widget with a status indicator, count, or text.',
+    category: WidgetCategory.display,
+    routeName: 'badge',
+    icon: Icons.badge,
+    createBloc: () => BadgeConfigBloc(),
+    buildPreview: () => const BadgePreview(),
+    buildProperties: () => const BadgeProperties(),
+    generateCode: (bloc) => BadgeCodeGenerator.generate(
+      (bloc as BadgeConfigBloc).state,
+    ),
+    documentation: 'assets/docs/badge.md',
+    buildProvider: _provider<BadgeConfigBloc>((b) => b as BadgeConfigBloc),
   ),
 ];

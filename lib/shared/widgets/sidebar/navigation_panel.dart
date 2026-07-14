@@ -52,6 +52,7 @@ class NavigationPanel extends StatelessWidget {
           const Divider(height: 1),
           Expanded(
             child: ListView(
+              key: const PageStorageKey<String>('navigation_panel_list'),
               children: WidgetCategory.values.map((category) {
                 final categoryEntries = grouped[category] ?? [];
                 if (categoryEntries.isEmpty) return const SizedBox.shrink();

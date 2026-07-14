@@ -14,10 +14,10 @@ class TextFieldCodeGenerator {
     }
     if (state.keyboardType != 'text') {
       final kType = state.keyboardType == 'emailAddress' ? 'emailAddress' : 'number';
-      buffer.writeln('  keyboardType: TextInputType.' + kType + ',');
+      buffer.writeln('  keyboardType: TextInputType.$kType,');
     }
     if (state.maxLines != 1) {
-      buffer.writeln('  maxLines: ' + state.maxLines.toString() + ',');
+      buffer.writeln('  maxLines: ${state.maxLines},');
     }
 
     final hasDecoration = state.labelText != 'Label' ||
@@ -33,21 +33,21 @@ class TextFieldCodeGenerator {
         if (state.labelText.isEmpty) {
           buffer.writeln('    labelText: null,');
         } else {
-          buffer.writeln('    labelText: \'' + state.labelText + '\',');
+          buffer.writeln('    labelText: \'${state.labelText}\',');
         }
       }
       if (state.helperText.isNotEmpty) {
-        buffer.writeln('    helperText: \'' + state.helperText + '\',');
+        buffer.writeln('    helperText: \'${state.helperText}\',');
       }
       if (state.hintText.isNotEmpty) {
-        buffer.writeln('    hintText: \'' + state.hintText + '\',');
+        buffer.writeln('    hintText: \'${state.hintText}\',');
       }
       if (state.filled) {
         buffer.writeln('    filled: true,');
       }
       if (state.fillColor != null) {
         final colorStr = CodeGenUtils.colorToString(state.fillColor!);
-        buffer.writeln('    fillColor: ' + colorStr + ',');
+        buffer.writeln('    fillColor: $colorStr,');
       }
       if (state.borderType != 'UnderlineInputBorder') {
         buffer.writeln('    border: const OutlineInputBorder(),');
