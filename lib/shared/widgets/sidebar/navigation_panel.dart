@@ -92,7 +92,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
 
                 return ExpansionTile(
                   // Dynamic key forces reconstruction to open/close accordion panels
-                  key: ValueKey<String>('category_${category.name}_$isExpanded'),
+                  key: PageStorageKey<String>('category_${category.name}_$isExpanded'),
                   leading: Icon(category.icon),
                   title: Text(category.label),
                   initiallyExpanded: isExpanded,
@@ -123,7 +123,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
                       selectedTileColor: Theme.of(context)
                           .colorScheme
                           .primary
-                          .withValues(alpha: 0.15),
+                          .withAlpha(38),
                       onTap: () => widget.onWidgetSelected(entry.routeName),
                     );
                   }).toList(),
