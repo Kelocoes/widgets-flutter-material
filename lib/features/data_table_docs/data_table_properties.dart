@@ -101,7 +101,7 @@ class DataTableProperties extends StatelessWidget {
               label: 'Custom Heading Row Color',
               value: state.headingRowColor != null,
               onChanged: (enabled) {
-                bloc.add(UpdateHeadingRowColor(enabled ? Colors.blue.withOpacity(0.2) : null));
+                bloc.add(UpdateHeadingRowColor(enabled ? Colors.blue.withValues(alpha: 0.2) : null));
               },
             ),
             if (state.headingRowColor != null) ...[
@@ -118,7 +118,7 @@ class DataTableProperties extends StatelessWidget {
               label: 'Custom Data Row Color',
               value: state.dataRowColor != null,
               onChanged: (enabled) {
-                bloc.add(UpdateDataRowColor(enabled ? Colors.grey.withOpacity(0.1) : null));
+                bloc.add(UpdateDataRowColor(enabled ? Colors.grey.withValues(alpha: 0.1) : null));
               },
             ),
             if (state.dataRowColor != null) ...[
