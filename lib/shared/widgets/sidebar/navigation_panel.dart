@@ -20,10 +20,14 @@ class NavigationPanel extends StatefulWidget {
 
 class _NavigationPanelState extends State<NavigationPanel> {
   WidgetCategory? _expandedCategory;
+  final Map<WidgetCategory, ExpansionTileController> _controllers = {};
 
   @override
   void initState() {
     super.initState();
+    for (var category in WidgetCategory.values) {
+      _controllers[category] = ExpansionTileController();
+    }
     _autoExpandCategoryForSelectedRoute();
   }
 
@@ -42,6 +46,11 @@ class _NavigationPanelState extends State<NavigationPanel> {
         orElse: () => widget.entries.first,
       );
       _expandedCategory = selectedEntry.category;
+      if (_expandedCategory != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _controllers[_expandedCategory]?.expand();
+        });
+      }
     }
   }
 
@@ -91,8 +100,8 @@ class _NavigationPanelState extends State<NavigationPanel> {
                 final isExpanded = _expandedCategory == category;
 
                 return ExpansionTile(
-                  // Dynamic key forces reconstruction to open/close accordion panels
-                  key: PageStorageKey<String>('category_${category.name}_$isExpanded'),
+                  key: PageStorageKey<String>('category_${category.name}'),
+                  controller: _controllers[category],
                   leading: Icon(category.icon),
                   title: Text(category.label),
                   initiallyExpanded: isExpanded,
@@ -100,6 +109,12 @@ class _NavigationPanelState extends State<NavigationPanel> {
                     setState(() {
                       if (expanded) {
                         _expandedCategory = category;
+                        // Collapse all other categories
+                        for (var otherCategory in WidgetCategory.values) {
+                          if (otherCategory != category) {
+                            _controllers[otherCategory]?.collapse();
+                          }
+                        }
                       } else {
                         if (_expandedCategory == category) {
                           _expandedCategory = null;
