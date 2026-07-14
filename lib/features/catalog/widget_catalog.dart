@@ -175,6 +175,94 @@ import '../wrap_docs/wrap_preview.dart';
 import '../wrap_docs/wrap_properties.dart';
 import '../wrap_docs/wrap_code.dart';
 
+// New Imports (Batch 1: SizedBox, Expanded, ListView, IconButton, RangeSlider)
+import '../sized_box_docs/bloc/sized_box_bloc.dart';
+import '../sized_box_docs/sized_box_preview.dart';
+import '../sized_box_docs/sized_box_properties.dart';
+import '../sized_box_docs/sized_box_code.dart';
+import '../expanded_docs/bloc/expanded_bloc.dart';
+import '../expanded_docs/expanded_preview.dart';
+import '../expanded_docs/expanded_properties.dart';
+import '../expanded_docs/expanded_code.dart';
+import '../list_view_docs/bloc/list_view_bloc.dart';
+import '../list_view_docs/list_view_preview.dart';
+import '../list_view_docs/list_view_properties.dart';
+import '../list_view_docs/list_view_code.dart';
+import '../icon_button_docs/bloc/icon_button_bloc.dart';
+import '../icon_button_docs/icon_button_preview.dart';
+import '../icon_button_docs/icon_button_properties.dart';
+import '../icon_button_docs/icon_button_code.dart';
+import '../range_slider_docs/bloc/range_slider_bloc.dart';
+import '../range_slider_docs/range_slider_preview.dart';
+import '../range_slider_docs/range_slider_properties.dart';
+import '../range_slider_docs/range_slider_code.dart';
+
+// New Imports (Batch 2: CheckboxListTile, Divider, SelectableText, Table, AnimatedContainer)
+import '../checkbox_list_tile_docs/bloc/checkbox_list_tile_bloc.dart';
+import '../checkbox_list_tile_docs/checkbox_list_tile_preview.dart';
+import '../checkbox_list_tile_docs/checkbox_list_tile_properties.dart';
+import '../checkbox_list_tile_docs/checkbox_list_tile_code.dart';
+import '../divider_docs/bloc/divider_bloc.dart';
+import '../divider_docs/divider_preview.dart';
+import '../divider_docs/divider_properties.dart';
+import '../divider_docs/divider_code.dart';
+import '../selectable_text_docs/bloc/selectable_text_bloc.dart';
+import '../selectable_text_docs/selectable_text_preview.dart';
+import '../selectable_text_docs/selectable_text_properties.dart';
+import '../selectable_text_docs/selectable_text_code.dart';
+import '../table_docs/bloc/table_bloc.dart';
+import '../table_docs/table_preview.dart';
+import '../table_docs/table_properties.dart';
+import '../table_docs/table_code.dart';
+import '../animated_container_docs/bloc/animated_container_bloc.dart';
+import '../animated_container_docs/animated_container_preview.dart';
+import '../animated_container_docs/animated_container_properties.dart';
+import '../animated_container_docs/animated_container_code.dart';
+
+// New Imports (Batch 3: Clip, BoxDecoration, BottomAppBar, NavigationDrawer, SimpleDialog)
+import '../clip_docs/bloc/clip_bloc.dart';
+import '../clip_docs/clip_preview.dart';
+import '../clip_docs/clip_properties.dart';
+import '../clip_docs/clip_code.dart';
+import '../box_decoration_docs/bloc/box_decoration_bloc.dart';
+import '../box_decoration_docs/box_decoration_preview.dart';
+import '../box_decoration_docs/box_decoration_properties.dart';
+import '../box_decoration_docs/box_decoration_code.dart';
+import '../bottom_app_bar_docs/bloc/bottom_app_bar_bloc.dart';
+import '../bottom_app_bar_docs/bottom_app_bar_preview.dart';
+import '../bottom_app_bar_docs/bottom_app_bar_properties.dart';
+import '../bottom_app_bar_docs/bottom_app_bar_code.dart';
+import '../navigation_drawer_docs/bloc/navigation_drawer_bloc.dart';
+import '../navigation_drawer_docs/navigation_drawer_preview.dart';
+import '../navigation_drawer_docs/navigation_drawer_properties.dart';
+import '../navigation_drawer_docs/navigation_drawer_code.dart';
+import '../simple_dialog_docs/bloc/simple_dialog_bloc.dart';
+import '../simple_dialog_docs/simple_dialog_preview.dart';
+import '../simple_dialog_docs/simple_dialog_properties.dart';
+import '../simple_dialog_docs/simple_dialog_code.dart';
+
+// New Imports (Batch 4: RefreshIndicator, Draggable, AnimatedList, FutureBuilder, Form)
+import '../refresh_indicator_docs/bloc/refresh_indicator_bloc.dart';
+import '../refresh_indicator_docs/refresh_indicator_preview.dart';
+import '../refresh_indicator_docs/refresh_indicator_properties.dart';
+import '../refresh_indicator_docs/refresh_indicator_code.dart';
+import '../draggable_docs/bloc/draggable_bloc.dart';
+import '../draggable_docs/draggable_preview.dart';
+import '../draggable_docs/draggable_properties.dart';
+import '../draggable_docs/draggable_code.dart';
+import '../animated_list_docs/bloc/animated_list_bloc.dart';
+import '../animated_list_docs/animated_list_preview.dart';
+import '../animated_list_docs/animated_list_properties.dart';
+import '../animated_list_docs/animated_list_code.dart';
+import '../future_builder_docs/bloc/future_builder_bloc.dart';
+import '../future_builder_docs/future_builder_preview.dart';
+import '../future_builder_docs/future_builder_properties.dart';
+import '../future_builder_docs/future_builder_code.dart';
+import '../form_docs/bloc/form_bloc.dart';
+import '../form_docs/form_preview.dart';
+import '../form_docs/form_properties.dart';
+import '../form_docs/form_code.dart';
+
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
     (bloc, child) => BlocProvider<B>.value(
@@ -814,5 +902,305 @@ final List<WidgetEntry> widgetCatalog = [
     ),
     documentation: 'assets/docs/wrap.md',
     buildProvider: _provider<WrapConfigBloc>((b) => b as WrapConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'SizedBox',
+    description: 'A box with a specified size.',
+    category: WidgetCategory.layout,
+    routeName: 'sized-box',
+    icon: Icons.check_box_outline_blank_sharp,
+    createBloc: () => SizedBoxConfigBloc(),
+    buildPreview: () => const SizedBoxPreview(),
+    buildProperties: () => const SizedBoxProperties(),
+    generateCode: (bloc) => SizedBoxCodeGenerator.generate(
+      (bloc as SizedBoxConfigBloc).state,
+    ),
+    documentation: 'assets/docs/sized_box.md',
+    buildProvider: _provider<SizedBoxConfigBloc>((b) => b as SizedBoxConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Expanded',
+    description: 'A widget that expands a child of a Row, Column, or Flex.',
+    category: WidgetCategory.layout,
+    routeName: 'expanded',
+    icon: Icons.expand,
+    createBloc: () => ExpandedConfigBloc(),
+    buildPreview: () => const ExpandedPreview(),
+    buildProperties: () => const ExpandedProperties(),
+    generateCode: (bloc) => ExpandedCodeGenerator.generate(
+      (bloc as ExpandedConfigBloc).state,
+    ),
+    documentation: 'assets/docs/expanded.md',
+    buildProvider: _provider<ExpandedConfigBloc>((b) => b as ExpandedConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'ListView',
+    description: 'A scrollable, linear list of widgets.',
+    category: WidgetCategory.layout,
+    routeName: 'list-view',
+    icon: Icons.view_list,
+    createBloc: () => ListViewConfigBloc(),
+    buildPreview: () => const ListViewPreview(),
+    buildProperties: () => const ListViewProperties(),
+    generateCode: (bloc) => ListViewCodeGenerator.generate(
+      (bloc as ListViewConfigBloc).state,
+    ),
+    documentation: 'assets/docs/list_view.md',
+    buildProvider: _provider<ListViewConfigBloc>((b) => b as ListViewConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'IconButton',
+    description: 'A Material Design icon button.',
+    category: WidgetCategory.input,
+    routeName: 'icon-button',
+    icon: Icons.crop_free,
+    createBloc: () => IconButtonConfigBloc(),
+    buildPreview: () => const IconButtonPreview(),
+    buildProperties: () => const IconButtonProperties(),
+    generateCode: (bloc) => IconButtonCodeGenerator.generate(
+      (bloc as IconButtonConfigBloc).state,
+    ),
+    documentation: 'assets/docs/icon_button.md',
+    buildProvider: _provider<IconButtonConfigBloc>((b) => b as IconButtonConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'RangeSlider',
+    description: 'A Material Design slider for selecting a range of values.',
+    category: WidgetCategory.input,
+    routeName: 'range-slider',
+    icon: Icons.linear_scale_sharp,
+    createBloc: () => RangeSliderConfigBloc(),
+    buildPreview: () => const RangeSliderPreview(),
+    buildProperties: () => const RangeSliderProperties(),
+    generateCode: (bloc) => RangeSliderCodeGenerator.generate(
+      (bloc as RangeSliderConfigBloc).state,
+    ),
+    documentation: 'assets/docs/range_slider.md',
+    buildProvider: _provider<RangeSliderConfigBloc>((b) => b as RangeSliderConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'CheckboxListTile',
+    description: 'A ListTile with a Checkbox.',
+    category: WidgetCategory.input,
+    routeName: 'checkbox-list-tile',
+    icon: Icons.checklist,
+    createBloc: () => CheckboxListTileConfigBloc(),
+    buildPreview: () => const CheckboxListTilePreview(),
+    buildProperties: () => const CheckboxListTileProperties(),
+    generateCode: (bloc) => CheckboxListTileCodeGenerator.generate(
+      (bloc as CheckboxListTileConfigBloc).state,
+    ),
+    documentation: 'assets/docs/checkbox_list_tile.md',
+    buildProvider: _provider<CheckboxListTileConfigBloc>((b) => b as CheckboxListTileConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Divider',
+    description: 'A thin horizontal line with padding on either side.',
+    category: WidgetCategory.display,
+    routeName: 'divider',
+    icon: Icons.horizontal_rule_rounded,
+    createBloc: () => DividerConfigBloc(),
+    buildPreview: () => const DividerPreview(),
+    buildProperties: () => const DividerProperties(),
+    generateCode: (bloc) => DividerCodeGenerator.generate(
+      (bloc as DividerConfigBloc).state,
+    ),
+    documentation: 'assets/docs/divider.md',
+    buildProvider: _provider<DividerConfigBloc>((b) => b as DividerConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'SelectableText',
+    description: 'A run of text that supports selection and copy-paste.',
+    category: WidgetCategory.display,
+    routeName: 'selectable-text',
+    icon: Icons.text_fields_sharp,
+    createBloc: () => SelectableTextConfigBloc(),
+    buildPreview: () => const SelectableTextPreview(),
+    buildProperties: () => const SelectableTextProperties(),
+    generateCode: (bloc) => SelectableTextCodeGenerator.generate(
+      (bloc as SelectableTextConfigBloc).state,
+    ),
+    documentation: 'assets/docs/selectable_text.md',
+    buildProvider: _provider<SelectableTextConfigBloc>((b) => b as SelectableTextConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Table',
+    description: 'A widget that uses the table layout algorithm.',
+    category: WidgetCategory.display,
+    routeName: 'table',
+    icon: Icons.grid_on_outlined,
+    createBloc: () => TableConfigBloc(),
+    buildPreview: () => const TablePreview(),
+    buildProperties: () => const TableProperties(),
+    generateCode: (bloc) => TableCodeGenerator.generate(
+      (bloc as TableConfigBloc).state,
+    ),
+    documentation: 'assets/docs/table.md',
+    buildProvider: _provider<TableConfigBloc>((b) => b as TableConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'AnimatedContainer',
+    description: 'An animated version of Container.',
+    category: WidgetCategory.display,
+    routeName: 'animated-container',
+    icon: Icons.gif_box,
+    createBloc: () => AnimatedContainerConfigBloc(),
+    buildPreview: () => const AnimatedContainerPreview(),
+    buildProperties: () => const AnimatedContainerProperties(),
+    generateCode: (bloc) => AnimatedContainerCodeGenerator.generate(
+      (bloc as AnimatedContainerConfigBloc).state,
+    ),
+    documentation: 'assets/docs/animated_container.md',
+    buildProvider: _provider<AnimatedContainerConfigBloc>((b) => b as AnimatedContainerConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Clip',
+    description: 'A wrapper entry demonstrating ClipRRect and ClipOval widgets.',
+    category: WidgetCategory.display,
+    routeName: 'clip',
+    icon: Icons.rounded_corner,
+    createBloc: () => ClipConfigBloc(),
+    buildPreview: () => const ClipPreview(),
+    buildProperties: () => const ClipProperties(),
+    generateCode: (bloc) => ClipCodeGenerator.generate(
+      (bloc as ClipConfigBloc).state,
+    ),
+    documentation: 'assets/docs/clip.md',
+    buildProvider: _provider<ClipConfigBloc>((b) => b as ClipConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'BoxDecoration',
+    description: 'An immutable description of how to paint a box.',
+    category: WidgetCategory.display,
+    routeName: 'box-decoration',
+    icon: Icons.palette_outlined,
+    createBloc: () => BoxDecorationConfigBloc(),
+    buildPreview: () => const BoxDecorationPreview(),
+    buildProperties: () => const BoxDecorationProperties(),
+    generateCode: (bloc) => BoxDecorationCodeGenerator.generate(
+      (bloc as BoxDecorationConfigBloc).state,
+    ),
+    documentation: 'assets/docs/box_decoration.md',
+    buildProvider: _provider<BoxDecorationConfigBloc>((b) => b as BoxDecorationConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'BottomAppBar',
+    description: 'A container that is typically positioned at the bottom of a Scaffold.',
+    category: WidgetCategory.navigation,
+    routeName: 'bottom-app-bar',
+    icon: Icons.border_bottom,
+    createBloc: () => BottomAppBarConfigBloc(),
+    buildPreview: () => const BottomAppBarPreview(),
+    buildProperties: () => const BottomAppBarProperties(),
+    generateCode: (bloc) => BottomAppBarCodeGenerator.generate(
+      (bloc as BottomAppBarConfigBloc).state,
+    ),
+    documentation: 'assets/docs/bottom_app_bar.md',
+    buildProvider: _provider<BottomAppBarConfigBloc>((b) => b as BottomAppBarConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'NavigationDrawer',
+    description: 'A Material Design navigation drawer widget.',
+    category: WidgetCategory.navigation,
+    routeName: 'navigation-drawer',
+    icon: Icons.view_sidebar_rounded,
+    createBloc: () => NavigationDrawerConfigBloc(),
+    buildPreview: () => const NavigationDrawerPreview(),
+    buildProperties: () => const NavigationDrawerProperties(),
+    generateCode: (bloc) => NavigationDrawerCodeGenerator.generate(
+      (bloc as NavigationDrawerConfigBloc).state,
+    ),
+    documentation: 'assets/docs/navigation_drawer.md',
+    buildProvider: _provider<NavigationDrawerConfigBloc>((b) => b as NavigationDrawerConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'SimpleDialog',
+    description: 'A simple Material Design dialog.',
+    category: WidgetCategory.feedback,
+    routeName: 'simple-dialog',
+    icon: Icons.picture_in_picture_alt,
+    createBloc: () => SimpleDialogConfigBloc(),
+    buildPreview: () => const SimpleDialogPreview(),
+    buildProperties: () => const SimpleDialogProperties(),
+    generateCode: (bloc) => SimpleDialogCodeGenerator.generate(
+      (bloc as SimpleDialogConfigBloc).state,
+    ),
+    documentation: 'assets/docs/simple_dialog.md',
+    buildProvider: _provider<SimpleDialogConfigBloc>((b) => b as SimpleDialogConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'RefreshIndicator',
+    description: 'A Material Design widget that supports "pull-to-refresh" interactions.',
+    category: WidgetCategory.feedback,
+    routeName: 'refresh-indicator',
+    icon: Icons.refresh_sharp,
+    createBloc: () => RefreshIndicatorConfigBloc(),
+    buildPreview: () => const RefreshIndicatorPreview(),
+    buildProperties: () => const RefreshIndicatorProperties(),
+    generateCode: (bloc) => RefreshIndicatorCodeGenerator.generate(
+      (bloc as RefreshIndicatorConfigBloc).state,
+    ),
+    documentation: 'assets/docs/refresh_indicator.md',
+    buildProvider: _provider<RefreshIndicatorConfigBloc>((b) => b as RefreshIndicatorConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Draggable',
+    description: 'A widget that can be dragged from its original position.',
+    category: WidgetCategory.feedback,
+    routeName: 'draggable',
+    icon: Icons.back_hand_sharp,
+    createBloc: () => DraggableConfigBloc(),
+    buildPreview: () => const DraggablePreview(),
+    buildProperties: () => const DraggableProperties(),
+    generateCode: (bloc) => DraggableCodeGenerator.generate(
+      (bloc as DraggableConfigBloc).state,
+    ),
+    documentation: 'assets/docs/draggable.md',
+    buildProvider: _provider<DraggableConfigBloc>((b) => b as DraggableConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'AnimatedList',
+    description: 'A scrollable container widget that animates insertion and removal of items.',
+    category: WidgetCategory.layout,
+    routeName: 'animated-list',
+    icon: Icons.dynamic_feed_sharp,
+    createBloc: () => AnimatedListConfigBloc(),
+    buildPreview: () => const AnimatedListPreview(),
+    buildProperties: () => const AnimatedListProperties(),
+    generateCode: (bloc) => AnimatedListCodeGenerator.generate(
+      (bloc as AnimatedListConfigBloc).state,
+    ),
+    documentation: 'assets/docs/animated_list.md',
+    buildProvider: _provider<AnimatedListConfigBloc>((b) => b as AnimatedListConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'FutureBuilder',
+    description: 'A widget that builds itself based on the latest snapshot of interaction with a Future.',
+    category: WidgetCategory.feedback,
+    routeName: 'future-builder',
+    icon: Icons.hourglass_empty_sharp,
+    createBloc: () => FutureBuilderConfigBloc(),
+    buildPreview: () => const FutureBuilderPreview(),
+    buildProperties: () => const FutureBuilderProperties(),
+    generateCode: (bloc) => FutureBuilderCodeGenerator.generate(
+      (bloc as FutureBuilderConfigBloc).state,
+    ),
+    documentation: 'assets/docs/future_builder.md',
+    buildProvider: _provider<FutureBuilderConfigBloc>((b) => b as FutureBuilderConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Form',
+    description: 'A container widget for grouping together and validating multiple form field inputs.',
+    category: WidgetCategory.input,
+    routeName: 'form',
+    icon: Icons.format_align_justify,
+    createBloc: () => FormConfigBloc(),
+    buildPreview: () => const FormPreview(),
+    buildProperties: () => const FormProperties(),
+    generateCode: (bloc) => FormCodeGenerator.generate(
+      (bloc as FormConfigBloc).state,
+    ),
+    documentation: 'assets/docs/form.md',
+    buildProvider: _provider<FormConfigBloc>((b) => b as FormConfigBloc),
   ),
 ];

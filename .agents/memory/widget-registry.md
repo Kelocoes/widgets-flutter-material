@@ -15,6 +15,10 @@ This file tracks all implemented widget documentation entries.
 | Stack | `/widget/stack` | `lib/features/stack_docs/` | Done |
 | GridView | `/widget/grid-view` | `lib/features/grid_view_docs/` | Done |
 | Wrap | `/widget/wrap` | `lib/features/wrap_docs/` | Done |
+| SizedBox | `/widget/sized-box` | `lib/features/sized_box_docs/` | Done |
+| Expanded | `/widget/expanded` | `lib/features/expanded_docs/` | Done |
+| ListView | `/widget/list-view` | `lib/features/list_view_docs/` | Done |
+| AnimatedList | `/widget/animated-list` | `lib/features/animated_list_docs/` | Done |
 
 ### Input
 | Widget | Route | Directory | Status |
@@ -31,6 +35,10 @@ This file tracks all implemented widget documentation entries.
 | DatePicker | `/widget/date-picker` | `lib/features/date_picker_docs/` | Done |
 | SearchBar | `/widget/search-bar` | `lib/features/search_bar_docs/` | Done |
 | TimePicker | `/widget/time-picker` | `lib/features/time_picker_docs/` | Done |
+| IconButton | `/widget/icon-button` | `lib/features/icon_button_docs/` | Done |
+| RangeSlider | `/widget/range-slider` | `lib/features/range_slider_docs/` | Done |
+| CheckboxListTile | `/widget/checkbox-list-tile` | `lib/features/checkbox_list_tile_docs/` | Done |
+| Form | `/widget/form` | `lib/features/form_docs/` | Done |
 
 ### Display
 | Widget | Route | Directory | Status |
@@ -45,6 +53,12 @@ This file tracks all implemented widget documentation entries.
 | CircleAvatar | `/widget/circle-avatar` | `lib/features/circle_avatar_docs/` | Done |
 | DataTable | `/widget/data-table` | `lib/features/data_table_docs/` | Done |
 | ExpansionTile | `/widget/expansion-tile` | `lib/features/expansion_tile_docs/` | Done |
+| Divider | `/widget/divider` | `lib/features/divider_docs/` | Done |
+| SelectableText | `/widget/selectable-text` | `lib/features/selectable_text_docs/` | Done |
+| Table | `/widget/table` | `lib/features/table_docs/` | Done |
+| AnimatedContainer | `/widget/animated-container` | `lib/features/animated_container_docs/` | Done |
+| Clip | `/widget/clip` | `lib/features/clip_docs/` | Done |
+| BoxDecoration | `/widget/box-decoration` | `lib/features/box_decoration_docs/` | Done |
 
 ### Navigation
 | Widget | Route | Directory | Status |
@@ -55,6 +69,8 @@ This file tracks all implemented widget documentation entries.
 | TabBar | `/widget/tab-bar` | `lib/features/tab_bar_docs/` | Done |
 | AppBar | `/widget/app-bar` | `lib/features/app_bar_docs/` | Done |
 | PopupMenuButton | `/widget/popup-menu-button` | `lib/features/popup_menu_button_docs/` | Done |
+| BottomAppBar | `/widget/bottom-app-bar` | `lib/features/bottom_app_bar_docs/` | Done |
+| NavigationDrawer | `/widget/navigation-drawer` | `lib/features/navigation_drawer_docs/` | Done |
 
 ### Feedback
 | Widget | Route | Directory | Status |
@@ -66,11 +82,15 @@ This file tracks all implemented widget documentation entries.
 | LinearProgressIndicator | `/widget/linear-progress-indicator` | `lib/features/linear_progress_indicator_docs/` | Done |
 | BottomSheet | `/widget/bottom-sheet` | `lib/features/bottom_sheet_docs/` | Done |
 | Stepper | `/widget/stepper` | `lib/features/stepper_docs/` | Done |
+| SimpleDialog | `/widget/simple-dialog` | `lib/features/simple_dialog_docs/` | Done |
+| RefreshIndicator | `/widget/refresh-indicator` | `lib/features/refresh_indicator_docs/` | Done |
+| Draggable | `/widget/draggable` | `lib/features/draggable_docs/` | Done |
+| FutureBuilder | `/widget/future-builder` | `lib/features/future_builder_docs/` | Done |
 
 ## Planned Widgets (Backlog)
 These widgets are candidates for future implementation via /new-widget:
-- Layout: Center, SizedBox, Expanded, Flexible
+- Layout: Center, Expanded, Flexible
 - Input:
-- Display: Divider
-- Navigation: BottomAppBar
+- Display:
+- Navigation:
 - Feedback: Dialog
