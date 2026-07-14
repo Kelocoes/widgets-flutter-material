@@ -13,6 +13,8 @@ This file tracks all implemented widget documentation entries.
 | Row | `/widget/row` | `lib/features/row_docs/` | Done |
 | Column | `/widget/column` | `lib/features/column_docs/` | Done |
 | Stack | `/widget/stack` | `lib/features/stack_docs/` | Done |
+| GridView | `/widget/grid-view` | `lib/features/grid_view_docs/` | Done |
+| Wrap | `/widget/wrap` | `lib/features/wrap_docs/` | Done |
 
 ### Input
 | Widget | Route | Directory | Status |
@@ -27,6 +29,8 @@ This file tracks all implemented widget documentation entries.
 | DropdownButton | `/widget/dropdown-button` | `lib/features/dropdown_button_docs/` | Done |
 | Radio | `/widget/radio` | `lib/features/radio_docs/` | Done |
 | DatePicker | `/widget/date-picker` | `lib/features/date_picker_docs/` | Done |
+| SearchBar | `/widget/search-bar` | `lib/features/search_bar_docs/` | Done |
+| TimePicker | `/widget/time-picker` | `lib/features/time_picker_docs/` | Done |
 
 ### Display
 | Widget | Route | Directory | Status |
@@ -40,6 +44,7 @@ This file tracks all implemented widget documentation entries.
 | Badge | `/widget/badge` | `lib/features/badge_docs/` | Done |
 | CircleAvatar | `/widget/circle-avatar` | `lib/features/circle_avatar_docs/` | Done |
 | DataTable | `/widget/data-table` | `lib/features/data_table_docs/` | Done |
+| ExpansionTile | `/widget/expansion-tile` | `lib/features/expansion_tile_docs/` | Done |
 
 ### Navigation
 | Widget | Route | Directory | Status |
@@ -48,6 +53,8 @@ This file tracks all implemented widget documentation entries.
 | NavigationBar | `/widget/navigation-bar` | `lib/features/navigation_bar_docs/` | Done |
 | NavigationRail | `/widget/navigation-rail` | `lib/features/navigation_rail_docs/` | Done |
 | TabBar | `/widget/tab-bar` | `lib/features/tab_bar_docs/` | Done |
+| AppBar | `/widget/app-bar` | `lib/features/app_bar_docs/` | Done |
+| PopupMenuButton | `/widget/popup-menu-button` | `lib/features/popup_menu_button_docs/` | Done |
 
 ### Feedback
 | Widget | Route | Directory | Status |
@@ -56,11 +63,14 @@ This file tracks all implemented widget documentation entries.
 | AlertDialog | `/widget/alert-dialog` | `lib/features/alert_dialog_docs/` | Done |
 | Tooltip | `/widget/tooltip` | `lib/features/tooltip_docs/` | Done |
 | CircularProgressIndicator | `/widget/circular-progress-indicator` | `lib/features/circular_progress_indicator_docs/` | Done |
+| LinearProgressIndicator | `/widget/linear-progress-indicator` | `lib/features/linear_progress_indicator_docs/` | Done |
+| BottomSheet | `/widget/bottom-sheet` | `lib/features/bottom_sheet_docs/` | Done |
+| Stepper | `/widget/stepper` | `lib/features/stepper_docs/` | Done |
 
 ## Planned Widgets (Backlog)
 These widgets are candidates for future implementation via /new-widget:
-- Layout: Center, SizedBox, Wrap, Expanded, Flexible, GridView
-- Input: 
+- Layout: Center, SizedBox, Expanded, Flexible
+- Input:
 - Display: Divider
-- Navigation: AppBar, BottomNavigationBar, TabBar, BottomAppBar
-- Feedback: Dialog, CircularProgressIndicator, LinearProgressIndicator
+- Navigation: BottomAppBar
+- Feedback: Dialog

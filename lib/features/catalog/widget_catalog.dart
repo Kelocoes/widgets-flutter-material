@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/constants/widget_categories.dart';
 import '../../core/models/widget_entry.dart';
+
+// Original Imports
 import '../snack_bar_docs/bloc/snack_bar_bloc.dart';
 import '../snack_bar_docs/snack_bar_preview.dart';
 import '../snack_bar_docs/snack_bar_properties.dart';
@@ -114,7 +116,6 @@ import '../tab_bar_docs/bloc/tab_bar_bloc.dart';
 import '../tab_bar_docs/tab_bar_preview.dart';
 import '../tab_bar_docs/tab_bar_properties.dart';
 import '../tab_bar_docs/tab_bar_code.dart';
-
 import '../dropdown_button_docs/bloc/dropdown_button_bloc.dart';
 import '../dropdown_button_docs/dropdown_button_preview.dart';
 import '../dropdown_button_docs/dropdown_button_properties.dart';
@@ -131,6 +132,48 @@ import '../date_picker_docs/bloc/date_picker_bloc.dart';
 import '../date_picker_docs/date_picker_preview.dart';
 import '../date_picker_docs/date_picker_properties.dart';
 import '../date_picker_docs/date_picker_code.dart';
+
+// New Imports (Batch 1, 2, 3)
+import '../app_bar_docs/bloc/app_bar_bloc.dart';
+import '../app_bar_docs/app_bar_preview.dart';
+import '../app_bar_docs/app_bar_properties.dart';
+import '../app_bar_docs/app_bar_code.dart';
+import '../linear_progress_indicator_docs/bloc/linear_progress_indicator_bloc.dart';
+import '../linear_progress_indicator_docs/linear_progress_indicator_preview.dart';
+import '../linear_progress_indicator_docs/linear_progress_indicator_properties.dart';
+import '../linear_progress_indicator_docs/linear_progress_indicator_code.dart';
+import '../expansion_tile_docs/bloc/expansion_tile_bloc.dart';
+import '../expansion_tile_docs/expansion_tile_preview.dart';
+import '../expansion_tile_docs/expansion_tile_properties.dart';
+import '../expansion_tile_docs/expansion_tile_code.dart';
+import '../bottom_sheet_docs/bloc/bottom_sheet_bloc.dart';
+import '../bottom_sheet_docs/bottom_sheet_preview.dart';
+import '../bottom_sheet_docs/bottom_sheet_properties.dart';
+import '../bottom_sheet_docs/bottom_sheet_code.dart';
+import '../grid_view_docs/bloc/grid_view_bloc.dart';
+import '../grid_view_docs/grid_view_preview.dart';
+import '../grid_view_docs/grid_view_properties.dart';
+import '../grid_view_docs/grid_view_code.dart';
+import '../search_bar_docs/bloc/search_bar_bloc.dart';
+import '../search_bar_docs/search_bar_preview.dart';
+import '../search_bar_docs/search_bar_properties.dart';
+import '../search_bar_docs/search_bar_code.dart';
+import '../popup_menu_button_docs/bloc/popup_menu_button_bloc.dart';
+import '../popup_menu_button_docs/popup_menu_button_preview.dart';
+import '../popup_menu_button_docs/popup_menu_button_properties.dart';
+import '../popup_menu_button_docs/popup_menu_button_code.dart';
+import '../stepper_docs/bloc/stepper_bloc.dart';
+import '../stepper_docs/stepper_preview.dart';
+import '../stepper_docs/stepper_properties.dart';
+import '../stepper_docs/stepper_code.dart';
+import '../time_picker_docs/bloc/time_picker_bloc.dart';
+import '../time_picker_docs/time_picker_preview.dart';
+import '../time_picker_docs/time_picker_properties.dart';
+import '../time_picker_docs/time_picker_code.dart';
+import '../wrap_docs/bloc/wrap_bloc.dart';
+import '../wrap_docs/wrap_preview.dart';
+import '../wrap_docs/wrap_properties.dart';
+import '../wrap_docs/wrap_code.dart';
 
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
@@ -619,5 +662,157 @@ final List<WidgetEntry> widgetCatalog = [
     ),
     documentation: 'assets/docs/date_picker.md',
     buildProvider: _provider<DatePickerConfigBloc>((b) => b as DatePickerConfigBloc),
+  ),
+
+  // New Entries
+  WidgetEntry(
+    name: 'AppBar',
+    description: 'A Material Design app bar that consists of a toolbar and potentially other widgets.',
+    category: WidgetCategory.navigation,
+    routeName: 'app-bar',
+    icon: Icons.menu_open,
+    createBloc: () => AppBarConfigBloc(),
+    buildPreview: () => const AppBarPreview(),
+    buildProperties: () => const AppBarProperties(),
+    generateCode: (bloc) => AppBarCodeGenerator.generate(
+      (bloc as AppBarConfigBloc).state,
+    ),
+    documentation: 'assets/docs/app_bar.md',
+    buildProvider: _provider<AppBarConfigBloc>((b) => b as AppBarConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'LinearProgressIndicator',
+    description: 'A Material Design linear progress indicator, also known as a progress bar.',
+    category: WidgetCategory.feedback,
+    routeName: 'linear-progress-indicator',
+    icon: Icons.horizontal_rule,
+    createBloc: () => LinearProgressIndicatorConfigBloc(),
+    buildPreview: () => const LinearProgressIndicatorPreview(),
+    buildProperties: () => const LinearProgressIndicatorProperties(),
+    generateCode: (bloc) => LinearProgressIndicatorCodeGenerator.generate(
+      (bloc as LinearProgressIndicatorConfigBloc).state,
+    ),
+    documentation: 'assets/docs/linear_progress_indicator.md',
+    buildProvider: _provider<LinearProgressIndicatorConfigBloc>((b) => b as LinearProgressIndicatorConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'ExpansionTile',
+    description: 'A single-line ListTile with an expansion arrow icon that expands or collapses the tile to reveal or hide the children.',
+    category: WidgetCategory.display,
+    routeName: 'expansion-tile',
+    icon: Icons.expand_more,
+    createBloc: () => ExpansionTileConfigBloc(),
+    buildPreview: () => const ExpansionTilePreview(),
+    buildProperties: () => const ExpansionTileProperties(),
+    generateCode: (bloc) => ExpansionTileCodeGenerator.generate(
+      (bloc as ExpansionTileConfigBloc).state,
+    ),
+    documentation: 'assets/docs/expansion_tile.md',
+    buildProvider: _provider<ExpansionTileConfigBloc>((b) => b as ExpansionTileConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'BottomSheet',
+    description: 'A Material Design bottom sheet that slides up from the bottom of the screen.',
+    category: WidgetCategory.feedback,
+    routeName: 'bottom-sheet',
+    icon: Icons.call_to_action,
+    createBloc: () => BottomSheetConfigBloc(),
+    buildPreview: () => const BottomSheetPreview(),
+    buildProperties: () => const BottomSheetProperties(),
+    generateCode: (bloc) => BottomSheetCodeGenerator.generate(
+      (bloc as BottomSheetConfigBloc).state,
+    ),
+    documentation: 'assets/docs/bottom_sheet.md',
+    buildProvider: _provider<BottomSheetConfigBloc>((b) => b as BottomSheetConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'GridView',
+    description: 'A scrollable grid of widgets that displays items in a two-dimensional arrangement.',
+    category: WidgetCategory.layout,
+    routeName: 'grid-view',
+    icon: Icons.grid_on,
+    createBloc: () => GridViewConfigBloc(),
+    buildPreview: () => const GridViewPreview(),
+    buildProperties: () => const GridViewProperties(),
+    generateCode: (bloc) => GridViewCodeGenerator.generate(
+      (bloc as GridViewConfigBloc).state,
+    ),
+    documentation: 'assets/docs/grid_view.md',
+    buildProvider: _provider<GridViewConfigBloc>((b) => b as GridViewConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'SearchBar',
+    description: 'A Material Design search bar that allows users to type queries and view suggestions.',
+    category: WidgetCategory.input,
+    routeName: 'search-bar',
+    icon: Icons.search,
+    createBloc: () => SearchBarConfigBloc(),
+    buildPreview: () => const SearchBarPreview(),
+    buildProperties: () => const SearchBarProperties(),
+    generateCode: (bloc) => SearchBarCodeGenerator.generate(
+      (bloc as SearchBarConfigBloc).state,
+    ),
+    documentation: 'assets/docs/search_bar.md',
+    buildProvider: _provider<SearchBarConfigBloc>((b) => b as SearchBarConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'PopupMenuButton',
+    description: 'Displays a menu when pressed and calls select when the menu is dismissed because an item was selected.',
+    category: WidgetCategory.navigation,
+    routeName: 'popup-menu-button',
+    icon: Icons.more_vert,
+    createBloc: () => PopupMenuButtonConfigBloc(),
+    buildPreview: () => const PopupMenuButtonPreview(),
+    buildProperties: () => const PopupMenuButtonProperties(),
+    generateCode: (bloc) => PopupMenuButtonCodeGenerator.generate(
+      (bloc as PopupMenuButtonConfigBloc).state,
+    ),
+    documentation: 'assets/docs/popup_menu_button.md',
+    buildProvider: _provider<PopupMenuButtonConfigBloc>((b) => b as PopupMenuButtonConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Stepper',
+    description: 'A Material Design stepper widget that displays progress through a sequence of steps.',
+    category: WidgetCategory.feedback,
+    routeName: 'stepper',
+    icon: Icons.format_list_numbered,
+    createBloc: () => StepperConfigBloc(),
+    buildPreview: () => const StepperPreview(),
+    buildProperties: () => const StepperProperties(),
+    generateCode: (bloc) => StepperCodeGenerator.generate(
+      (bloc as StepperConfigBloc).state,
+    ),
+    documentation: 'assets/docs/stepper.md',
+    buildProvider: _provider<StepperConfigBloc>((b) => b as StepperConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'TimePicker',
+    description: 'A Material Design time picker selector dialog widget.',
+    category: WidgetCategory.input,
+    routeName: 'time-picker',
+    icon: Icons.access_time,
+    createBloc: () => TimePickerConfigBloc(),
+    buildPreview: () => const TimePickerPreview(),
+    buildProperties: () => const TimePickerProperties(),
+    generateCode: (bloc) => TimePickerCodeGenerator.generate(
+      (bloc as TimePickerConfigBloc).state,
+    ),
+    documentation: 'assets/docs/time_picker.md',
+    buildProvider: _provider<TimePickerConfigBloc>((b) => b as TimePickerConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Wrap',
+    description: 'A widget that displays its children in multiple runs (flows) horizontally or vertically.',
+    category: WidgetCategory.layout,
+    routeName: 'wrap',
+    icon: Icons.wrap_text,
+    createBloc: () => WrapConfigBloc(),
+    buildPreview: () => const WrapPreview(),
+    buildProperties: () => const WrapProperties(),
+    generateCode: (bloc) => WrapCodeGenerator.generate(
+      (bloc as WrapConfigBloc).state,
+    ),
+    documentation: 'assets/docs/wrap.md',
+    buildProvider: _provider<WrapConfigBloc>((b) => b as WrapConfigBloc),
   ),
 ];
