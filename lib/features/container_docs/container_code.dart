@@ -13,11 +13,6 @@ class ContainerCodeGenerator {
     if (state.height != 200) {
       buffer.writeln('  height: ${state.height.toStringAsFixed(0)},');
     }
-    
-    // Margin
-    if (state.marginAll != 0) {
-      buffer.writeln('  margin: const EdgeInsets.all(${state.marginAll.toStringAsFixed(0)}),');
-    }
 
     // Padding
     if (state.paddingAll != 0) {

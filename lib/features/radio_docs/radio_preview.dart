@@ -46,7 +46,7 @@ class RadioPreview extends StatelessWidget {
         return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               buildRadioItem('A', 'Option A'),
               const SizedBox(height: 8),

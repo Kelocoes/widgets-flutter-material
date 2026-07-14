@@ -48,14 +48,6 @@ class UpdatePaddingAll extends ContainerConfigEvent {
   List<Object?> get props => [value];
 }
 
-class UpdateMarginAll extends ContainerConfigEvent {
-  final double value;
-  const UpdateMarginAll(this.value);
-
-  @override
-  List<Object?> get props => [value];
-}
-
 class UpdateAlignment extends ContainerConfigEvent {
   final Alignment value;
   const UpdateAlignment(this.value);

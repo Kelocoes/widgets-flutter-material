@@ -73,21 +73,23 @@ class CardPreview extends StatelessWidget {
                         color: contentColor,
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () {},
-                          child: const Text('ACTION 1'),
-                        ),
-                        const SizedBox(width: 8),
-                        TextButton(
-                          onPressed: () {},
-                          child: const Text('ACTION 2'),
-                        ),
-                      ],
-                    ),
+                    if (state.showActions) ...[
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () {},
+                            child: Text(state.action1Label.toUpperCase()),
+                          ),
+                          const SizedBox(width: 8),
+                          TextButton(
+                            onPressed: () {},
+                            child: Text(state.action2Label.toUpperCase()),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),

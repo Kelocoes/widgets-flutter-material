@@ -73,8 +73,7 @@ class StackPreview extends StatelessWidget {
                 color: Theme.of(context).colorScheme.outlineVariant,
               ),
             ),
-            child: Align(
-              alignment: Alignment.center,
+            child: ClipRect(
               child: Container(
                 decoration: BoxDecoration(
                   border: state.showDebugBorders

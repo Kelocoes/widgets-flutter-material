@@ -6,6 +6,8 @@ import 'bloc/card_state.dart';
 import '../../shared/widgets/property_controls/slider_property.dart';
 import '../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../shared/widgets/property_controls/dropdown_property.dart';
+import '../../shared/widgets/property_controls/toggle_property.dart';
+import '../../shared/widgets/property_controls/text_field_property.dart';
 import '../../shared/widgets/property_controls/property_section_header.dart';
 import '../../shared/widgets/property_controls/reset_button.dart';
 
@@ -74,6 +76,28 @@ class CardProperties extends StatelessWidget {
               max: 48,
               onChanged: (v) => bloc.add(UpdateMarginAll(v)),
             ),
+            const SizedBox(height: 16),
+
+            const PropertySectionHeader('Actions'),
+            ToggleProperty(
+              label: 'Show Actions',
+              value: state.showActions,
+              onChanged: (_) => bloc.add(const ToggleShowActions()),
+            ),
+            if (state.showActions) ...[
+              const SizedBox(height: 8),
+              TextFieldProperty(
+                label: 'Action 1 Label',
+                value: state.action1Label,
+                onChanged: (v) => bloc.add(UpdateAction1Label(v)),
+              ),
+              const SizedBox(height: 8),
+              TextFieldProperty(
+                label: 'Action 2 Label',
+                value: state.action2Label,
+                onChanged: (v) => bloc.add(UpdateAction2Label(v)),
+              ),
+            ],
 
             ResetButton(onReset: () => bloc.add(const ResetCardConfig())),
           ],

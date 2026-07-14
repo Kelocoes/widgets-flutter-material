@@ -11,6 +11,7 @@ class DrawerConfigBloc extends Bloc<DrawerConfigEvent, DrawerConfigState> {
     on<UpdateWidth>((event, emit) => emit(state.copyWith(width: event.value)));
     on<UpdateBorderRadius>((event, emit) => emit(state.copyWith(borderRadius: event.value)));
     on<UpdateClipBehavior>((event, emit) => emit(state.copyWith(clipBehavior: event.value)));
+    on<ToggleDrawerOpen>((event, emit) => emit(state.copyWith(showDrawer: !state.showDrawer)));
     on<ResetDrawerConfig>((event, emit) => emit(const DrawerConfigState()));
   }
 }

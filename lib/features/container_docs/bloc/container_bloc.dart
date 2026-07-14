@@ -9,7 +9,6 @@ class ContainerConfigBloc extends Bloc<ContainerConfigEvent, ContainerConfigStat
     on<UpdateColor>((event, emit) => emit(state.copyWith(color: event.value)));
     on<UpdateBorderRadius>((event, emit) => emit(state.copyWith(borderRadius: event.value)));
     on<UpdatePaddingAll>((event, emit) => emit(state.copyWith(paddingAll: event.value)));
-    on<UpdateMarginAll>((event, emit) => emit(state.copyWith(marginAll: event.value)));
     on<UpdateAlignment>((event, emit) => emit(state.copyWith(alignment: event.value)));
     on<ToggleShowChild>((event, emit) => emit(state.copyWith(showChild: !state.showChild)));
     on<ToggleDebugBorders>((event, emit) => emit(state.copyWith(showDebugBorders: !state.showDebugBorders)));

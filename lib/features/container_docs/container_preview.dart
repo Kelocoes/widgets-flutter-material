@@ -14,77 +14,62 @@ class ContainerPreview extends StatelessWidget {
             ? Colors.white
             : Colors.black;
 
-        // Container element
-        Widget containerWidget = AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          width: state.width,
-          height: state.height,
-          padding: EdgeInsets.all(state.paddingAll),
-          alignment: state.alignment,
-          decoration: BoxDecoration(
-            color: state.color,
-            borderRadius: BorderRadius.circular(state.borderRadius),
-            border: state.showDebugBorders
-                ? Border.all(color: Colors.redAccent, width: 2)
-                : null,
-          ),
-          child: state.showChild
-              ? Text(
-                  'Content',
-                  style: TextStyle(
-                    color: complementaryColor,
-                    fontWeight: FontWeight.bold,
-                  ),
-                )
-              : null,
-        );
-
-        // Visual debug for padding: wraps the inner content boundary in a border indicator
-        if (state.showDebugBorders) {
-          containerWidget = AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: state.width,
-            height: state.height,
-            padding: EdgeInsets.all(state.paddingAll),
-            alignment: state.alignment,
+        // Build child: if debug borders are on, wrap content in green inner border
+        Widget? child;
+        if (state.showChild && state.showDebugBorders) {
+          child = Container(
             decoration: BoxDecoration(
-              color: state.color,
-              borderRadius: BorderRadius.circular(state.borderRadius),
-              border: Border.all(color: Colors.red, width: 2), // Outer border (padding bound start)
+              border: Border.all(color: Colors.greenAccent, width: 1.5),
             ),
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.greenAccent, width: 1.5, style: BorderStyle.values[1]), // Inner border (padding bound end)
+            child: Center(
+              child: Text(
+                'Content',
+                style: TextStyle(
+                  color: complementaryColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-              child: state.showChild
-                  ? Text(
-                      'Content',
-                      style: TextStyle(
-                        color: complementaryColor,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    )
-                  : null,
+            ),
+          );
+        } else if (state.showChild) {
+          child = Center(
+            child: Text(
+              'Content',
+              style: TextStyle(
+                color: complementaryColor,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          );
+        } else if (state.showDebugBorders) {
+          child = Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.greenAccent, width: 1.5),
             ),
           );
         }
 
-        // Apply margin wrapper & layout alignment.
-        // NOTE: AnimatedContainer margin does not push layout positions when Center is parent.
-        // We use an external Align + Padding wrapper to make sure Alignment is functional and visible inside the Phone mockup screen!
+        // Single AnimatedContainer — alignment removed so only the outer Align
+        // positions the container within the phone mockup, not the child inside it.
+        final Widget containerWidget = AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          width: state.width,
+          height: state.height,
+          padding: EdgeInsets.all(state.paddingAll),
+          decoration: BoxDecoration(
+            color: state.color,
+            borderRadius: BorderRadius.circular(state.borderRadius),
+            border: state.showDebugBorders
+                ? Border.all(color: Colors.red, width: 2)
+                : null,
+          ),
+          child: child,
+        );
+
+        // Align positions the container within the phone mockup area.
         return Align(
           alignment: state.alignment,
-          child: Padding(
-            padding: EdgeInsets.all(state.marginAll),
-            child: Container(
-              decoration: BoxDecoration(
-                border: state.showDebugBorders
-                    ? Border.all(color: Colors.blue, width: 2, style: BorderStyle.values[1]) // Outer margin bound indicator
-                    : null,
-              ),
-              child: containerWidget,
-            ),
-          ),
+          child: containerWidget,
         );
       },
     );

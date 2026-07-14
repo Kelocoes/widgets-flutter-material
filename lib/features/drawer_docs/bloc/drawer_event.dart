@@ -67,3 +67,7 @@ class UpdateClipBehavior extends DrawerConfigEvent {
 class ResetDrawerConfig extends DrawerConfigEvent {
   const ResetDrawerConfig();
 }
+
+class ToggleDrawerOpen extends DrawerConfigEvent {
+  const ToggleDrawerOpen();
+}

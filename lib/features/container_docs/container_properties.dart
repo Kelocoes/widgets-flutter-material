@@ -75,14 +75,6 @@ class ContainerProperties extends StatelessWidget {
               max: 50,
               onChanged: (v) => bloc.add(UpdatePaddingAll(v)),
             ),
-            const SizedBox(height: 8),
-            SliderProperty(
-              label: 'Margin',
-              value: state.marginAll,
-              min: 0,
-              max: 50,
-              onChanged: (v) => bloc.add(UpdateMarginAll(v)),
-            ),
             const SizedBox(height: 16),
 
             const PropertySectionHeader('Alignment & Child'),

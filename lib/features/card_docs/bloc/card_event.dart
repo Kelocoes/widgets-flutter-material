@@ -56,6 +56,26 @@ class UpdateBorderRadius extends CardConfigEvent {
   List<Object?> get props => [value];
 }
 
+class ToggleShowActions extends CardConfigEvent {
+  const ToggleShowActions();
+}
+
+class UpdateAction1Label extends CardConfigEvent {
+  final String value;
+  const UpdateAction1Label(this.value);
+
+  @override
+  List<Object?> get props => [value];
+}
+
+class UpdateAction2Label extends CardConfigEvent {
+  final String value;
+  const UpdateAction2Label(this.value);
+
+  @override
+  List<Object?> get props => [value];
+}
+
 class ResetCardConfig extends CardConfigEvent {
   const ResetCardConfig();
 }

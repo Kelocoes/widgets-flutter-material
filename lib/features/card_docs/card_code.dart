@@ -28,12 +28,29 @@ class CardCodeGenerator {
       buffer.writeln('  ),');
     }
 
-    buffer.writeln('  child: const Padding(');
-    buffer.writeln('    padding: EdgeInsets.all(16.0),');
+    buffer.writeln('  child: Padding(');
+    buffer.writeln('    padding: const EdgeInsets.all(16.0),');
     buffer.writeln('    child: Column(');
     buffer.writeln('      mainAxisSize: MainAxisSize.min,');
+    buffer.writeln('      crossAxisAlignment: CrossAxisAlignment.start,');
     buffer.writeln('      children: [');
-    buffer.writeln('        Text(\'Card Content\'),');
+    buffer.writeln("        const Text('Card Content'),");
+    if (state.showActions) {
+      buffer.writeln('        Row(');
+      buffer.writeln('          mainAxisAlignment: MainAxisAlignment.end,');
+      buffer.writeln('          children: [');
+      buffer.writeln('            TextButton(');
+      buffer.writeln('              onPressed: () {},');
+      buffer.writeln("              child: const Text('${state.action1Label}'),");
+      buffer.writeln('            ),');
+      buffer.writeln('            const SizedBox(width: 8),');
+      buffer.writeln('            TextButton(');
+      buffer.writeln('              onPressed: () {},');
+      buffer.writeln("              child: const Text('${state.action2Label}'),");
+      buffer.writeln('            ),');
+      buffer.writeln('          ],');
+      buffer.writeln('        ),');
+    }
     buffer.writeln('      ],');
     buffer.writeln('    ),');
     buffer.writeln('  ),');

@@ -9,6 +9,7 @@ class DrawerConfigState extends Equatable {
   final double width;
   final double borderRadius;
   final Clip clipBehavior;
+  final bool showDrawer;
 
   const DrawerConfigState({
     this.elevation = 1.0,
@@ -18,6 +19,7 @@ class DrawerConfigState extends Equatable {
     this.width = 304.0,
     this.borderRadius = 16.0,
     this.clipBehavior = Clip.none,
+    this.showDrawer = true,
   });
 
   DrawerConfigState copyWith({
@@ -28,6 +30,7 @@ class DrawerConfigState extends Equatable {
     double? width,
     double? borderRadius,
     Clip? clipBehavior,
+    bool? showDrawer,
   }) {
     return DrawerConfigState(
       elevation: elevation ?? this.elevation,
@@ -37,6 +40,7 @@ class DrawerConfigState extends Equatable {
       width: width ?? this.width,
       borderRadius: borderRadius ?? this.borderRadius,
       clipBehavior: clipBehavior ?? this.clipBehavior,
+      showDrawer: showDrawer ?? this.showDrawer,
     );
   }
 
@@ -49,5 +53,6 @@ class DrawerConfigState extends Equatable {
         width,
         borderRadius,
         clipBehavior,
+        showDrawer,
       ];
 }

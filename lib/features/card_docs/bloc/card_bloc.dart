@@ -10,6 +10,9 @@ class CardConfigBloc extends Bloc<CardConfigEvent, CardConfigState> {
     on<UpdateClipBehavior>((event, emit) => emit(state.copyWith(clipBehavior: event.value)));
     on<UpdateMarginAll>((event, emit) => emit(state.copyWith(marginAll: event.value)));
     on<UpdateBorderRadius>((event, emit) => emit(state.copyWith(borderRadius: event.value)));
+    on<ToggleShowActions>((event, emit) => emit(state.copyWith(showActions: !state.showActions)));
+    on<UpdateAction1Label>((event, emit) => emit(state.copyWith(action1Label: event.value)));
+    on<UpdateAction2Label>((event, emit) => emit(state.copyWith(action2Label: event.value)));
     on<ResetCardConfig>((event, emit) => emit(const CardConfigState()));
   }
 }
