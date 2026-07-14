@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/widget_categories.dart';
 import '../../../core/models/widget_entry.dart';
 
-class NavigationPanel extends StatelessWidget {
+class NavigationPanel extends StatefulWidget {
   final List<WidgetEntry> entries;
   final String selectedRouteName;
   final ValueChanged<String> onWidgetSelected;
@@ -15,11 +15,42 @@ class NavigationPanel extends StatelessWidget {
   });
 
   @override
+  State<NavigationPanel> createState() => _NavigationPanelState();
+}
+
+class _NavigationPanelState extends State<NavigationPanel> {
+  WidgetCategory? _expandedCategory;
+
+  @override
+  void initState() {
+    super.initState();
+    _autoExpandCategoryForSelectedRoute();
+  }
+
+  @override
+  void didUpdateWidget(covariant NavigationPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedRouteName != widget.selectedRouteName) {
+      _autoExpandCategoryForSelectedRoute();
+    }
+  }
+
+  void _autoExpandCategoryForSelectedRoute() {
+    if (widget.selectedRouteName.isNotEmpty) {
+      final selectedEntry = widget.entries.firstWhere(
+        (e) => e.routeName == widget.selectedRouteName,
+        orElse: () => widget.entries.first,
+      );
+      _expandedCategory = selectedEntry.category;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     // Group entries by category
     final Map<WidgetCategory, List<WidgetEntry>> grouped = {};
     for (var cat in WidgetCategory.values) {
-      grouped[cat] = entries.where((e) => e.category == cat).toList();
+      grouped[cat] = widget.entries.where((e) => e.category == cat).toList();
     }
 
     return Material(
@@ -57,13 +88,27 @@ class NavigationPanel extends StatelessWidget {
                 final categoryEntries = grouped[category] ?? [];
                 if (categoryEntries.isEmpty) return const SizedBox.shrink();
 
+                final isExpanded = _expandedCategory == category;
+
                 return ExpansionTile(
-                  key: PageStorageKey<String>('category_${category.name}'),
+                  // Dynamic key forces reconstruction to open/close accordion panels
+                  key: ValueKey<String>('category_${category.name}_$isExpanded'),
                   leading: Icon(category.icon),
                   title: Text(category.label),
-                  initiallyExpanded: true,
+                  initiallyExpanded: isExpanded,
+                  onExpansionChanged: (expanded) {
+                    setState(() {
+                      if (expanded) {
+                        _expandedCategory = category;
+                      } else {
+                        if (_expandedCategory == category) {
+                          _expandedCategory = null;
+                        }
+                      }
+                    });
+                  },
                   children: categoryEntries.map((entry) {
-                    final isSelected = entry.routeName == selectedRouteName;
+                    final isSelected = entry.routeName == widget.selectedRouteName;
                     return ListTile(
                       contentPadding: const EdgeInsets.only(left: 32, right: 16),
                       leading: Icon(entry.icon, size: 20),
@@ -79,7 +124,7 @@ class NavigationPanel extends StatelessWidget {
                           .colorScheme
                           .primary
                           .withValues(alpha: 0.15),
-                      onTap: () => onWidgetSelected(entry.routeName),
+                      onTap: () => widget.onWidgetSelected(entry.routeName),
                     );
                   }).toList(),
                 );
