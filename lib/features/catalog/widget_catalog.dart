@@ -90,6 +90,47 @@ import '../list_tile_docs/bloc/list_tile_bloc.dart';
 import '../list_tile_docs/list_tile_preview.dart';
 import '../list_tile_docs/list_tile_properties.dart';
 import '../list_tile_docs/list_tile_code.dart';
+import '../circle_avatar_docs/bloc/circle_avatar_bloc.dart';
+import '../circle_avatar_docs/circle_avatar_preview.dart';
+import '../circle_avatar_docs/circle_avatar_properties.dart';
+import '../circle_avatar_docs/circle_avatar_code.dart';
+import '../tooltip_docs/bloc/tooltip_bloc.dart';
+import '../tooltip_docs/tooltip_preview.dart';
+import '../tooltip_docs/tooltip_properties.dart';
+import '../tooltip_docs/tooltip_code.dart';
+import '../column_docs/bloc/column_bloc.dart';
+import '../column_docs/column_preview.dart';
+import '../column_docs/column_properties.dart';
+import '../column_docs/column_code.dart';
+import '../stack_docs/bloc/stack_bloc.dart';
+import '../stack_docs/stack_preview.dart';
+import '../stack_docs/stack_properties.dart';
+import '../stack_docs/stack_code.dart';
+import '../circular_progress_indicator_docs/bloc/circular_progress_indicator_bloc.dart';
+import '../circular_progress_indicator_docs/circular_progress_indicator_preview.dart';
+import '../circular_progress_indicator_docs/circular_progress_indicator_properties.dart';
+import '../circular_progress_indicator_docs/circular_progress_indicator_code.dart';
+import '../tab_bar_docs/bloc/tab_bar_bloc.dart';
+import '../tab_bar_docs/tab_bar_preview.dart';
+import '../tab_bar_docs/tab_bar_properties.dart';
+import '../tab_bar_docs/tab_bar_code.dart';
+
+import '../dropdown_button_docs/bloc/dropdown_button_bloc.dart';
+import '../dropdown_button_docs/dropdown_button_preview.dart';
+import '../dropdown_button_docs/dropdown_button_properties.dart';
+import '../dropdown_button_docs/dropdown_button_code.dart';
+import '../radio_docs/bloc/radio_bloc.dart';
+import '../radio_docs/radio_preview.dart';
+import '../radio_docs/radio_properties.dart';
+import '../radio_docs/radio_code.dart';
+import '../data_table_docs/bloc/data_table_bloc.dart';
+import '../data_table_docs/data_table_preview.dart';
+import '../data_table_docs/data_table_properties.dart';
+import '../data_table_docs/data_table_code.dart';
+import '../date_picker_docs/bloc/date_picker_bloc.dart';
+import '../date_picker_docs/date_picker_preview.dart';
+import '../date_picker_docs/date_picker_properties.dart';
+import '../date_picker_docs/date_picker_code.dart';
 
 /// Creates a typed [buildProvider] function for a given BLoC type.
 Widget Function(Bloc, Widget) _provider<B extends Bloc>(B Function(Bloc) cast) =>
@@ -428,5 +469,155 @@ final List<WidgetEntry> widgetCatalog = [
     ),
     documentation: 'assets/docs/badge.md',
     buildProvider: _provider<BadgeConfigBloc>((b) => b as BadgeConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'CircleAvatar',
+    description: 'A circular image or fallback text/icon container, typically used for user profile avatars.',
+    category: WidgetCategory.display,
+    routeName: 'circle-avatar',
+    icon: Icons.account_circle,
+    createBloc: () => CircleAvatarConfigBloc(),
+    buildPreview: () => const CircleAvatarPreview(),
+    buildProperties: () => const CircleAvatarProperties(),
+    generateCode: (bloc) => CircleAvatarCodeGenerator.generate(
+      (bloc as CircleAvatarConfigBloc).state,
+    ),
+    documentation: 'assets/docs/circle_avatar.md',
+    buildProvider: _provider<CircleAvatarConfigBloc>((b) => b as CircleAvatarConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Tooltip',
+    description: 'A Material Design tooltip widget that displays informational text on hover, long-press, or tap.',
+    category: WidgetCategory.feedback,
+    routeName: 'tooltip',
+    icon: Icons.info,
+    createBloc: () => TooltipConfigBloc(),
+    buildPreview: () => const TooltipPreview(),
+    buildProperties: () => const TooltipProperties(),
+    generateCode: (bloc) => TooltipCodeGenerator.generate(
+      (bloc as TooltipConfigBloc).state,
+    ),
+    documentation: 'assets/docs/tooltip.md',
+    buildProvider: _provider<TooltipConfigBloc>((b) => b as TooltipConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Column',
+    description: 'A layout widget that displays its children in a vertical array.',
+    category: WidgetCategory.layout,
+    routeName: 'column',
+    icon: Icons.view_column,
+    createBloc: () => ColumnConfigBloc(),
+    buildPreview: () => const ColumnPreview(),
+    buildProperties: () => const ColumnProperties(),
+    generateCode: (bloc) => ColumnCodeGenerator.generate(
+      (bloc as ColumnConfigBloc).state,
+    ),
+    documentation: 'assets/docs/column.md',
+    buildProvider: _provider<ColumnConfigBloc>((b) => b as ColumnConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Stack',
+    description: 'A layout widget that positions children relative to the edges of its box, overlaying them.',
+    category: WidgetCategory.layout,
+    routeName: 'stack',
+    icon: Icons.layers,
+    createBloc: () => StackConfigBloc(),
+    buildPreview: () => const StackPreview(),
+    buildProperties: () => const StackProperties(),
+    generateCode: (bloc) => StackCodeGenerator.generate(
+      (bloc as StackConfigBloc).state,
+    ),
+    documentation: 'assets/docs/stack.md',
+    buildProvider: _provider<StackConfigBloc>((b) => b as StackConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'DropdownButton',
+    description: 'A Material Design button for selecting from a list of items.',
+    category: WidgetCategory.input,
+    routeName: 'dropdown-button',
+    icon: Icons.arrow_drop_down_circle,
+    createBloc: () => DropdownButtonConfigBloc(),
+    buildPreview: () => const DropdownButtonPreview(),
+    buildProperties: () => const DropdownButtonProperties(),
+    generateCode: (bloc) => DropdownButtonCodeGenerator.generate(
+      (bloc as DropdownButtonConfigBloc).state,
+    ),
+    documentation: 'assets/docs/dropdown_button.md',
+    buildProvider: _provider<DropdownButtonConfigBloc>((b) => b as DropdownButtonConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'Radio',
+    description: 'A Material Design radio button for selecting one option from a set.',
+    category: WidgetCategory.input,
+    routeName: 'radio',
+    icon: Icons.radio_button_checked,
+    createBloc: () => RadioConfigBloc(),
+    buildPreview: () => const RadioPreview(),
+    buildProperties: () => const RadioProperties(),
+    generateCode: (bloc) => RadioCodeGenerator.generate(
+      (bloc as RadioConfigBloc).state,
+    ),
+    documentation: 'assets/docs/radio.md',
+    buildProvider: _provider<RadioConfigBloc>((b) => b as RadioConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'CircularProgressIndicator',
+    description: 'A Material Design circular progress indicator, which spins to indicate that the application is busy.',
+    category: WidgetCategory.feedback,
+    routeName: 'circular-progress-indicator',
+    icon: Icons.refresh,
+    createBloc: () => CircularProgressIndicatorConfigBloc(),
+    buildPreview: () => const CircularProgressIndicatorPreview(),
+    buildProperties: () => const CircularProgressIndicatorProperties(),
+    generateCode: (bloc) => CircularProgressIndicatorCodeGenerator.generate(
+      (bloc as CircularProgressIndicatorConfigBloc).state,
+    ),
+    documentation: 'assets/docs/circular_progress_indicator.md',
+    buildProvider: _provider<CircularProgressIndicatorConfigBloc>((b) => b as CircularProgressIndicatorConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'TabBar',
+    description: 'A Material Design tab bar that displays a horizontal row of tabs.',
+    category: WidgetCategory.navigation,
+    routeName: 'tab-bar',
+    icon: Icons.tab,
+    createBloc: () => TabBarConfigBloc(),
+    buildPreview: () => const TabBarPreview(),
+    buildProperties: () => const TabBarProperties(),
+    generateCode: (bloc) => TabBarCodeGenerator.generate(
+      (bloc as TabBarConfigBloc).state,
+    ),
+    documentation: 'assets/docs/tab_bar.md',
+    buildProvider: _provider<TabBarConfigBloc>((b) => b as TabBarConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'DataTable',
+    description: 'A Material Design data table that displays sets of data across rows and columns.',
+    category: WidgetCategory.display,
+    routeName: 'data-table',
+    icon: Icons.table_chart,
+    createBloc: () => DataTableConfigBloc(),
+    buildPreview: () => const DataTablePreview(),
+    buildProperties: () => const DataTableProperties(),
+    generateCode: (bloc) => DataTableCodeGenerator.generate(
+      (bloc as DataTableConfigBloc).state,
+    ),
+    documentation: 'assets/docs/data_table.md',
+    buildProvider: _provider<DataTableConfigBloc>((b) => b as DataTableConfigBloc),
+  ),
+  WidgetEntry(
+    name: 'DatePicker',
+    description: 'A Material Design date picker selector dialog or inline calendar widget.',
+    category: WidgetCategory.input,
+    routeName: 'date-picker',
+    icon: Icons.calendar_today,
+    createBloc: () => DatePickerConfigBloc(),
+    buildPreview: () => const DatePickerPreview(),
+    buildProperties: () => const DatePickerProperties(),
+    generateCode: (bloc) => DatePickerCodeGenerator.generate(
+      (bloc as DatePickerConfigBloc).state,
+    ),
+    documentation: 'assets/docs/date_picker.md',
+    buildProvider: _provider<DatePickerConfigBloc>((b) => b as DatePickerConfigBloc),
   ),
 ];

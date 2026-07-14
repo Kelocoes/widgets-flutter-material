@@ -8,9 +8,11 @@ This file tracks all implemented widget documentation entries.
 ### Layout
 | Widget | Route | Directory | Status |
 |---|---|---|---|
-| Container | /widget/container | lib/features/container_docs/ | Done |
-| Padding | /widget/padding | lib/features/padding_docs/ | Done |
-| Row | /widget/row | lib/features/row_docs/ | Done |
+| Container | `/widget/container` | `lib/features/container_docs/` | Done |
+| Padding | `/widget/padding` | `lib/features/padding_docs/` | Done |
+| Row | `/widget/row` | `lib/features/row_docs/` | Done |
+| Column | `/widget/column` | `lib/features/column_docs/` | Done |
+| Stack | `/widget/stack` | `lib/features/stack_docs/` | Done |
 
 ### Input
 | Widget | Route | Directory | Status |
@@ -22,6 +24,9 @@ This file tracks all implemented widget documentation entries.
 | TextField | `/widget/text-field` | `lib/features/text_field_docs/` | Done |
 | FloatingActionButton | `/widget/floating-action-button` | `lib/features/floating_action_button_docs/` | Done |
 | SegmentedButton | `/widget/segmented-button` | `lib/features/segmented_button_docs/` | Done |
+| DropdownButton | `/widget/dropdown-button` | `lib/features/dropdown_button_docs/` | Done |
+| Radio | `/widget/radio` | `lib/features/radio_docs/` | Done |
+| DatePicker | `/widget/date-picker` | `lib/features/date_picker_docs/` | Done |
 
 ### Display
 | Widget | Route | Directory | Status |
@@ -33,6 +38,8 @@ This file tracks all implemented widget documentation entries.
 | ListTile | `/widget/list-tile` | `lib/features/list_tile_docs/` | Done |
 | Chip | `/widget/chip` | `lib/features/chip_docs/` | Done |
 | Badge | `/widget/badge` | `lib/features/badge_docs/` | Done |
+| CircleAvatar | `/widget/circle-avatar` | `lib/features/circle_avatar_docs/` | Done |
+| DataTable | `/widget/data-table` | `lib/features/data_table_docs/` | Done |
 
 ### Navigation
 | Widget | Route | Directory | Status |
@@ -40,17 +47,20 @@ This file tracks all implemented widget documentation entries.
 | Drawer | `/widget/drawer` | `lib/features/drawer_docs/` | Done |
 | NavigationBar | `/widget/navigation-bar` | `lib/features/navigation_bar_docs/` | Done |
 | NavigationRail | `/widget/navigation-rail` | `lib/features/navigation_rail_docs/` | Done |
+| TabBar | `/widget/tab-bar` | `lib/features/tab_bar_docs/` | Done |
 
 ### Feedback
 | Widget | Route | Directory | Status |
 |---|---|---|---|
 | SnackBar | `/widget/snack-bar` | `lib/features/snack_bar_docs/` | Done |
 | AlertDialog | `/widget/alert-dialog` | `lib/features/alert_dialog_docs/` | Done |
+| Tooltip | `/widget/tooltip` | `lib/features/tooltip_docs/` | Done |
+| CircularProgressIndicator | `/widget/circular-progress-indicator` | `lib/features/circular_progress_indicator_docs/` | Done |
 
 ## Planned Widgets (Backlog)
 These widgets are candidates for future implementation via /new-widget:
-- Layout: Column, Stack, Center, SizedBox, Wrap, Expanded, Flexible, GridView
-- Input: DropdownButton, Radio, DatePicker
-- Display: Chip, Divider, CircleAvatar, Badge, Tooltip, DataTable
+- Layout: Center, SizedBox, Wrap, Expanded, Flexible, GridView
+- Input: 
+- Display: Divider
 - Navigation: AppBar, BottomNavigationBar, TabBar, BottomAppBar
 - Feedback: Dialog, CircularProgressIndicator, LinearProgressIndicator

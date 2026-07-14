@@ -58,6 +58,7 @@ class NavigationPanel extends StatelessWidget {
                 if (categoryEntries.isEmpty) return const SizedBox.shrink();
 
                 return ExpansionTile(
+                  key: PageStorageKey<String>('category_${category.name}'),
                   leading: Icon(category.icon),
                   title: Text(category.label),
                   initiallyExpanded: true,
