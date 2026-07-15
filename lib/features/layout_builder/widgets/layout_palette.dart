@@ -113,12 +113,20 @@ class LayoutPalette extends StatelessWidget {
                 avatar: Icon(item.icon, size: 16),
                 label: Text(label),
                 onPressed: () {
-                  context.read<LayoutConfigBloc>().add(
-                        AddNode(
-                          parentId: selectedId ?? 'root',
-                          type: item.type,
-                        ),
-                      );
+                  final bloc = context.read<LayoutConfigBloc>();
+                  final selectedNode = selectedId != null
+                      ? bloc.state.findNode(selectedId)
+                      : null;
+                  final String validParentId = (selectedNode != null &&
+                          selectedNode.type.canAcceptChild(selectedNode.children))
+                      ? selectedId!
+                      : 'root';
+                  bloc.add(
+                    AddNode(
+                      parentId: validParentId,
+                      type: item.type,
+                    ),
+                  );
                 },
               ),
             );

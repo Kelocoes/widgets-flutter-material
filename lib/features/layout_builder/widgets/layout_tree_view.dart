@@ -71,15 +71,20 @@ class LayoutTreeView extends StatelessWidget {
     final bloc = context.read<LayoutConfigBloc>();
     final isSelected = selectedId == node.id;
     final depthColor = _depthColor(depth);
+    final bool isFull = node.type.isSingleChild && node.children.isNotEmpty;
 
     Widget rowContent = Container(
       margin: EdgeInsets.only(left: depth * 20.0, top: 4.0, bottom: 4.0),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: depthColor.withAlpha(20),
+        color: isFull
+            ? Colors.white.withAlpha(5)
+            : depthColor.withAlpha(20),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: isSelected ? depthColor : depthColor.withAlpha(80),
+          color: isFull
+              ? Colors.white24
+              : (isSelected ? depthColor : depthColor.withAlpha(80)),
           width: isSelected ? 2.0 : 1.5,
         ),
       ),
@@ -114,7 +119,7 @@ class LayoutTreeView extends StatelessWidget {
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
             ),
-          if (_canHaveChildren(node.type)) ...[
+          if (node.type.canAcceptChild(node.children)) ...[
             const SizedBox(width: 8),
             IconButton(
               icon: const Icon(Icons.add, size: 14),
@@ -126,6 +131,11 @@ class LayoutTreeView extends StatelessWidget {
           ],
         ],
       ),
+    );
+
+    rowContent = Tooltip(
+      message: isFull ? 'This widget already has a child' : '',
+      child: rowContent,
     );
 
     // Make the row draggable (to move it)
@@ -162,7 +172,7 @@ class LayoutTreeView extends StatelessWidget {
           // Simple check: does node have draggedId as ancestor? No, but check if draggedId is ancestor of node
           if (_isDescendant(context, draggedId, node.id)) return false;
         }
-        return _canHaveChildren(node.type);
+        return node.type.canAcceptChild(node.children);
       },
       onAcceptWithDetails: (details) {
         final data = details.data;
@@ -251,19 +261,21 @@ class LayoutTreeView extends StatelessWidget {
     }
   }
 
-  bool _canHaveChildren(LayoutWidgetType type) {
-    return type == LayoutWidgetType.column ||
-        type == LayoutWidgetType.row ||
-        type == LayoutWidgetType.stack ||
-        type == LayoutWidgetType.container ||
-        type == LayoutWidgetType.padding ||
-        type == LayoutWidgetType.sizedBox ||
-        type == LayoutWidgetType.center ||
-        type == LayoutWidgetType.card;
+  List<LayoutWidgetType> _validChildTypes(LayoutWidgetType parentType) {
+    if (parentType == LayoutWidgetType.elevatedButton ||
+        parentType == LayoutWidgetType.circleAvatar) {
+      return [LayoutWidgetType.text, LayoutWidgetType.icon];
+    }
+    // All non-leaf types are valid children for other parents
+    return LayoutWidgetType.values.where((t) => !t.isLeaf || parentType.isMultiChild).toList();
   }
 
   void _showAddChildMenu(BuildContext context, String parentId) {
     final bloc = context.read<LayoutConfigBloc>();
+    final parentNode = bloc.state.findNode(parentId);
+    if (parentNode == null) return;
+    final validTypes = _validChildTypes(parentNode.type);
+
     showModalBottomSheet<void>(
       context: context,
       builder: (context) {
@@ -281,7 +293,7 @@ class LayoutTreeView extends StatelessWidget {
               const Divider(height: 1),
               Expanded(
                 child: ListView(
-                  children: LayoutWidgetType.values.map((type) {
+                  children: validTypes.map((type) {
                     return ListTile(
                       title: Text(type.name),
                       onTap: () {

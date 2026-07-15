@@ -18,6 +18,7 @@ class LayoutConfigBloc extends Bloc<LayoutConfigEvent, LayoutConfigState> {
   void _onAddNode(AddNode event, Emitter<LayoutConfigState> emit) {
     final parent = state.findNode(event.parentId);
     if (parent == null) return;
+    if (!parent.type.canAcceptChild(parent.children)) return;
 
     final String newId = _generateId(event.type);
     final LayoutNode newNode = _createDefaultNode(newId, event.type);
@@ -94,6 +95,7 @@ class LayoutConfigBloc extends Bloc<LayoutConfigEvent, LayoutConfigState> {
 
     // 2. Insert node into the new parent at the index
     final newRoot = _applyToNode(treeWithoutNode, event.newParentId, (parent) {
+      if (!parent.type.canAcceptChild(parent.children)) return parent;
       final List<LayoutNode> newChildren = List.from(parent.children);
       final int insertIndex = event.newIndex.clamp(0, newChildren.length);
       newChildren.insert(insertIndex, nodeToMove);

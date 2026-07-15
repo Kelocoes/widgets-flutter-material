@@ -141,3 +141,32 @@ class LayoutNode extends Equatable {
         crossAxisAlignment,
       ];
 }
+
+extension LayoutWidgetTypeCapacity on LayoutWidgetType {
+  /// True if this widget can accept any number of children (Column, Row, Stack).
+  bool get isMultiChild =>
+      this == LayoutWidgetType.column ||
+      this == LayoutWidgetType.row ||
+      this == LayoutWidgetType.stack;
+
+  /// True if this widget accepts exactly one child.
+  bool get isSingleChild =>
+      this == LayoutWidgetType.container ||
+      this == LayoutWidgetType.padding ||
+      this == LayoutWidgetType.sizedBox ||
+      this == LayoutWidgetType.center ||
+      this == LayoutWidgetType.card ||
+      this == LayoutWidgetType.elevatedButton ||
+      this == LayoutWidgetType.circleAvatar;
+
+  /// True if this widget is a leaf (no children accepted).
+  bool get isLeaf =>
+      this == LayoutWidgetType.text || this == LayoutWidgetType.icon;
+
+  /// True if a node of this type can accept one more child.
+  bool canAcceptChild(List<LayoutNode> currentChildren) {
+    if (isLeaf) return false;
+    if (isSingleChild) return currentChildren.isEmpty;
+    return true; // multi-child
+  }
+}
