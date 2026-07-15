@@ -11,10 +11,11 @@ import '../../core/bloc/language/language_bloc.dart';
 import '../../core/bloc/language/language_event.dart';
 import '../../core/models/widget_entry.dart';
 import 'widget_catalog.dart';
+import 'views/all_components_grid.dart';
 
 class CatalogShell extends StatefulWidget {
-  final Widget? child;
-  const CatalogShell({super.key, this.child});
+  final bool showAll;
+  const CatalogShell({super.key, this.showAll = false});
 
   @override
   State<CatalogShell> createState() => _CatalogShellState();
@@ -33,6 +34,39 @@ class _CatalogShellState extends State<CatalogShell> {
 
   @override
   Widget build(BuildContext context) {
+    // If we are showing all components in a grid
+    if (widget.showAll) {
+      _currentRoute = null;
+      _activeBloc?.close();
+      _activeBloc = null;
+      
+      return Scaffold(
+        appBar: AppBar(
+          title: Text('All Components'.tr(context)),
+          leading: IconButton(
+            icon: Icon(_showSidebar ? Icons.menu_open : Icons.menu),
+            tooltip: (_showSidebar ? 'Collapse Sidebar' : 'Expand Sidebar').tr(context),
+            onPressed: () => setState(() => _showSidebar = !_showSidebar),
+          ),
+          actions: [
+            _buildSearchBar(context),
+            _buildLanguageSelector(context),
+            const SizedBox(width: 16),
+          ],
+        ),
+        body: ThreePanelLayout(
+          showSidebar: _showSidebar,
+          sidebar: NavigationPanel(
+            entries: widgetCatalog,
+            selectedRouteName: 'all-components', // Custom route identification
+            onWidgetSelected: (route) => context.go('/widget/$route'),
+          ),
+          center: AllComponentsGrid(entries: widgetCatalog),
+          rightPanel: const SizedBox.shrink(), // Hide right panel
+        ),
+      );
+    }
+
     final state = GoRouterState.of(context);
     final routeName = state.pathParameters['widgetName'] ?? 'container';
 
@@ -70,92 +104,8 @@ class _CatalogShellState extends State<CatalogShell> {
             },
           ),
           actions: [
-            // Elegant M3 Search Bar
-            Container(
-              width: 260,
-              height: 40,
-              margin: const EdgeInsets.symmetric(horizontal: 8),
-              child: SearchAnchor(
-                builder: (BuildContext context, SearchController controller) {
-                  return SearchBar(
-                    controller: controller,
-                    elevation: const WidgetStatePropertyAll(0),
-                    backgroundColor: WidgetStatePropertyAll(
-                      Theme.of(context).colorScheme.surfaceContainerHigh,
-                    ),
-                    padding: const WidgetStatePropertyAll<EdgeInsets>(
-                      EdgeInsets.symmetric(horizontal: 12),
-                    ),
-                    onTap: () {
-                      controller.openView();
-                    },
-                    onChanged: (_) {
-                      controller.openView();
-                    },
-                    leading: const Icon(Icons.search, size: 20),
-                    hintText: 'Search widgets...'.tr(context),
-                  );
-                },
-                suggestionsBuilder: (BuildContext context, SearchController controller) {
-                  final String query = controller.text.toLowerCase();
-                  final List<WidgetEntry> matches = widgetCatalog.where((entry) {
-                    final name = entry.name.toLowerCase();
-                    final descEn = entry.description.toLowerCase();
-                    final descEs = 'desc_${entry.routeName}'.tr(context, defaultValue: entry.description).toLowerCase();
-                    final categoryEn = entry.category.label.toLowerCase();
-                    final categoryEs = entry.category.label.tr(context).toLowerCase();
-
-                    return name.contains(query) ||
-                           descEn.contains(query) ||
-                           descEs.contains(query) ||
-                           categoryEn.contains(query) ||
-                           categoryEs.contains(query);
-                  }).toList();
-
-                  if (matches.isEmpty) {
-                    return [
-                      ListTile(
-                        title: Text('No widgets found'.tr(context)),
-                      )
-                    ];
-                  }
-
-                  return matches.map((entry) {
-                    return ListTile(
-                      leading: Icon(entry.icon),
-                      title: Text(entry.name),
-                      subtitle: Text(
-                        'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      onTap: () {
-                        controller.closeView(entry.name);
-                        context.go('/widget/${entry.routeName}');
-                      },
-                    );
-                  }).toList();
-                },
-              ),
-            ),
-            // Language Selection Dropdown
-            PopupMenuButton<String>(
-              icon: const Icon(Icons.language),
-              tooltip: 'Change Language'.tr(context),
-              onSelected: (String langCode) {
-                context.read<LanguageBloc>().add(ChangeLanguage(langCode));
-              },
-              itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                const PopupMenuItem<String>(
-                  value: 'en',
-                  child: Text('English'),
-                ),
-                const PopupMenuItem<String>(
-                  value: 'es',
-                  child: Text('Español'),
-                ),
-              ],
-            ),
+            _buildSearchBar(context),
+            _buildLanguageSelector(context),
             const SizedBox(width: 8),
             Builder(
               builder: (context) {
@@ -194,6 +144,96 @@ class _CatalogShellState extends State<CatalogShell> {
           rightPanel: RightPanel(entry: entry, activeBloc: _activeBloc!),
         ),
       ),
+    );
+  }
+
+  Widget _buildSearchBar(BuildContext context) {
+    return Container(
+      width: 260,
+      height: 40,
+      margin: const EdgeInsets.symmetric(horizontal: 8),
+      child: SearchAnchor(
+        builder: (BuildContext context, SearchController controller) {
+          return SearchBar(
+            controller: controller,
+            elevation: const WidgetStatePropertyAll(0),
+            backgroundColor: WidgetStatePropertyAll(
+              Theme.of(context).colorScheme.surfaceContainerHigh,
+            ),
+            padding: const WidgetStatePropertyAll<EdgeInsets>(
+              EdgeInsets.symmetric(horizontal: 12),
+            ),
+            onTap: () {
+              controller.openView();
+            },
+            onChanged: (_) {
+              controller.openView();
+            },
+            leading: const Icon(Icons.search, size: 20),
+            hintText: 'Search widgets...'.tr(context),
+          );
+        },
+        suggestionsBuilder: (BuildContext context, SearchController controller) {
+          final String query = controller.text.toLowerCase();
+          final List<WidgetEntry> matches = widgetCatalog.where((entry) {
+            final name = entry.name.toLowerCase();
+            final descEn = entry.description.toLowerCase();
+            final descEs = 'desc_${entry.routeName}'.tr(context, defaultValue: entry.description).toLowerCase();
+            final categoryEn = entry.category.label.toLowerCase();
+            final categoryEs = entry.category.label.tr(context).toLowerCase();
+
+            return name.contains(query) ||
+                   descEn.contains(query) ||
+                   descEs.contains(query) ||
+                   categoryEn.contains(query) ||
+                   categoryEs.contains(query);
+          }).toList();
+
+          if (matches.isEmpty) {
+            return [
+              ListTile(
+                title: Text('No widgets found'.tr(context)),
+              )
+            ];
+          }
+
+          return matches.map((entry) {
+            return ListTile(
+              leading: Icon(entry.icon),
+              title: Text(entry.name),
+              subtitle: Text(
+                'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              onTap: () {
+                controller.closeView(entry.name);
+                context.go('/widget/${entry.routeName}');
+              },
+            );
+          }).toList();
+        },
+      ),
+    );
+  }
+
+  Widget _buildLanguageSelector(BuildContext context) {
+    return PopupMenuButton<String>(
+      icon: const Icon(Icons.language),
+      tooltip: 'Change Language'.tr(context),
+      onSelected: (String langCode) {
+        context.read<LanguageBloc>().add(ChangeLanguage(langCode));
+      },
+      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+        const PopupMenuItem<String>(
+          value: 'en',
+          child: Text('English'),
+        ),
+        const PopupMenuItem<String>(
+          value: 'es',
+          child: Text('Español'),
+        ),
+      ],
     );
   }
 }

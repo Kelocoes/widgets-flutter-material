@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/constants/widget_categories.dart';
 import '../../../core/models/widget_entry.dart';
 import '../../../core/localization/app_localizations.dart';
@@ -41,7 +42,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
   }
 
   void _autoExpandCategoryForSelectedRoute() {
-    if (widget.selectedRouteName.isNotEmpty) {
+    if (widget.selectedRouteName.isNotEmpty && widget.selectedRouteName != 'all-components') {
       final selectedEntry = widget.entries.firstWhere(
         (e) => e.routeName == widget.selectedRouteName,
         orElse: () => widget.entries.first,
@@ -94,60 +95,78 @@ class _NavigationPanelState extends State<NavigationPanel> {
           Expanded(
             child: ListView(
               key: const PageStorageKey<String>('navigation_panel_list'),
-              children: WidgetCategory.values.map((category) {
-                final categoryEntries = grouped[category] ?? [];
-                if (categoryEntries.isEmpty) return const SizedBox.shrink();
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.apps, size: 20),
+                  title: Text(
+                    'All Components'.tr(context),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  selected: widget.selectedRouteName == 'all-components',
+                  selectedTileColor: Theme.of(context)
+                      .colorScheme
+                      .primary
+                      .withAlpha(38),
+                  onTap: () {
+                    context.go('/all-components');
+                  },
+                ),
+                const Divider(height: 1),
+                ...WidgetCategory.values.map((category) {
+                  final categoryEntries = grouped[category] ?? [];
+                  if (categoryEntries.isEmpty) return const SizedBox.shrink();
 
-                final isExpanded = _expandedCategory == category;
+                  final isExpanded = _expandedCategory == category;
 
-                return ExpansionTile(
-                  key: PageStorageKey<String>('category_${category.name}'),
-                  controller: _controllers[category],
-                  leading: Icon(category.icon),
-                  title: Text(category.label.tr(context)),
-                  initiallyExpanded: isExpanded,
-                  onExpansionChanged: (expanded) {
-                    setState(() {
-                      if (expanded) {
-                        _expandedCategory = category;
-                        // Collapse all other categories
-                        for (var otherCategory in WidgetCategory.values) {
-                          if (otherCategory != category) {
-                            _controllers[otherCategory]?.collapse();
+                  return ExpansionTile(
+                    key: PageStorageKey<String>('category_${category.name}'),
+                    controller: _controllers[category],
+                    leading: Icon(category.icon),
+                    title: Text(category.label.tr(context)),
+                    initiallyExpanded: isExpanded,
+                    onExpansionChanged: (expanded) {
+                      setState(() {
+                        if (expanded) {
+                          _expandedCategory = category;
+                          // Collapse all other categories
+                          for (var otherCategory in WidgetCategory.values) {
+                            if (otherCategory != category) {
+                              _controllers[otherCategory]?.collapse();
+                            }
+                          }
+                        } else {
+                          if (_expandedCategory == category) {
+                            _expandedCategory = null;
                           }
                         }
-                      } else {
-                        if (_expandedCategory == category) {
-                          _expandedCategory = null;
-                        }
-                      }
-                    });
-                  },
-                  children: categoryEntries.map((entry) {
-                    final isSelected = entry.routeName == widget.selectedRouteName;
-                    return ListTile(
-                      contentPadding: const EdgeInsets.only(left: 32, right: 16),
-                      leading: Icon(entry.icon, size: 20),
-                      title: Text(entry.name),
-                      subtitle: Tooltip(
-                        message: 'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
-                        child: Text(
-                          'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 11),
+                      });
+                    },
+                    children: categoryEntries.map((entry) {
+                      final isSelected = entry.routeName == widget.selectedRouteName;
+                      return ListTile(
+                        contentPadding: const EdgeInsets.only(left: 32, right: 16),
+                        leading: Icon(entry.icon, size: 20),
+                        title: Text(entry.name),
+                        subtitle: Tooltip(
+                          message: 'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
+                          child: Text(
+                            'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 11),
+                          ),
                         ),
-                      ),
-                      selected: isSelected,
-                      selectedTileColor: Theme.of(context)
-                          .colorScheme
-                          .primary
-                          .withAlpha(38),
-                      onTap: () => widget.onWidgetSelected(entry.routeName),
-                    );
-                  }).toList(),
-                );
-              }).toList(),
+                        selected: isSelected,
+                        selectedTileColor: Theme.of(context)
+                            .colorScheme
+                            .primary
+                            .withAlpha(38),
+                        onTap: () => widget.onWidgetSelected(entry.routeName),
+                      );
+                    }).toList(),
+                  );
+                }),
+              ],
             ),
           ),
         ],

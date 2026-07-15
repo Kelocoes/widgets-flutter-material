@@ -1,18 +1,21 @@
 import 'package:go_router/go_router.dart';
 import '../features/catalog/catalog_shell.dart';
+import '../features/catalog/views/landing_page.dart';
 
 final appRouter = GoRouter(
-  initialLocation: '/widget/container',
+  initialLocation: '/',
   routes: [
     GoRoute(
       path: '/',
-      redirect: (context, state) => '/widget/container',
+      builder: (context, state) => const LandingPage(),
+    ),
+    GoRoute(
+      path: '/all-components',
+      builder: (context, state) => const CatalogShell(showAll: true),
     ),
     GoRoute(
       path: '/widget/:widgetName',
-      builder: (context, state) {
-        return const CatalogShell();
-      },
+      builder: (context, state) => const CatalogShell(showAll: false),
     ),
   ],
 );
