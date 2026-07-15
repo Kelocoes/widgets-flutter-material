@@ -92,6 +92,16 @@ class AppLocalizations {
       'bottom right': 'Bottom Right',
       'presets': 'Presets',
       'component gallery': 'Component Gallery',
+      'widget palette': 'Widget Palette',
+      'canvas': 'Canvas',
+      'inspector': 'Inspector',
+      'select a node': 'Select a node in the tree to inspect its properties.',
+      'add child': 'Add Child',
+      'delete node': 'Delete Node',
+      'reset layout': 'Reset Layout',
+      'copy code': 'Copy Code',
+      'widget tree': 'Widget Tree',
+      '(drag and drop to nest/move)': '(drag and drop to nest/move)',
     },
     'es': {
       'app_title': 'Flutter Design',
@@ -234,6 +244,16 @@ class AppLocalizations {
       'desc_future-builder': 'Un widget que se construye a sí mismo a partir de la última respuesta de una tarea asíncrona (Future).',
       'presets': 'Plantillas',
       'component gallery': 'Galería de Componentes',
+      'widget palette': 'Paleta de Widgets',
+      'canvas': 'Lienzo',
+      'inspector': 'Inspector',
+      'select a node': 'Selecciona un nodo en el árbol para inspeccionar sus propiedades.',
+      'add child': 'Agregar Hijo',
+      'delete node': 'Eliminar Nodo',
+      'reset layout': 'Reiniciar Layout',
+      'copy code': 'Copiar Código',
+      'widget tree': 'Árbol de Widgets',
+      '(drag and drop to nest/move)': '(arrastra y suelta para anidar/mover)',
     }
   };
 

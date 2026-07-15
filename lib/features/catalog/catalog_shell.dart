@@ -14,6 +14,7 @@ import 'widget_catalog.dart';
 import 'views/all_components_grid.dart';
 import 'views/tool_placeholder_page.dart';
 import '../theme_playground/views/theme_playground_view.dart';
+import '../layout_builder/views/layout_builder_view.dart';
 
 class CatalogShell extends StatefulWidget {
   final bool showAll;
@@ -54,8 +55,11 @@ class _CatalogShellState extends State<CatalogShell> {
         return const ThemePlaygroundView();
       }
 
+      if (selectedIndex == 2) {
+        return const LayoutBuilderView();
+      }
+
       String pageTitle = '';
-      if (selectedIndex == 2) pageTitle = 'Layout Builder'.tr(context);
       if (selectedIndex == 3) pageTitle = 'Live Sandbox'.tr(context);
 
       return Scaffold(
