@@ -31,9 +31,17 @@ class ThemePropertiesPanel extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            // Section 1: Color & Brightness
+            // Mode Toggle
+            ToggleProperty(
+              label: 'Dark Mode'.tr(context),
+              value: state.isDark,
+              onChanged: (_) => bloc.add(const ToggleBrightness()),
+            ),
+            const Divider(height: 32),
+
+            // Section 1: Brand Colors
             Text(
-              'Color & Brightness'.tr(context),
+              'Brand Colors'.tr(context),
               style: theme.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -41,19 +49,91 @@ class ThemePropertiesPanel extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             ColorPickerProperty(
-              label: 'Seed Color',
-              value: state.seedColor,
-              onChanged: (color) => bloc.add(UpdateSeedColor(color)),
+              label: 'Primary Color'.tr(context),
+              value: state.primaryColor,
+              onChanged: (color) => bloc.add(UpdatePrimaryColor(color)),
             ),
             const SizedBox(height: 12),
-            ToggleProperty(
-              label: 'Dark Mode',
-              value: state.isDark,
-              onChanged: (_) => bloc.add(const ToggleBrightness()),
+            ColorPickerProperty(
+              label: 'Secondary Color'.tr(context),
+              value: state.secondaryColor,
+              onChanged: (color) => bloc.add(UpdateSecondaryColor(color)),
             ),
             const Divider(height: 32),
 
-            // Section 2: Spacing & Shape
+            // Section 2: Layout Colors
+            Text(
+              'Layout Colors'.tr(context),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: theme.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ColorPickerProperty(
+              label: 'Background Color'.tr(context),
+              value: state.backgroundColor,
+              onChanged: (color) => bloc.add(UpdateBackgroundColor(color)),
+            ),
+            const SizedBox(height: 12),
+            ColorPickerProperty(
+              label: 'Surface Color'.tr(context),
+              value: state.surfaceColor,
+              onChanged: (color) => bloc.add(UpdateSurfaceColor(color)),
+            ),
+            const Divider(height: 32),
+
+            // Section 3: Text Colors
+            Text(
+              'Text Colors'.tr(context),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: theme.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ColorPickerProperty(
+              label: 'Text Primary'.tr(context),
+              value: state.textPrimaryColor,
+              onChanged: (color) => bloc.add(UpdateTextPrimaryColor(color)),
+            ),
+            const SizedBox(height: 12),
+            ColorPickerProperty(
+              label: 'Text Secondary'.tr(context),
+              value: state.textSecondaryColor,
+              onChanged: (color) => bloc.add(UpdateTextSecondaryColor(color)),
+            ),
+            const Divider(height: 32),
+
+            // Section 4: Feedback Colors
+            Text(
+              'Feedback Colors'.tr(context),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: theme.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ColorPickerProperty(
+              label: 'Success Color'.tr(context),
+              value: state.successColor,
+              onChanged: (color) => bloc.add(UpdateSuccessColor(color)),
+            ),
+            const SizedBox(height: 12),
+            ColorPickerProperty(
+              label: 'Warning Color'.tr(context),
+              value: state.warningColor,
+              onChanged: (color) => bloc.add(UpdateWarningColor(color)),
+            ),
+            const SizedBox(height: 12),
+            ColorPickerProperty(
+              label: 'Error Color'.tr(context),
+              value: state.errorColor,
+              onChanged: (color) => bloc.add(UpdateErrorColor(color)),
+            ),
+            const Divider(height: 32),
+
+            // Section 5: Spacing & Shape
             Text(
               'Spacing & Shape'.tr(context),
               style: theme.textTheme.titleSmall?.copyWith(
@@ -63,7 +143,7 @@ class ThemePropertiesPanel extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             SliderProperty(
-              label: 'Border Radius',
+              label: 'Border Radius'.tr(context),
               value: state.borderRadius,
               min: 0,
               max: 24,
@@ -71,7 +151,7 @@ class ThemePropertiesPanel extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             SliderProperty(
-              label: 'Internal Padding',
+              label: 'Internal Padding'.tr(context),
               value: state.defaultPadding,
               min: 4,
               max: 32,
@@ -79,7 +159,7 @@ class ThemePropertiesPanel extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             SliderProperty(
-              label: 'Card Margin',
+              label: 'Card Margin'.tr(context),
               value: state.cardMargin,
               min: 0,
               max: 24,
@@ -87,7 +167,7 @@ class ThemePropertiesPanel extends StatelessWidget {
             ),
             const Divider(height: 32),
 
-            // Section 3: Typography
+            // Section 6: Typography
             Text(
               'Typography'.tr(context),
               style: theme.textTheme.titleSmall?.copyWith(
@@ -97,7 +177,7 @@ class ThemePropertiesPanel extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             DropdownProperty<String>(
-              label: 'Font Family',
+              label: 'Font Family'.tr(context),
               value: state.fontFamily,
               items: fontItems,
               onChanged: (val) {

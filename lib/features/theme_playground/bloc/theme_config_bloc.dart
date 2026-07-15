@@ -1,15 +1,75 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'theme_config_event.dart';
 import 'theme_config_state.dart';
 
 class ThemeConfigBloc extends Bloc<ThemeConfigEvent, ThemeConfigState> {
   ThemeConfigBloc() : super(ThemeConfigState.initial()) {
-    on<UpdateSeedColor>((event, emit) {
-      emit(state.copyWith(seedColor: event.color));
+    on<UpdatePrimaryColor>((event, emit) {
+      emit(state.copyWith(primaryColor: event.color));
+    });
+
+    on<UpdateSecondaryColor>((event, emit) {
+      emit(state.copyWith(secondaryColor: event.color));
+    });
+
+    on<UpdateBackgroundColor>((event, emit) {
+      emit(state.copyWith(backgroundColor: event.color));
+    });
+
+    on<UpdateSurfaceColor>((event, emit) {
+      emit(state.copyWith(surfaceColor: event.color));
+    });
+
+    on<UpdateTextPrimaryColor>((event, emit) {
+      emit(state.copyWith(textPrimaryColor: event.color));
+    });
+
+    on<UpdateTextSecondaryColor>((event, emit) {
+      emit(state.copyWith(textSecondaryColor: event.color));
+    });
+
+    on<UpdateSuccessColor>((event, emit) {
+      emit(state.copyWith(successColor: event.color));
+    });
+
+    on<UpdateWarningColor>((event, emit) {
+      emit(state.copyWith(warningColor: event.color));
+    });
+
+    on<UpdateErrorColor>((event, emit) {
+      emit(state.copyWith(errorColor: event.color));
     });
 
     on<ToggleBrightness>((event, emit) {
-      emit(state.copyWith(isDark: !state.isDark));
+      final newIsDark = !state.isDark;
+      if (newIsDark) {
+        emit(state.copyWith(
+          isDark: true,
+          primaryColor: const Color(0xFF38BDF8),
+          secondaryColor: const Color(0xFF818CF8),
+          backgroundColor: const Color(0xFF0F172A),
+          surfaceColor: const Color(0xFF1E293B),
+          textPrimaryColor: const Color(0xFFF8FAFC),
+          textSecondaryColor: const Color(0xFF94A3B8),
+          successColor: const Color(0xFF4ADE80),
+          warningColor: const Color(0xFFFBBF24),
+          errorColor: const Color(0xFFF87171),
+        ));
+      } else {
+        emit(state.copyWith(
+          isDark: false,
+          primaryColor: const Color(0xFF0284C7),
+          secondaryColor: const Color(0xFF4F46E5),
+          backgroundColor: const Color(0xFFF8FAFC),
+          surfaceColor: const Color(0xFFFFFFFF),
+          textPrimaryColor: const Color(0xFF0F172A),
+          textSecondaryColor: const Color(0xFF475569),
+          successColor: const Color(0xFF16A34A),
+          warningColor: const Color(0xFFD97706),
+          errorColor: const Color(0xFFDC2626),
+        ));
+      }
     });
 
     on<UpdateFontFamily>((event, emit) {

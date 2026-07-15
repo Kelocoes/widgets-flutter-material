@@ -8,7 +8,6 @@ import '../widgets/theme_app_preview.dart';
 import '../widgets/theme_properties_panel.dart';
 import '../widgets/theme_code_generator.dart';
 import '../../../../shared/widgets/three_panel_layout.dart';
-import '../../../../shared/widgets/panel_section.dart';
 import '../../../../core/localization/app_localizations.dart';
 import '../../../../core/bloc/language/language_bloc.dart';
 import '../../../../core/bloc/language/language_event.dart';
@@ -20,11 +19,26 @@ class ThemePlaygroundView extends StatefulWidget {
   State<ThemePlaygroundView> createState() => _ThemePlaygroundViewState();
 }
 
-class _ThemePlaygroundViewState extends State<ThemePlaygroundView> {
+class _ThemePlaygroundViewState extends State<ThemePlaygroundView> with TickerProviderStateMixin {
   bool _showSidebar = true;
+  late TabController _rightPanelTabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _rightPanelTabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _rightPanelTabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return BlocProvider(
       create: (context) => ThemeConfigBloc(),
       child: BlocBuilder<ThemeConfigBloc, ThemeConfigState>(
@@ -49,19 +63,32 @@ class _ThemePlaygroundViewState extends State<ThemePlaygroundView> {
               center: ThemeAppPreview(state: state),
               rightPanel: Column(
                 children: [
-                  Expanded(
-                    flex: 3,
-                    child: PanelSection(
-                      title: 'Theme Options'.tr(context),
-                      child: const ThemePropertiesPanel(),
+                  Container(
+                    color: theme.colorScheme.surfaceContainerHigh,
+                    child: TabBar(
+                      controller: _rightPanelTabController,
+                      labelColor: theme.colorScheme.primary,
+                      unselectedLabelColor: Colors.white60,
+                      indicatorColor: theme.colorScheme.primary,
+                      tabs: [
+                        Tab(
+                          icon: const Icon(Icons.palette_outlined, size: 18),
+                          text: 'Theme Options'.tr(context),
+                        ),
+                        Tab(
+                          icon: const Icon(Icons.code_outlined, size: 18),
+                          text: 'Generated Code'.tr(context),
+                        ),
+                      ],
                     ),
                   ),
-                  const Divider(height: 1),
                   Expanded(
-                    flex: 2,
-                    child: PanelSection(
-                      title: 'Generated Code'.tr(context),
-                      child: ThemeCodeGenerator(state: state),
+                    child: TabBarView(
+                      controller: _rightPanelTabController,
+                      children: [
+                        const ThemePropertiesPanel(),
+                        ThemeCodeGenerator(state: state),
+                      ],
                     ),
                   ),
                 ],
