@@ -31,12 +31,10 @@ class AppLocalizations {
       'display': 'Display',
       'navigation': 'Navigation',
       'feedback': 'Feedback',
-      // Common Property Categories
       'dimensions': 'Dimensions',
       'appearance': 'Appearance',
       'spacing': 'Spacing',
       'alignment & child': 'Alignment & Child',
-      // Common Property Labels
       'width': 'Width',
       'height': 'Height',
       'color': 'Color',
@@ -45,7 +43,6 @@ class AppLocalizations {
       'alignment': 'Alignment',
       'show child text': 'Show Child Text',
       'debug spacing borders': 'Debug Spacing Borders',
-      // Common Property Options (e.g. Alignments)
       'top left': 'Top Left',
       'top center': 'Top Center',
       'top right': 'Top Right',
@@ -74,12 +71,10 @@ class AppLocalizations {
       'display': 'Visualización',
       'navigation': 'Navegación',
       'feedback': 'Retroalimentación',
-      // Common Property Categories
       'dimensions': 'Dimensiones',
       'appearance': 'Apariencia',
       'spacing': 'Espaciado',
       'alignment & child': 'Alineación y elemento hijo',
-      // Common Property Labels
       'width': 'Ancho',
       'height': 'Alto',
       'color': 'Color',
@@ -88,7 +83,6 @@ class AppLocalizations {
       'alignment': 'Alineación',
       'show child text': 'Mostrar texto hijo',
       'debug spacing borders': 'Mostrar bordes de depuración',
-      // Common Property Options (e.g. Alignments)
       'top left': 'Arriba a la izquierda',
       'top center': 'Arriba al centro',
       'top right': 'Arriba a la derecha',
@@ -98,7 +92,6 @@ class AppLocalizations {
       'bottom left': 'Abajo a la izquierda',
       'bottom center': 'Abajo al centro',
       'bottom right': 'Abajo a la derecha',
-      // Widget Descriptions
       'desc_container': 'Un widget de conveniencia que combina pintura, posicionamiento y dimensionamiento comunes.',
       'desc_padding': 'Un widget que añade espaciado interno a su elemento hijo.',
       'desc_row': 'Un widget que organiza a sus elementos hijos en una fila horizontal.',

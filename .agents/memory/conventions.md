@@ -235,6 +235,7 @@ WidgetEntry(
   generateCode: (bloc) => <WidgetName>CodeGenerator.generate(
     (bloc as <WidgetName>ConfigBloc).state,
   ),
+  documentation: 'assets/docs/<widget-name>.md', // Standard docs path
   // Use the _provider helper — do NOT write an inline lambda
   buildProvider: _provider<<WidgetName>ConfigBloc>((b) => b as <WidgetName>ConfigBloc),
 ),
@@ -251,5 +252,10 @@ that resolves against `routeName` in the catalog. Adding a `WidgetEntry` is suff
 ## UI Rules
 - No emojis in any UI element
 - All icons from `Icons.*` (Material Icons)
-- English for all user-facing text
 - Material 3 dark theme (defined in `lib/app/theme.dart`)
+- **Bilingual English and Spanish Support**:
+  - Add translations for new shell UI, widget description, and any unique labels in `lib/core/localization/app_localizations.dart`.
+  - Translation values (on the right side of the dictionary mapping) must start with an uppercase letter.
+  - Dropdown options should remain in English (ej: `Top Left`, `Center`), but if the Spanish locale is selected, the translation is automatically appended in parentheses: `Top Left (Arriba a la izquierda)` (handled by `DropdownProperty`).
+  - Create markdown documentation in English under `assets/docs/en/<widget_name>.md` and in Spanish under `assets/docs/es/<widget_name>.md`.
+  - Update `translation_checklist.md` in the project root to register the new documentation files.

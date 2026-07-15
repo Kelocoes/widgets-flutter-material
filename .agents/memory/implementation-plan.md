@@ -19,6 +19,7 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 | 9 | Button docs | `bloc/` (3 files) + preview + properties + code | Second widget implementation |
 | 10 | Text docs | `bloc/` (3 files) + preview + properties + code | Third widget implementation |
 | 11 | Verification | `flutter analyze`, `flutter run -d chrome` | Compile check, visual verification |
+| 12 | Internationalization & Search | `lib/core/localization/*`, `lib/core/bloc/language/*`, `assets/docs/en/*`, `assets/docs/es/*`, `translation_checklist.md` | English & Spanish support, quick component search bar, property translations, tooltip hovers, and doc assets categorization |
 
 ## Status
 - [x] Step 2: Agents & Memory (created .agents/ structure)
@@ -32,6 +33,7 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 - [x] Step 9: Button docs
 - [x] Step 10: Text docs
 - [x] Step 11: Verification
+- [x] Step 12: Internationalization & Search
 
 ---
 

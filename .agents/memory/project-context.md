@@ -15,6 +15,7 @@ Users can:
 | State Management | `flutter_bloc` | ^9.1.1 | BLoC pattern per widget |
 | State Equality | `equatable` | ^2.0.7 | Immutable state comparison |
 | Routing | `go_router` | ^15.1.2 | URL-based navigation |
+| Localizations | `flutter_localizations` | sdk | Flutter's standard translation delegates |
 | Syntax Highlighting | `flutter_highlight` | ^0.7.0 | Code display (Monokai Sublime) |
 | Color Picker | `flex_color_picker` | ^3.6.2 | Custom Hue/Saturation color wheel dragging canvas |
 | Typography | `google_fonts` | ^6.2.1 | Inter (UI) + Roboto Mono (code) |
@@ -29,7 +30,7 @@ Users can:
 | Routing | go_router | URL-based deep-linking |
 | Theme | Material 3 Dark | Professional, modern aesthetic |
 | Color picker | flex_color_picker | Custom color wheel dragging selector canvas |
-| UI Language | English | International accessibility |
+| UI Language | English & Spanish | Dynamic translation support using AppLocalizations and LanguageBloc |
 | Folder structure | Feature-first | Each widget is self-contained, easy to add new ones |
 
 ## Layout Architecture

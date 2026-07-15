@@ -3,6 +3,8 @@
 This file tracks all implemented widget documentation entries.
 **Update this file every time a new widget is added.**
 
+All widget documentation markdown files are translated and stored as dual-language files under `assets/docs/en/` and `assets/docs/es/`.
+
 ## Implemented Widgets
 
 ### Layout

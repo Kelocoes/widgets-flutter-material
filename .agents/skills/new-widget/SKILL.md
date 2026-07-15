@@ -147,7 +147,21 @@ WidgetEntry(
   generateCode: (bloc) => <WidgetName>CodeGenerator.generate(
     (bloc as <WidgetName>ConfigBloc).state,
   ),
-  documentation: '''
+  documentation: 'assets/docs/<widget-name>.md', // Asset path template
+  buildProvider: provider<<WidgetName>ConfigBloc>((b) => b as <WidgetName>ConfigBloc),
+),
+```
+
+---
+
+## Step 8: Create Markdown Documentation Files
+
+Create two markdown files for the widget:
+1. English documentation: `assets/docs/en/<widget_name>.md`
+2. Spanish documentation: `assets/docs/es/<widget_name>.md`
+
+Structure for both files:
+```markdown
 # <WidgetName>
 
 Widget description and features in Markdown format.
@@ -157,24 +171,25 @@ Widget description and features in Markdown format.
 
 ## Key Properties
 ...
-''',
-),
 ```
+
+**Note:** Remember to add these new entries to `translation_checklist.md` in the project root under the correct category and check them off!
 
 ---
 
-## Step 8: Update Widget Registry
+## Step 9: Update Widget Registry and Translations
 
-Modify: `.agents/memory/widget-registry.md`
-
-Add a row to the appropriate category table:
-```markdown
-| <WidgetName> | `/widget/<route-name>` | `lib/features/<widget_name>_docs/` | Done |
-```
+1. Modify: `.agents/memory/widget-registry.md`
+   Add a row to the appropriate category table:
+   ```markdown
+   | <WidgetName> | `/widget/<route-name>` | `lib/features/<widget_name>_docs/` | Done |
+   ```
+2. Modify: `lib/core/localization/app_localizations.dart`
+   Add localized name, description, and properties translations (ensure translation values start with an uppercase letter).
 
 ---
 
-## Step 9: Verify
+## Step 10: Verify
 
 ```bash
 # Check for analysis errors
@@ -186,8 +201,10 @@ Manual checks:
 2. Left sidebar collapses/expands correctly using the leading header appbar icon
 3. Right panel displays both "Properties" and "Generated Code" in split rows (no tab switching needed)
 4. Preview renders in phone mockup
-5. Bottom footer displays full Markdown documentation for the selected component
+5. Bottom footer displays full Markdown documentation for the selected component (updates according to selected language, with safe fallback to English)
 6. All property controls update preview in real-time
-7. Generated code reflects current properties with beautiful Monokai dark styling
-8. Copy button works
-9. Reset button restores defaults
+7. Labels on properties and headers update dynamically when switching between Spanish and English
+8. Dropdown options display in English, with Spanish translations appended in parentheses if Spanish is active
+9. Copy button works
+10. Reset button restores defaults
+
