@@ -1,10 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../models/theme_preset.dart';
 import 'theme_config_event.dart';
 import 'theme_config_state.dart';
 
 class ThemeConfigBloc extends Bloc<ThemeConfigEvent, ThemeConfigState> {
   ThemeConfigBloc() : super(ThemeConfigState.initial()) {
+    on<ApplyPreset>((event, emit) {
+      ThemePreset p = event.preset;
+      emit(state.copyWith(
+        isDark: p.isDark,
+        primaryColor: p.primaryColor,
+        secondaryColor: p.secondaryColor,
+        backgroundColor: p.backgroundColor,
+        surfaceColor: p.surfaceColor,
+        textPrimaryColor: p.textPrimaryColor,
+        textSecondaryColor: p.textSecondaryColor,
+        successColor: p.successColor,
+        warningColor: p.warningColor,
+        errorColor: p.errorColor,
+        fontFamily: p.fontFamily,
+        borderRadius: p.borderRadius,
+        defaultPadding: p.defaultPadding,
+        cardMargin: p.cardMargin,
+      ));
+    });
+
     on<UpdatePrimaryColor>((event, emit) {
       emit(state.copyWith(primaryColor: event.color));
     });

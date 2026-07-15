@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../bloc/theme_config_state.dart';
+import 'preview_pages/components_preview.dart';
 
 class ThemeAppPreview extends StatelessWidget {
   final ThemeConfigState state;
@@ -181,6 +182,12 @@ class ThemeAppPreview extends StatelessWidget {
                                 label: 'Data List',
                                 active: state.activePage == 'data',
                               ),
+                              _buildMockMenuItem(
+                                context,
+                                icon: Icons.grid_view_outlined,
+                                label: 'Components',
+                                active: state.activePage == 'components',
+                              ),
                             ],
                           ),
                         ),
@@ -254,6 +261,8 @@ class ThemeAppPreview extends StatelessWidget {
         return _buildInputsView(context);
       case 'data':
         return _buildDataView(context);
+      case 'components':
+        return ComponentsPreview(state: state);
       case 'dashboard':
       default:
         return _buildDashboardView(context);

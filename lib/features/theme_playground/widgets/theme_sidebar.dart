@@ -68,6 +68,13 @@ class ThemeSidebar extends StatelessWidget {
                       active: state.activePage == 'data',
                       onTap: () => bloc.add(const UpdateActivePage('data')),
                     ),
+                    _buildPageItem(
+                      context,
+                      icon: Icons.grid_view_outlined,
+                      label: 'Component Gallery',
+                      active: state.activePage == 'components',
+                      onTap: () => bloc.add(const UpdateActivePage('components')),
+                    ),
                   ],
                 );
               },

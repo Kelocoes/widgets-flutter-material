@@ -90,6 +90,8 @@ class AppLocalizations {
       'bottom left': 'Bottom Left',
       'bottom center': 'Bottom Center',
       'bottom right': 'Bottom Right',
+      'presets': 'Presets',
+      'component gallery': 'Component Gallery',
     },
     'es': {
       'app_title': 'Flutter Design',
@@ -230,6 +232,8 @@ class AppLocalizations {
       'desc_refresh-indicator': 'Un widget de diseño Material que añade soporte para la interacción de "deslizar para actualizar".',
       'desc_draggable': 'Un widget que puede ser arrastrado y desplazado por el usuario en la pantalla.',
       'desc_future-builder': 'Un widget que se construye a sí mismo a partir de la última respuesta de una tarea asíncrona (Future).',
+      'presets': 'Plantillas',
+      'component gallery': 'Galería de Componentes',
     }
   };
 

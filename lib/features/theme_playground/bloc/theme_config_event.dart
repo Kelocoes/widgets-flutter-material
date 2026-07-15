@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/theme_preset.dart';
 
 abstract class ThemeConfigEvent {
   const ThemeConfigEvent();
@@ -81,3 +82,9 @@ class UpdateActivePage extends ThemeConfigEvent {
 class ResetTheme extends ThemeConfigEvent {
   const ResetTheme();
 }
+
+class ApplyPreset extends ThemeConfigEvent {
+  final ThemePreset preset;
+  const ApplyPreset(this.preset);
+}
+

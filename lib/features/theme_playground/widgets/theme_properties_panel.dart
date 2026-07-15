@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/theme_config_bloc.dart';
 import '../bloc/theme_config_event.dart';
 import '../bloc/theme_config_state.dart';
+import 'theme_preset_chips.dart';
 import '../../../../shared/widgets/property_controls/color_picker_property.dart';
 import '../../../../shared/widgets/property_controls/toggle_property.dart';
 import '../../../../shared/widgets/property_controls/slider_property.dart';
@@ -31,6 +32,9 @@ class ThemePropertiesPanel extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            const ThemePresetChips(),
+            const Divider(height: 32),
+
             // Mode Toggle
             ToggleProperty(
               label: 'Dark Mode'.tr(context),
