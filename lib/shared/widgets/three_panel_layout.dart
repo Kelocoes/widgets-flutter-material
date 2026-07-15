@@ -26,12 +26,13 @@ class ThreePanelLayout extends StatelessWidget {
           const VerticalDivider(width: 1),
         ],
         Expanded(
+          flex: 3,
           child: center,
         ),
         if (rightPanel != null) ...[
           const VerticalDivider(width: 1),
           Expanded(
-            flex: 2,
+            flex: 1,
             child: rightPanel!,
           ),
         ],
