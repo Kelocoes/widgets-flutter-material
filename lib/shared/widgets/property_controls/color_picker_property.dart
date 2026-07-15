@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
+import '../../../core/localization/app_localizations.dart';
 
 class ColorPickerProperty extends StatefulWidget {
   final String label;
@@ -71,7 +72,7 @@ class _ColorPickerPropertyState extends State<ColorPickerProperty> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(widget.label, style: Theme.of(context).textTheme.bodyMedium),
+        Text(widget.label.tr(context), style: Theme.of(context).textTheme.bodyMedium),
         InkWell(
           key: _key,
           onTap: _openPopover,

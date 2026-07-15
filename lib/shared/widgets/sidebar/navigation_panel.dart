@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/widget_categories.dart';
 import '../../../core/models/widget_entry.dart';
+import '../../../core/localization/app_localizations.dart';
 
 class NavigationPanel extends StatefulWidget {
   final List<WidgetEntry> entries;
@@ -73,7 +74,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Flutter Design',
+                  'Flutter Design'.tr(context),
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Theme.of(context).colorScheme.primary,
@@ -81,7 +82,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Material Widget Explorer',
+                  'Material Widget Explorer'.tr(context),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Colors.white38,
                       ),
@@ -103,7 +104,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
                   key: PageStorageKey<String>('category_${category.name}'),
                   controller: _controllers[category],
                   leading: Icon(category.icon),
-                  title: Text(category.label),
+                  title: Text(category.label.tr(context)),
                   initiallyExpanded: isExpanded,
                   onExpansionChanged: (expanded) {
                     setState(() {
@@ -129,7 +130,7 @@ class _NavigationPanelState extends State<NavigationPanel> {
                       leading: Icon(entry.icon, size: 20),
                       title: Text(entry.name),
                       subtitle: Text(
-                        entry.description,
+                        'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 11),

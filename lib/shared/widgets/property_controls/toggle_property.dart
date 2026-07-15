@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/localization/app_localizations.dart';
 
 class ToggleProperty extends StatelessWidget {
   final String label;
@@ -17,7 +18,7 @@ class ToggleProperty extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: Theme.of(context).textTheme.bodyMedium),
+        Text(label.tr(context), style: Theme.of(context).textTheme.bodyMedium),
         Switch.adaptive(
           value: value,
           onChanged: onChanged,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import '../../../core/localization/app_localizations.dart';
 
 /// A documentation side-drawer that renders markdown content.
 ///
@@ -17,15 +18,22 @@ class DocsDrawer extends StatelessWidget {
       p: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4),
     );
 
+    final originalPath = documentation;
+    final isSpanish = Localizations.localeOf(context).languageCode == 'es';
+    final targetPath = isSpanish && originalPath.startsWith('assets/docs/')
+        ? originalPath.replaceFirst('assets/docs/', 'assets/docs/es/')
+        : originalPath;
+    final bundle = DefaultAssetBundle.of(context);
+
     return Drawer(
-      width: 450,
+      width: 600,
       child: Container(
         color: Theme.of(context).colorScheme.surfaceContainerLow,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AppBar(
-              title: const Text('Documentation'),
+              title: Text('Documentation'.tr(context)),
               automaticallyImplyLeading: false,
               actions: [
                 IconButton(
@@ -38,8 +46,14 @@ class DocsDrawer extends StatelessWidget {
             Expanded(
               child: documentation.startsWith('assets/')
                   ? FutureBuilder<String>(
-                      future: DefaultAssetBundle.of(context)
-                          .loadString(documentation),
+                      future: bundle
+                          .loadString(targetPath)
+                          .catchError((error) {
+                            if (isSpanish) {
+                              return bundle.loadString(originalPath);
+                            }
+                            throw error;
+                          }),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState ==
                             ConnectionState.waiting) {

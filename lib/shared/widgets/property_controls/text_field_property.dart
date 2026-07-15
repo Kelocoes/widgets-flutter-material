@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/localization/app_localizations.dart';
 
 class TextFieldProperty extends StatefulWidget {
   final String label;
@@ -44,7 +45,7 @@ class _TextFieldPropertyState extends State<TextFieldProperty> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: Theme.of(context).textTheme.bodyMedium),
+        Text(widget.label.tr(context), style: Theme.of(context).textTheme.bodyMedium),
         const SizedBox(height: 6),
         TextField(
           controller: _controller,

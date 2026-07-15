@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/localization/app_localizations.dart';
 
 /// A reusable reset button for the properties panel.
 ///
@@ -32,7 +33,7 @@ class ResetButton extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onReset,
           icon: const Icon(Icons.refresh),
-          label: const Text('Reset to Defaults'),
+          label: Text('Reset to Defaults'.tr(context)),
         ),
       ],
     );

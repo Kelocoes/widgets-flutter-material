@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/localization/app_localizations.dart';
 
 class SliderProperty extends StatelessWidget {
   final String label;
@@ -24,7 +25,7 @@ class SliderProperty extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: Theme.of(context).textTheme.bodyMedium),
+            Text(label.tr(context), style: Theme.of(context).textTheme.bodyMedium),
             Text(
               value.toStringAsFixed(1),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(

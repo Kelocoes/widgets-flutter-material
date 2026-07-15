@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/localization/app_localizations.dart';
 
 class DropdownProperty<T> extends StatelessWidget {
   final String label;
@@ -19,14 +20,14 @@ class DropdownProperty<T> extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: Theme.of(context).textTheme.bodyMedium),
+        Text(label.tr(context), style: Theme.of(context).textTheme.bodyMedium),
         DropdownButton<T>(
           value: value,
           underline: const SizedBox(),
           items: items.entries.map((entry) {
             return DropdownMenuItem<T>(
               value: entry.value,
-              child: Text(entry.key),
+              child: Text(entry.key.tr(context)),
             );
           }).toList(),
           onChanged: (T? newValue) {

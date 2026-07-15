@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/localization/app_localizations.dart';
 
 /// A reusable section header for the properties panel.
 ///
@@ -24,7 +25,7 @@ class PropertySectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
-        title,
+        title.tr(context),
         style: Theme.of(context).textTheme.titleSmall,
       ),
     );
