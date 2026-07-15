@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer margin bounds -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Simulated Screen Device Frame -->
+  <rect x="20" y="18" width="80" height="44" rx="4" fill="#1D1B20" stroke="#49454F" stroke-width="1"/>
+  
+  <!-- App Bar Container at the top of the Screen -->
+  <rect x="20" y="18" width="80" height="15" rx="4" fill="url(#appBarGrad)" stroke="#6750A4" stroke-width="1.5"/>
+  
+  <!-- Overlap rect to make the bottom corners of the App Bar flat inside the screen -->
+  <rect x="21" y="28" width="78" height="4" fill="url(#appBarBodyGrad)"/>
+  
+  <!-- Leading Menu Icon (Three Horizontal Lines) -->
+  <line x1="25" y1="23" x2="30" y2="23" stroke="#D0BCFF" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="25" y1="25.5" x2="30" y2="25.5" stroke="#D0BCFF" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="25" y1="28" x2="30" y2="28" stroke="#D0BCFF" stroke-width="1.2" stroke-linecap="round"/>
+  
+  <!-- Title Representation (Text Block) -->
+  <rect x="35" y="23" width="26" height="4" rx="1.5" fill="#D0BCFF"/>
+  
+  <!-- Trailing Icon 1: Search Magnifier -->
+  <circle cx="82" cy="25" r="2" fill="none" stroke="#D0BCFF" stroke-width="1"/>
+  <line x1="83.5" y1="26.5" x2="86" y2="29" stroke="#D0BCFF" stroke-width="1" stroke-linecap="round"/>
+  
+  <!-- Trailing Icon 2: Three Vertical Dots (More Vert) -->
+  <circle cx="93" cy="22" r="0.8" fill="#D0BCFF"/>
+  <circle cx="93" cy="25.5" r="0.8" fill="#D0BCFF"/>
+  <circle cx="93" cy="29" r="0.8" fill="#D0BCFF"/>
+  
+  <!-- Body Placeholder Lines (Screen Content) -->
+  <rect x="25" y="40" width="35" height="5" rx="1.5" fill="#625B71" opacity="0.4"/>
+  <rect x="25" y="49" width="60" height="5" rx="1.5" fill="#625B71" opacity="0.2"/>
+  
+  <defs>
+    <linearGradient id="appBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2731"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+    <linearGradient id="appBarBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2731"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+  </defs>
+</svg>

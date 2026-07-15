@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- List container bounds -->
+  <rect x="15" y="8" width="82" height="64" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Item 1 (Static list item) -->
+  <g opacity="0.6">
+    <rect x="20" y="13" width="72" height="11" rx="3" fill="url(#animListNormalGrad)" stroke="#625B71" stroke-width="1"/>
+    <circle cx="26" cy="18.5" r="3" fill="#625B71"/>
+    <rect x="34" y="17" width="30" height="3" rx="1.5" fill="#625B71"/>
+  </g>
+
+  <!-- Item 2 (Animating Item - Sliding & Fading In) -->
+  <!-- We offset it slightly and give it a vibrant color and motion lines -->
+  <g transform="translate(6, 0)">
+    <!-- Glow behind the entering item -->
+    <rect x="14" y="27" width="72" height="13" rx="4" fill="none" stroke="#381E72" stroke-width="4" opacity="0.6" filter="blur(2px)"/>
+    <!-- The item itself -->
+    <rect x="14" y="27" width="72" height="13" rx="4" fill="url(#animListActiveGrad)" stroke="#D0BCFF" stroke-width="2"/>
+    <circle cx="21" cy="33.5" r="3.5" fill="#D0BCFF"/>
+    <rect x="30" y="32" width="36" height="3" rx="1.5" fill="#D0BCFF"/>
+    <!-- Plus icon indicating add action -->
+    <path d="M 76 33.5 H 80 M 78 31.5 V 35.5" stroke="#EFB8C8" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <!-- Motion arrows indicating entrance direction (sliding in from the left) -->
+  <path d="M 2 33.5 H 16 M 12 29.5 L 17 33.5 L 12 37.5" stroke="#EFB8C8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M -4 33.5 H 2" stroke="#EFB8C8" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Item 3 (Static list item) -->
+  <g opacity="0.6">
+    <rect x="20" y="44" width="72" height="11" rx="3" fill="url(#animListNormalGrad)" stroke="#625B71" stroke-width="1"/>
+    <circle cx="26" cy="49.5" r="3" fill="#625B71"/>
+    <rect x="34" y="48" width="35" height="3" rx="1.5" fill="#625B71"/>
+  </g>
+
+  <!-- Item 4 (Static list item) -->
+  <g opacity="0.6">
+    <rect x="20" y="58" width="72" height="11" rx="3" fill="url(#animListNormalGrad)" stroke="#625B71" stroke-width="1"/>
+    <circle cx="26" cy="63.5" r="3" fill="#625B71"/>
+    <rect x="34" y="62" width="25" height="3" rx="1.5" fill="#625B71"/>
+  </g>
+
+  <defs>
+    <!-- Static item background -->
+    <linearGradient id="animListNormalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#25232A"/>
+    </linearGradient>
+    <!-- Entering item background -->
+    <linearGradient id="animListActiveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Glow Effect for Pressed State -->
+  <rect x="25" y="24" width="70" height="32" rx="16" fill="none" stroke="#381E72" stroke-width="5" opacity="0.4" filter="blur(2px)"/>
+
+  <!-- Button Body -->
+  <rect x="25" y="24" width="70" height="32" rx="16" fill="url(#buttonGrad)" stroke="#D0BCFF" stroke-width="2"/>
+  
+  <!-- Checkmark Icon inside Button -->
+  <path d="M 40 40 L 44 44 L 52 34" stroke="#D0BCFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <!-- Button Text Placeholder -->
+  <rect x="58" y="38" width="24" height="4" rx="2" fill="#D0BCFF"/>
+
+  <!-- Ripple Effect (Interactivity Indicator) -->
+  <circle cx="78" cy="42" r="8" fill="none" stroke="#EFB8C8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="78" cy="42" r="14" fill="none" stroke="#EFB8C8" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Clicking Cursor Arrow -->
+  <path d="M 78 42 L 87 51 H 83 L 87 59 L 85 60 L 81 52 L 77 55 Z" fill="#EFB8C8" stroke="#1D1B20" stroke-width="1"/>
+
+  <defs>
+    <!-- M3 Dark theme primary button gradient -->
+    <linearGradient id="buttonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+
+  <!-- Inactive Track (Left) -->
+  <line x1="20" y1="45" x2="40" y2="45" stroke="#49454F" stroke-width="4" stroke-linecap="round"/>
+  <!-- Active Track (Middle) -->
+  <line x1="40" y1="45" x2="80" y2="45" stroke="url(#rangeTrackGrad)" stroke-width="4"/>
+  <!-- Inactive Track (Right) -->
+  <line x1="80" y1="45" x2="100" y2="45" stroke="#49454F" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Left Thumb Active Glow -->
+  <circle cx="40" cy="45" r="10" fill="#381E72" opacity="0.4"/>
+  <!-- Left Thumb -->
+  <circle cx="40" cy="45" r="6" fill="#D0BCFF" stroke="#6750A4" stroke-width="1.5"/>
+
+  <!-- Right Thumb Active Glow -->
+  <circle cx="80" cy="45" r="10" fill="#381E72" opacity="0.4"/>
+  <!-- Right Thumb -->
+  <circle cx="80" cy="45" r="6" fill="#D0BCFF" stroke="#6750A4" stroke-width="1.5"/>
+
+  <!-- Left Value Indicator Bubble -->
+  <path d="M 33,20 H 47 A 4,4 0 0 1 51,24 V 30 A 4,4 0 0 1 47,34 L 40,40 L 33,34 A 4,4 0 0 1 29,30 V 24 A 4,4 0 0 1 33,20 Z" fill="#D0BCFF"/>
+  <circle cx="40" cy="27" r="2" fill="#1D1B20"/>
+
+  <!-- Right Value Indicator Bubble -->
+  <path d="M 73,20 H 87 A 4,4 0 0 1 91,24 V 30 A 4,4 0 0 1 87,34 L 80,40 L 73,34 A 4,4 0 0 1 69,30 V 24 A 4,4 0 0 1 73,20 Z" fill="#D0BCFF"/>
+  <circle cx="80" cy="27" r="2" fill="#1D1B20"/>
+
+  <defs>
+    <linearGradient id="rangeTrackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D0BCFF"/>
+      <stop offset="100%" stop-color="#EFB8C8"/>
+    </linearGradient>
+  </defs>
+</svg>

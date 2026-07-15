@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Parent Row Layout bounds -->
+  <rect x="10" y="15" width="100" height="50" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- Row children aligned horizontally -->
+  <!-- Child 1 (Short, Primary color style) -->
+  <rect x="16" y="25" width="22" height="30" rx="5" fill="url(#rowChildGrad1)" stroke="#D0BCFF" stroke-width="2"/>
+  <circle cx="27" cy="40" r="3" fill="#D0BCFF" opacity="0.8"/>
+  
+  <!-- Child 2 (Long, Tertiary color style) -->
+  <rect x="44" y="25" width="36" height="30" rx="5" fill="url(#rowChildGrad2)" stroke="#EFB8C8" stroke-width="2"/>
+  <rect x="52" y="38.5" width="20" height="3" rx="1.5" fill="#EFB8C8" opacity="0.8"/>
+  
+  <!-- Child 3 (Medium, Secondary color style) -->
+  <rect x="86" y="25" width="18" height="30" rx="5" fill="url(#rowChildGrad3)" stroke="#CCC2DC" stroke-width="2"/>
+  <circle cx="95" cy="40" r="3" fill="#CCC2DC" opacity="0.8"/>
+  
+  <!-- Horizontal Main Axis Direction Indicator -->
+  <path d="M 15 72 H 100" stroke="#EFB8C8" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.7"/>
+  <path d="M 100 69 L 105 72 L 100 75 Z" fill="#EFB8C8" opacity="0.8"/>
+  
+  <defs>
+    <!-- Child 1 Gradient (Purple theme) -->
+    <linearGradient id="rowChildGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+    <!-- Child 2 Gradient (Tertiary Rose theme) -->
+    <linearGradient id="rowChildGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B232A"/>
+      <stop offset="100%" stop-color="#5C3843"/>
+    </linearGradient>
+    <!-- Child 3 Gradient (Secondary Slate theme) -->
+    <linearGradient id="rowChildGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252429"/>
+      <stop offset="100%" stop-color="#3E3D45"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Simulated Screen Device Frame -->
+  <rect x="20" y="18" width="80" height="44" rx="4" fill="#1D1B20" stroke="#49454F" stroke-width="1"/>
+  
+  <!-- Content inside the Screen (Simulated body content) -->
+  <rect x="26" y="24" width="48" height="4" rx="1" fill="#625B71" opacity="0.4"/>
+  <rect x="26" y="31" width="36" height="4" rx="1" fill="#625B71" opacity="0.3"/>
+  <rect x="26" y="38" width="58" height="4" rx="1" fill="#625B71" opacity="0.2"/>
+  
+  <!-- Bottom App Bar Container -->
+  <!-- We align it to the bottom of the device screen frame (y=62 is the bottom). Let's make it height 14, positioned at y=48. -->
+  <path d="M 20,48 H 100 V 58 A 4,4 0 0,1 96,62 H 24 A 4,4 0 0,1 20,58 Z" fill="url(#bottomAppBarGrad)" stroke="#6750A4" stroke-width="1.2"/>
+  
+  <!-- Floating Action Button (FAB) nested in the Bottom App Bar (right-aligned) -->
+  <circle cx="85" cy="48" r="7" fill="#D0BCFF"/>
+  <!-- Plus Icon on FAB -->
+  <line x1="82" y1="48" x2="88" y2="48" stroke="#1D1B20" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="85" y1="45" x2="85" y2="51" stroke="#1D1B20" stroke-width="1.2" stroke-linecap="round"/>
+  
+  <!-- Left Aligned Navigation Action Icons (Menu, Search, Favorite) -->
+  <!-- Icon 1: Menu -->
+  <line x1="28" y1="52.5" x2="34" y2="52.5" stroke="#CCC2DC" stroke-width="1" stroke-linecap="round"/>
+  <line x1="28" y1="55" x2="34" y2="55" stroke="#CCC2DC" stroke-width="1" stroke-linecap="round"/>
+  <line x1="28" y1="57.5" x2="34" y2="57.5" stroke="#CCC2DC" stroke-width="1" stroke-linecap="round"/>
+  
+  <!-- Icon 2: Search -->
+  <circle cx="44" cy="54.5" r="1.5" fill="none" stroke="#CCC2DC" stroke-width="1"/>
+  <line x1="45.2" y1="55.7" x2="47" y2="57.5" stroke="#CCC2DC" stroke-width="1" stroke-linecap="round"/>
+  
+  <!-- Icon 3: Favorite (Heart shape simplified) -->
+  <path d="M 54,53.5 A 1,1 0 0,0 52.8,54.7 L 54,56.5 L 55.2,54.7 A 1,1 0 0,0 54,53.5 Z" fill="#CCC2DC"/>
+
+  <defs>
+    <linearGradient id="bottomAppBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D2930"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+  </defs>
+</svg>

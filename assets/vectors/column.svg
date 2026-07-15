@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Parent Column Layout bounds -->
+  <rect x="30" y="10" width="60" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- Column children aligned vertically -->
+  <!-- Child 1 (Top, Purple theme) -->
+  <rect x="35" y="15" width="50" height="12" rx="3" fill="url(#colChildGrad1)" stroke="#D0BCFF" stroke-width="1.5"/>
+  <rect x="42" y="19" width="15" height="4" rx="1" fill="#D0BCFF" opacity="0.8"/>
+  
+  <!-- Child 2 (Middle, Tertiary Rose theme) -->
+  <rect x="35" y="32" width="50" height="16" rx="3" fill="url(#colChildGrad2)" stroke="#EFB8C8" stroke-width="1.5"/>
+  <circle cx="45" cy="40" r="3" fill="#EFB8C8" opacity="0.8"/>
+  <rect x="54" y="38" width="20" height="4" rx="1" fill="#EFB8C8" opacity="0.8"/>
+  
+  <!-- Child 3 (Bottom, Secondary Slate theme) -->
+  <rect x="35" y="53" width="50" height="12" rx="3" fill="url(#colChildGrad3)" stroke="#CCC2DC" stroke-width="1.5"/>
+  <rect x="42" y="57" width="25" height="4" rx="1" fill="#CCC2DC" opacity="0.8"/>
+  
+  <!-- Vertical Main Axis Direction Indicator -->
+  <path d="M 18 15 V 65" stroke="#EFB8C8" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.7"/>
+  <path d="M 15 60 L 18 66 L 21 60 Z" fill="#EFB8C8" opacity="0.8"/>
+  
+  <defs>
+    <!-- Child 1 Gradient (Purple theme) -->
+    <linearGradient id="colChildGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+    <!-- Child 2 Gradient (Tertiary Rose theme) -->
+    <linearGradient id="colChildGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B232A"/>
+      <stop offset="100%" stop-color="#5C3843"/>
+    </linearGradient>
+    <!-- Child 3 Gradient (Secondary Slate theme) -->
+    <linearGradient id="colChildGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252429"/>
+      <stop offset="100%" stop-color="#3E3D45"/>
+    </linearGradient>
+  </defs>
+</svg>

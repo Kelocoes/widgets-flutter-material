@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+
+  <!-- Card Shadow for elevation -->
+  <rect x="22" y="20" width="76" height="42" rx="8" fill="#1D1B20" opacity="0.6"/>
+  <rect x="21" y="19" width="76" height="42" rx="8" fill="#381E72" opacity="0.3"/>
+
+  <!-- Card Body -->
+  <rect x="20" y="18" width="76" height="42" rx="8" fill="url(#cardBgGrad)" stroke="#49454F" stroke-width="1"/>
+
+  <!-- Profile Image / Icon placeholder -->
+  <circle cx="34" cy="30" r="6" fill="#D0BCFF" stroke="#6750A4" stroke-width="1"/>
+  <!-- Small symbol inside circle -->
+  <path d="M 31,33 C 31,31 37,31 37,33" fill="none" stroke="#1D1B20" stroke-width="1"/>
+  <circle cx="34" cy="28.5" r="2" fill="#1D1B20"/>
+
+  <!-- Card Title -->
+  <rect x="46" y="25" width="40" height="4" rx="2" fill="#D0BCFF"/>
+  <!-- Card Subtitle -->
+  <rect x="46" y="33" width="24" height="3" rx="1.5" fill="#938F99"/>
+
+  <!-- Action button inside card -->
+  <rect x="70" y="44" width="20" height="10" rx="5" fill="#625B71" opacity="0.4" stroke="#938F99" stroke-width="0.8"/>
+  <rect x="75" y="47.5" width="10" height="3" rx="1.5" fill="#D0BCFF"/>
+
+  <defs>
+    <linearGradient id="cardBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#28252E"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+  </defs>
+</svg>

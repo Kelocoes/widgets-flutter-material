@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer boundary representation -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Mail/Notification Icon Container (Parent) -->
+  <rect x="40" y="25" width="40" height="40" rx="8" fill="url(#badgeParentGrad)" stroke="#49454F" stroke-width="1.5"/>
+  
+  <!-- Envelope Icon Graphic -->
+  <rect x="48" y="35" width="24" height="18" rx="2" fill="none" stroke="#D0BCFF" stroke-width="1.5"/>
+  <path d="M 48,36 L 60,43 L 72,36" fill="none" stroke="#D0BCFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Badge (Top-Right overlap) -->
+  <circle cx="80" cy="25" r="9" fill="url(#badgeGrad)" stroke="#1D1B20" stroke-width="2"/>
+  
+  <!-- Stylized number '1' inside the badge -->
+  <path d="M 78,23 L 80,21 L 80,29 M 77,29 L 83,29" fill="none" stroke="#1D1B20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <defs>
+    <linearGradient id="badgeParentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#2A2731"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFB8C8"/>
+      <stop offset="100%" stop-color="#7D5260"/>
+    </linearGradient>
+  </defs>
+</svg>

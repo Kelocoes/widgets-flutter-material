@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Glow for tile outline -->
+  <rect x="15" y="20" width="90" height="40" rx="8" fill="none" stroke="#381E72" stroke-width="3" opacity="0.4" filter="blur(1px)"/>
+
+  <!-- List Tile Container -->
+  <rect x="15" y="20" width="90" height="40" rx="8" fill="url(#tileBgGrad)" stroke="#938F99" stroke-width="1.5"/>
+  
+  <!-- Text Elements (Title & Subtitle placeholders) -->
+  <rect x="25" y="32" width="42" height="4" rx="2" fill="#D0BCFF"/>
+  <rect x="25" y="42" width="26" height="3" rx="1.5" fill="#938F99" opacity="0.7"/>
+  
+  <!-- Checkbox (Active state, on the right side) -->
+  <rect x="79" y="30" width="18" height="18" rx="4" fill="url(#tileCheckGrad)" stroke="#D0BCFF" stroke-width="1"/>
+  
+  <!-- Checkmark inside Checkbox -->
+  <path d="M 83 39 L 87 43 L 93 34" stroke="#1D1B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <defs>
+    <!-- Background of the Tile (M3 Dark surface style) -->
+    <linearGradient id="tileBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#2D2930"/>
+    </linearGradient>
+    
+    <!-- Active Checkbox Fill -->
+    <linearGradient id="tileCheckGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D0BCFF"/>
+      <stop offset="100%" stop-color="#A88FE6"/>
+    </linearGradient>
+  </defs>
+</svg>

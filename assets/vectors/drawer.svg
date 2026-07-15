@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer boundary representation -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Device/Screen Screen Container -->
+  <rect x="24" y="16" width="72" height="48" rx="4" fill="url(#drawerScreenGrad)" stroke="#49454F" stroke-width="2"/>
+  
+  <!-- Scrim overlay (Darkening the right side of the screen) -->
+  <rect x="24.5" y="16.5" width="71" height="47" rx="3.5" fill="#1D1B20" fill-opacity="0.6"/>
+  
+  <!-- Drawer Panel (Slides out from the left) -->
+  <path d="M 24.5,16.5 L 62,16.5 L 62,63.5 L 24.5,63.5 Z" fill="url(#drawerPanelGrad)" stroke="#6750A4" stroke-width="1.5"/>
+  
+  <!-- Drawer Header -->
+  <rect x="28" y="20" width="30" height="12" rx="2" fill="#625B71" fill-opacity="0.4"/>
+  <circle cx="34" cy="26" r="3.5" fill="#D0BCFF"/>
+  <rect x="41" y="25" width="12" height="2" rx="1" fill="#D0BCFF"/>
+  
+  <!-- Drawer List Items -->
+  <!-- Item 1 (Active/Primary) -->
+  <rect x="28" y="36" width="4" height="4" rx="1" fill="#D0BCFF"/>
+  <rect x="36" y="37" width="18" height="2.5" rx="1" fill="#D0BCFF"/>
+  
+  <!-- Item 2 -->
+  <rect x="28" y="44" width="4" height="4" rx="1" fill="#CCC2DC" opacity="0.7"/>
+  <rect x="36" y="45" width="14" height="2.5" rx="1" fill="#CCC2DC" opacity="0.7"/>
+  
+  <!-- Item 3 -->
+  <rect x="28" y="52" width="4" height="4" rx="1" fill="#CCC2DC" opacity="0.7"/>
+  <rect x="36" y="53" width="16" height="2.5" rx="1" fill="#CCC2DC" opacity="0.7"/>
+  
+  <!-- Slide-out action indicator arrow -->
+  <path d="M 12,40 L 20,40 M 17,37 L 20,40 L 17,43" fill="none" stroke="#EFB8C8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <defs>
+    <linearGradient id="drawerScreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#2D2930"/>
+    </linearGradient>
+    <linearGradient id="drawerPanelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#381E72"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+  </defs>
+</svg>

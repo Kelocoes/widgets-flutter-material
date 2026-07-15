@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+
+  <!-- Large Title Heading (H1 representation) -->
+  <rect x="18" y="20" width="64" height="8" rx="2" fill="url(#textHeaderGrad)"/>
+  
+  <!-- Subheading (H2 representation) -->
+  <rect x="18" y="32" width="44" height="5" rx="1.5" fill="#CCC2DC" opacity="0.8"/>
+
+  <!-- Divider Line -->
+  <line x1="18" y1="42" x2="102" y2="42" stroke="#49454F" stroke-width="1"/>
+
+  <!-- Body Text paragraph with inline highlights -->
+  <!-- Line 1 -->
+  <rect x="18" y="47" width="84" height="3" rx="1" fill="#625B71" opacity="0.6"/>
+  <!-- Line 2 with color highlights -->
+  <rect x="18" y="53" width="28" height="3" rx="1" fill="#625B71" opacity="0.6"/>
+  <rect x="49" y="53" width="18" height="3" rx="1" fill="#D0BCFF"/>
+  <rect x="70" y="53" width="32" height="3" rx="1" fill="#625B71" opacity="0.6"/>
+  <!-- Line 3 with italic representations using a slanted path -->
+  <path d="M 19,62 L 41,62 L 39,59 L 17,59 Z" fill="#EFB8C8"/>
+  <rect x="44" y="59" width="34" height="3" rx="1" fill="#625B71" opacity="0.6"/>
+
+  <defs>
+    <linearGradient id="textHeaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D0BCFF"/>
+      <stop offset="100%" stop-color="#EFB8C8"/>
+    </linearGradient>
+  </defs>
+</svg>

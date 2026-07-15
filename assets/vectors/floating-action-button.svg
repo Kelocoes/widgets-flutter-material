@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer boundary representation -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Background content representing list rows below the FAB -->
+  <rect x="18" y="20" width="84" height="10" rx="2" fill="#625B71" opacity="0.15"/>
+  <rect x="18" y="34" width="46" height="10" rx="2" fill="#625B71" opacity="0.15"/>
+  <rect x="18" y="48" width="46" height="10" rx="2" fill="#625B71" opacity="0.15"/>
+  
+  <!-- Shadow for FAB to show elevation -->
+  <rect x="70" y="32" width="32" height="32" rx="10" fill="#1D1B20" opacity="0.6"/>
+  <rect x="69" y="31" width="32" height="32" rx="10" fill="#381E72" opacity="0.4"/>
+
+  <!-- FAB Container -->
+  <rect x="68" y="30" width="32" height="32" rx="10" fill="url(#fabContainerGrad)" stroke="#D0BCFF" stroke-width="1.5"/>
+  
+  <!-- Icon inside FAB (Plus sign) -->
+  <path d="M 78,46 L 90,46 M 84,40 L 84,52" fill="none" stroke="#D0BCFF" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <defs>
+    <linearGradient id="fabContainerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F378B"/>
+      <stop offset="100%" stop-color="#381E72"/>
+    </linearGradient>
+  </defs>
+</svg>

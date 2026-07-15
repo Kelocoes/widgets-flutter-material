@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer boundary representation -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Outer Ripple Rings (Pressed/Active State) -->
+  <circle cx="60" cy="40" r="28" fill="none" stroke="#D0BCFF" stroke-width="1" opacity="0.2"/>
+  <circle cx="60" cy="40" r="24" fill="none" stroke="#D0BCFF" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- Focus Ring -->
+  <circle cx="60" cy="40" r="20" fill="none" stroke="#D0BCFF" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+
+  <!-- IconButton Container (Filled Tonal style) -->
+  <circle cx="60" cy="40" r="16" fill="url(#iconBtnGrad)" stroke="#6750A4" stroke-width="1.5"/>
+  
+  <!-- Play Icon (Centered) -->
+  <path d="M 57,32 L 67,40 L 57,48 Z" fill="#D0BCFF" stroke="#D0BCFF" stroke-width="1.5" stroke-linejoin="round"/>
+  
+  <defs>
+    <linearGradient id="iconBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F378B"/>
+      <stop offset="100%" stop-color="#381E72"/>
+    </linearGradient>
+  </defs>
+</svg>

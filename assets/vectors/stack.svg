@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Background Bounds/Constraint Grid (optional, dashed) -->
+  <rect x="10" y="5" width="100" height="70" rx="8" fill="none" stroke="#938F99" stroke-dasharray="3 3" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Stack Layer 1 (Bottom, Dark slate) -->
+  <rect x="18" y="28" width="65" height="42" rx="6" fill="url(#stackGrad1)" stroke="#625B71" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="28" cy="38" r="4" fill="#625B71" opacity="0.5"/>
+  
+  <!-- Stack Layer 2 (Middle, Tertiary pink) -->
+  <rect x="34" y="20" width="60" height="40" rx="6" fill="url(#stackGrad2)" stroke="#EFB8C8" stroke-width="1.5" opacity="0.85"/>
+  <rect x="42" y="28" width="25" height="4" rx="2" fill="#EFB8C8" opacity="0.7"/>
+  
+  <!-- Stack Layer 3 (Top, Primary purple) -->
+  <rect x="50" y="12" width="52" height="36" rx="6" fill="url(#stackGrad3)" stroke="#D0BCFF" stroke-width="2"/>
+  <!-- Front card details (representing standard UI components) -->
+  <circle cx="62" cy="22" r="5" fill="#D0BCFF"/>
+  <rect x="74" y="20" width="20" height="4" rx="2" fill="#D0BCFF" opacity="0.9"/>
+  <rect x="74" y="28" width="14" height="3" rx="1.5" fill="#CCC2DC" opacity="0.7"/>
+  
+  <!-- Depth connection line (indicates stack depth alignment) -->
+  <path d="M 18 70 L 50 48" stroke="#D0BCFF" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/>
+  
+  <defs>
+    <linearGradient id="stackGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#2D2930"/>
+    </linearGradient>
+    <linearGradient id="stackGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B232A"/>
+      <stop offset="100%" stop-color="#5C3843"/>
+    </linearGradient>
+    <linearGradient id="stackGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+  </defs>
+</svg>
