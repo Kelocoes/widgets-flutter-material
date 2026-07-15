@@ -43,7 +43,7 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 - [x] Step 12: Internationalization & Search
 - [x] Step 13: Navigation Rail & Roadmap
 - [x] Step 14: Theme Playground (Base)
-- [ ] Step 15: Layout Builder
+- [x] Step 15: Layout Builder
 - [ ] Step 16: Live-Sandbox (Future)
 - [x] Step 17: Theme Playground - Presets
 - [x] Step 18: Theme Playground - Test Bench
