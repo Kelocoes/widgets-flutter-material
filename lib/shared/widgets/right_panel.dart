@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/models/widget_entry.dart';
+import '../../core/localization/app_localizations.dart';
 import 'panel_section.dart';
 import 'code_viewer.dart';
 
@@ -24,12 +25,12 @@ class RightPanel extends StatelessWidget {
         return Column(
           children: [
             PanelSection(
-              title: 'Properties',
+              title: 'Properties'.tr(context),
               child: entry.buildProperties(),
             ),
             const Divider(height: 1),
             PanelSection(
-              title: 'Generated Code',
+              title: 'Generated Code'.tr(context),
               child: CodeViewer(code: entry.generateCode(activeBloc)),
             ),
           ],

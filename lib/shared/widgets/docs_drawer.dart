@@ -20,9 +20,23 @@ class DocsDrawer extends StatelessWidget {
 
     final originalPath = documentation;
     final isSpanish = Localizations.localeOf(context).languageCode == 'es';
-    final targetPath = isSpanish && originalPath.startsWith('assets/docs/')
-        ? originalPath.replaceFirst('assets/docs/', 'assets/docs/es/')
+    
+    final enPath = originalPath.startsWith('assets/docs/') &&
+            !originalPath.startsWith('assets/docs/en/') &&
+            !originalPath.startsWith('assets/docs/es/')
+        ? originalPath.replaceFirst('assets/docs/', 'assets/docs/en/')
         : originalPath;
+
+    final esPath = originalPath.startsWith('assets/docs/') &&
+            !originalPath.startsWith('assets/docs/en/') &&
+            !originalPath.startsWith('assets/docs/es/')
+        ? originalPath.replaceFirst('assets/docs/', 'assets/docs/es/')
+        : originalPath.startsWith('assets/docs/en/')
+            ? originalPath.replaceFirst('assets/docs/en/', 'assets/docs/es/')
+            : originalPath;
+
+    final targetPath = isSpanish ? esPath : enPath;
+    final fallbackPath = isSpanish ? enPath : esPath;
     final bundle = DefaultAssetBundle.of(context);
 
     return Drawer(
@@ -49,10 +63,7 @@ class DocsDrawer extends StatelessWidget {
                       future: bundle
                           .loadString(targetPath)
                           .catchError((error) {
-                            if (isSpanish) {
-                              return bundle.loadString(originalPath);
-                            }
-                            throw error;
+                            return bundle.loadString(fallbackPath);
                           }),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState ==

@@ -42,5 +42,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/docs/
+    - assets/docs/en/
     - assets/docs/es/

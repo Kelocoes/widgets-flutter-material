@@ -25,9 +25,17 @@ class DropdownProperty<T> extends StatelessWidget {
           value: value,
           underline: const SizedBox(),
           items: items.entries.map((entry) {
+            final String originalKey = entry.key;
+            final isSpanish = Localizations.localeOf(context).languageCode == 'es';
+            final translatedOption = originalKey.tr(context);
+            
+            final String displayText = isSpanish && translatedOption.toLowerCase() != originalKey.toLowerCase()
+                ? '$originalKey ($translatedOption)'
+                : originalKey;
+
             return DropdownMenuItem<T>(
               value: entry.value,
-              child: Text(entry.key.tr(context)),
+              child: Text(displayText),
             );
           }).toList(),
           onChanged: (T? newValue) {

@@ -129,11 +129,14 @@ class _NavigationPanelState extends State<NavigationPanel> {
                       contentPadding: const EdgeInsets.only(left: 32, right: 16),
                       leading: Icon(entry.icon, size: 20),
                       title: Text(entry.name),
-                      subtitle: Text(
-                        'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 11),
+                      subtitle: Tooltip(
+                        message: 'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
+                        child: Text(
+                          'desc_${entry.routeName}'.tr(context, defaultValue: entry.description),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 11),
+                        ),
                       ),
                       selected: isSelected,
                       selectedTileColor: Theme.of(context)
