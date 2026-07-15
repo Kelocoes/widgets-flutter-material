@@ -62,7 +62,7 @@ class _CatalogShellState extends State<CatalogShell> {
             onWidgetSelected: (route) => context.go('/widget/$route'),
           ),
           center: AllComponentsGrid(entries: widgetCatalog),
-          rightPanel: const SizedBox.shrink(), // Hide right panel
+          rightPanel: null, // Hide right panel
         ),
       );
     }

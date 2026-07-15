@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 class ThreePanelLayout extends StatelessWidget {
   final Widget sidebar;
   final Widget center;
-  final Widget rightPanel;
+  final Widget? rightPanel;
   final bool showSidebar;
 
   const ThreePanelLayout({
     super.key,
     required this.sidebar,
     required this.center,
-    required this.rightPanel,
+    this.rightPanel,
     this.showSidebar = true,
   });
 
@@ -26,14 +26,15 @@ class ThreePanelLayout extends StatelessWidget {
           const VerticalDivider(width: 1),
         ],
         Expanded(
-          flex: 3,
           child: center,
         ),
-        const VerticalDivider(width: 1),
-        Expanded(
-          flex: 2,
-          child: rightPanel,
-        ),
+        if (rightPanel != null) ...[
+          const VerticalDivider(width: 1),
+          Expanded(
+            flex: 2,
+            child: rightPanel!,
+          ),
+        ],
       ],
     );
   }
