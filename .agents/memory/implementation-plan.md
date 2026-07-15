@@ -21,9 +21,12 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 | 11 | Verification | `flutter analyze`, `flutter run -d chrome` | Compile check, visual verification |
 | 12 | Internationalization & Search | `lib/core/localization/*`, `lib/core/bloc/language/*`, `assets/docs/en/*`, `assets/docs/es/*`, `translation_checklist.md` | English & Spanish support, quick component search bar, property translations, tooltip hovers, and doc assets categorization |
 | 13 | Navigation Rail & Roadmap | `lib/shared/widgets/three_panel_layout.dart`, `lib/features/catalog/views/tool_placeholder_page.dart`, `lib/features/catalog/catalog_shell.dart` | Implement vertical NavigationRail and placeholder pages for roadmap tools |
-| 14 | Theme Playground (Future) | - | Future Phase: Seed-color theme customizer |
+| 14 | Theme Playground (Base) | `lib/features/theme_playground/*` | Implement ThemeConfigBloc, 3-panel layout, mock pages preview app, and Dart code tabs |
 | 15 | Layout Builder (Future) | - | Future Phase: Visual nested widget layout builder |
 | 16 | Live-Sandbox (Future) | - | Future Phase: Edit-in-browser interactive sandbox |
+| 17 | Theme Playground - Presets (Future) | - | Future Phase: Brand and layout color presets (e.g. Nordic, Sunset, Dracula) |
+| 18 | Theme Playground - Test Bench (Future) | - | Future Phase: All-in-one widget components preview view |
+| 19 | Theme Playground - WCAG Checker (Future) | - | Future Phase: AA/AAA relative luminance text contrast checker |
 
 ## Status
 - [x] Step 2: Agents & Memory (created .agents/ structure)
@@ -39,9 +42,12 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 - [x] Step 11: Verification
 - [x] Step 12: Internationalization & Search
 - [x] Step 13: Navigation Rail & Roadmap
-- [ ] Step 14: Theme Playground (Future)
+- [x] Step 14: Theme Playground (Base)
 - [ ] Step 15: Layout Builder (Future)
 - [ ] Step 16: Live-Sandbox (Future)
+- [ ] Step 17: Theme Playground - Presets (Future)
+- [ ] Step 18: Theme Playground - Test Bench (Future)
+- [ ] Step 19: Theme Playground - WCAG Checker (Future)
 
 ---
 
@@ -71,11 +77,7 @@ dependencies:
 
 ---
 
-## Roadmap de Futuro (Fases 14 a 16)
-
-### Paso 14: Theme Playground (Personalizador de Temas)
-- **Objetivo**: Integrar controles globales para modificar el color semilla M3 y las tipografías del catálogo.
-- **Implementación**: Crear un BLoC de tema global, propagarlo a la app y a los MaterialApps anidados de vista previa.
+## Roadmap de Futuro (Fases 15 a 19)
 
 ### Paso 15: Layout Builder (Lienzo de Composición)
 - **Objetivo**: Diseñar una interfaz de anidamiento visual para estructurar widgets jerárquicamente y exportar su código conjunto.
@@ -84,3 +86,16 @@ dependencies:
 ### Paso 16: Live-Sandbox Code Editor (Editor Interactivo)
 - **Objetivo**: Habilitar la edición de código fuente Dart en vivo con compilación bidireccional inmediata en el simulador.
 - **Implementación**: Integrar un editor interactivo y un motor de evaluación/compilación rápida de widgets.
+
+### Paso 17: Theme Playground - Presets (Paletas Predefinidas)
+- **Objetivo**: Proporcionar botones de acción rápidos en el panel de propiedades para aplicar paletas coordinadas listas para usar (ej: Nordic, Sunset, Dracula, Forest, Light Classic).
+- **Implementación**: Añadir el evento `ApplyPreset(presetName)` al BLoC para actualizar simultáneamente los 9 colores del estado.
+
+### Paso 18: Theme Playground - Widget Test Bench (Banco de Componentes)
+- **Objetivo**: Ofrecer una pestaña en el simulador de previsualización que concentre todos los componentes comunes de Material Design en un solo lugar.
+- **Implementación**: Agregar la página `activePage: 'components'` que cargue una grilla con tarjetas, botones, sliders, textfields y checkboxes para comprobar el impacto del tema en todos los componentes unificados.
+
+### Paso 19: Theme Playground - WCAG Checker (Validador de Accesibilidad)
+- **Objetivo**: Evaluar y certificar el ratio de contraste de color de texto sobre colores de fondo y superficie en tiempo real bajo los estándares AA y AAA de la WCAG.
+- **Implementación**: Incorporar fórmulas matemáticas de contraste en el panel de propiedades para evaluar e informar los ratios dinámicamente:
+  `Contraste = (L1 + 0.05) / (L2 + 0.05)` en base a la luminancia relativa de cada color.
