@@ -17,5 +17,17 @@ final appRouter = GoRouter(
       path: '/widget/:widgetName',
       builder: (context, state) => const CatalogShell(showAll: false),
     ),
+    GoRoute(
+      path: '/theme-playground',
+      builder: (context, state) => const CatalogShell(activeToolIndex: 1),
+    ),
+    GoRoute(
+      path: '/layout-builder',
+      builder: (context, state) => const CatalogShell(activeToolIndex: 2),
+    ),
+    GoRoute(
+      path: '/live-sandbox',
+      builder: (context, state) => const CatalogShell(activeToolIndex: 3),
+    ),
   ],
 );

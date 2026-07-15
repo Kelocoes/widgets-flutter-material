@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class ThreePanelLayout extends StatefulWidget {
   final Widget sidebar;
   final Widget center;
+  final Widget? navigationRail;
   final Widget? rightPanel;
   final bool showSidebar;
 
@@ -10,6 +11,7 @@ class ThreePanelLayout extends StatefulWidget {
     super.key,
     required this.sidebar,
     required this.center,
+    this.navigationRail,
     this.rightPanel,
     this.showSidebar = true,
   });
@@ -34,6 +36,10 @@ class _ThreePanelLayoutState extends State<ThreePanelLayout> {
 
     return Row(
       children: [
+        if (widget.navigationRail != null) ...[
+          widget.navigationRail!,
+          const VerticalDivider(width: 1),
+        ],
         if (widget.showSidebar) ...[
           SizedBox(
             width: 280,

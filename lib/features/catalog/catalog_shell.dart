@@ -12,10 +12,17 @@ import '../../core/bloc/language/language_event.dart';
 import '../../core/models/widget_entry.dart';
 import 'widget_catalog.dart';
 import 'views/all_components_grid.dart';
+import 'views/tool_placeholder_page.dart';
 
 class CatalogShell extends StatefulWidget {
   final bool showAll;
-  const CatalogShell({super.key, this.showAll = false});
+  final int activeToolIndex;
+
+  const CatalogShell({
+    super.key,
+    this.showAll = false,
+    this.activeToolIndex = 0,
+  });
 
   @override
   State<CatalogShell> createState() => _CatalogShellState();
@@ -34,6 +41,37 @@ class _CatalogShellState extends State<CatalogShell> {
 
   @override
   Widget build(BuildContext context) {
+    final int selectedIndex = widget.activeToolIndex;
+
+    // If we are showing one of the roadmap placeholder tools
+    if (selectedIndex != 0) {
+      _currentRoute = null;
+      _activeBloc?.close();
+      _activeBloc = null;
+
+      String pageTitle = '';
+      if (selectedIndex == 1) pageTitle = 'Theme Playground'.tr(context);
+      if (selectedIndex == 2) pageTitle = 'Layout Builder'.tr(context);
+      if (selectedIndex == 3) pageTitle = 'Live Sandbox'.tr(context);
+
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(pageTitle),
+          actions: [
+            _buildLanguageSelector(context),
+            const SizedBox(width: 16),
+          ],
+        ),
+        body: ThreePanelLayout(
+          showSidebar: false,
+          sidebar: const SizedBox.shrink(),
+          navigationRail: _buildNavigationRail(context, selectedIndex),
+          center: ToolPlaceholderPage(toolIndex: selectedIndex),
+          rightPanel: null,
+        ),
+      );
+    }
+
     // If we are showing all components in a grid
     if (widget.showAll) {
       _currentRoute = null;
@@ -61,6 +99,7 @@ class _CatalogShellState extends State<CatalogShell> {
             selectedRouteName: 'all-components', // Custom route identification
             onWidgetSelected: (route) => context.go('/widget/$route'),
           ),
+          navigationRail: _buildNavigationRail(context, 0),
           center: AllComponentsGrid(entries: widgetCatalog),
           rightPanel: null, // Hide right panel
         ),
@@ -130,6 +169,7 @@ class _CatalogShellState extends State<CatalogShell> {
               context.go('/widget/$route');
             },
           ),
+          navigationRail: _buildNavigationRail(context, 0),
           center: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: ThemeData.light(),
@@ -144,6 +184,52 @@ class _CatalogShellState extends State<CatalogShell> {
           rightPanel: RightPanel(entry: entry, activeBloc: _activeBloc!),
         ),
       ),
+    );
+  }
+
+  Widget _buildNavigationRail(BuildContext context, int selectedIndex) {
+    return NavigationRail(
+      selectedIndex: selectedIndex,
+      onDestinationSelected: (int index) {
+        switch (index) {
+          case 0:
+            context.go('/all-components');
+            break;
+          case 1:
+            context.go('/theme-playground');
+            break;
+          case 2:
+            context.go('/layout-builder');
+            break;
+          case 3:
+            context.go('/live-sandbox');
+            break;
+        }
+      },
+      labelType: NavigationRailLabelType.all,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
+      destinations: [
+        NavigationRailDestination(
+          icon: const Icon(Icons.widgets_outlined),
+          selectedIcon: const Icon(Icons.widgets),
+          label: Text('widgets_tab'.tr(context)),
+        ),
+        NavigationRailDestination(
+          icon: const Icon(Icons.palette_outlined),
+          selectedIcon: const Icon(Icons.palette),
+          label: Text('theme_tab'.tr(context)),
+        ),
+        NavigationRailDestination(
+          icon: const Icon(Icons.layers_outlined),
+          selectedIcon: const Icon(Icons.layers),
+          label: Text('layout_tab'.tr(context)),
+        ),
+        NavigationRailDestination(
+          icon: const Icon(Icons.code_outlined),
+          selectedIcon: const Icon(Icons.code),
+          label: Text('sandbox_tab'.tr(context)),
+        ),
+      ],
     );
   }
 

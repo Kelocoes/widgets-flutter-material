@@ -20,6 +20,10 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 | 10 | Text docs | `bloc/` (3 files) + preview + properties + code | Third widget implementation |
 | 11 | Verification | `flutter analyze`, `flutter run -d chrome` | Compile check, visual verification |
 | 12 | Internationalization & Search | `lib/core/localization/*`, `lib/core/bloc/language/*`, `assets/docs/en/*`, `assets/docs/es/*`, `translation_checklist.md` | English & Spanish support, quick component search bar, property translations, tooltip hovers, and doc assets categorization |
+| 13 | Navigation Rail & Roadmap | `lib/shared/widgets/three_panel_layout.dart`, `lib/features/catalog/views/tool_placeholder_page.dart`, `lib/features/catalog/catalog_shell.dart` | Implement vertical NavigationRail and placeholder pages for roadmap tools |
+| 14 | Theme Playground (Future) | - | Future Phase: Seed-color theme customizer |
+| 15 | Layout Builder (Future) | - | Future Phase: Visual nested widget layout builder |
+| 16 | Live-Sandbox (Future) | - | Future Phase: Edit-in-browser interactive sandbox |
 
 ## Status
 - [x] Step 2: Agents & Memory (created .agents/ structure)
@@ -34,6 +38,10 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 - [x] Step 10: Text docs
 - [x] Step 11: Verification
 - [x] Step 12: Internationalization & Search
+- [x] Step 13: Navigation Rail & Roadmap
+- [ ] Step 14: Theme Playground (Future)
+- [ ] Step 15: Layout Builder (Future)
+- [ ] Step 16: Live-Sandbox (Future)
 
 ---
 
@@ -50,6 +58,7 @@ dependencies:
   flutter_highlight: ^0.7.0
   flex_color_picker: ^3.6.2
   google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
 ```
 
 ### Theme (lib/app/theme.dart)
@@ -60,80 +69,18 @@ dependencies:
 - Code font: Google Fonts Roboto Mono (13px, 1.5 line height)
 - Scaffold background: `Color(0xFF121212)`
 
-### Router (lib/app/router.dart)
-- Initial location: `/widget/container`
-- ShellRoute wrapping `CatalogShell` (3-panel layout)
-- Dynamic route: `/widget/:widgetName`
-- Resolves `:widgetName` against `widgetCatalog[].routeName`
-
-### Center Canvas Preview (lib/features/catalog/catalog_shell.dart)
-- Phone mockup was removed to allow the preview widget to fill the entire central canvas area.
-- The preview widget is wrapped in a MaterialApp (light theme) and Scaffold (white background) to ensure Material properties render correctly in full scale.
-
-### Three Panel Layout
-- Sidebar: fixed 280px SizedBox
-- Center Canvas: Expanded flex 3 (full size preview)
-- Right Panel: Expanded flex 2 (properties + generated code)
-- VerticalDivider between panels
-
-### Container Properties
-| Property | Type | Default | Control | Range |
-|---|---|---|---|---|
-| width | double | 200 | Slider | 50-400 |
-| height | double | 200 | Slider | 50-400 |
-| color | Color | Colors.blue | ColorPicker | - |
-| borderRadius | double | 0 | Slider | 0-100 |
-| paddingAll | double | 0 | Slider | 0-50 |
-| marginAll | double | 0 | Slider | 0-50 |
-| alignment | Alignment | center | Dropdown | 9 positions |
-| showChild | bool | true | Toggle | - |
-
-### Button Properties
-| Property | Type | Default | Control | Range |
-|---|---|---|---|---|
-| buttonType | ButtonType | elevated | Dropdown | elevated, outlined, text |
-| labelText | String | 'Button' | TextField | - |
-| isEnabled | bool | true | Toggle | - |
-| backgroundColor | Color | theme | ColorPicker | - |
-| foregroundColor | Color | theme | ColorPicker | - |
-| elevation | double | 2 | Slider | 0-20 |
-| borderRadius | double | 20 | Slider | 0-30 |
-| hasIcon | bool | false | Toggle | - |
-| selectedIcon | IconData | Icons.add | Dropdown | curated list |
-
-### Text Properties
-| Property | Type | Default | Control | Range |
-|---|---|---|---|---|
-| text | String | 'Hello World' | TextField | - |
-| fontSize | double | 14 | Slider | 8-72 |
-| fontWeight | FontWeight | w400 | Dropdown | w100-w900 |
-| color | Color | Colors.black | ColorPicker | - |
-| isItalic | bool | false | Toggle | - |
-| textAlign | TextAlign | start | Dropdown | left, center, right, justify |
-| overflow | TextOverflow | clip | Dropdown | clip, ellipsis, fade |
-| maxLines | int? | null | Slider + toggle | 1-10 |
-| letterSpacing | double | 0 | Slider | -5 to 10 |
-| decoration | TextDecoration | none | Dropdown | none, underline, lineThrough |
-
 ---
 
-## Verification Plan
+## Roadmap de Futuro (Fases 14 a 16)
 
-### Automated
-```bash
-flutter analyze
-flutter build web --release
-```
+### Paso 14: Theme Playground (Personalizador de Temas)
+- **Objetivo**: Integrar controles globales para modificar el color semilla M3 y las tipografías del catálogo.
+- **Implementación**: Crear un BLoC de tema global, propagarlo a la app y a los MaterialApps anidados de vista previa.
 
-### Manual Checklist
-- [ ] Three-panel layout renders correctly
-- [ ] Sidebar shows 3 widgets grouped by category
-- [ ] Navigation updates URL and content
-- [ ] Center canvas displays widget in full panel space
-- [ ] Container: all 8 properties modify preview in real-time
-- [ ] Button: type switching, colors, icon toggle work
-- [ ] Text: fontSize, weight, color, all controls update preview
-- [ ] Code viewer shows valid Dart code reflecting current state
-- [ ] Copy button copies to clipboard with snackbar
-- [ ] Reset button restores defaults
-- [ ] No emojis anywhere in UI
+### Paso 15: Layout Builder (Lienzo de Composición)
+- **Objetivo**: Diseñar una interfaz de anidamiento visual para estructurar widgets jerárquicamente y exportar su código conjunto.
+- **Implementación**: Crear un árbol de configuración dinámico en el estado y un panel de visualización jerárquico (tree-view) para arrastrar y soltar elementos.
+
+### Paso 16: Live-Sandbox Code Editor (Editor Interactivo)
+- **Objetivo**: Habilitar la edición de código fuente Dart en vivo con compilación bidireccional inmediata en el simulador.
+- **Implementación**: Integrar un editor interactivo y un motor de evaluación/compilación rápida de widgets.
