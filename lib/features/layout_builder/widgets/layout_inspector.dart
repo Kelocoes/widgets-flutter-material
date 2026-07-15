@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../bloc/layout_config_bloc.dart';
 import '../bloc/layout_config_event.dart';
 import '../models/layout_node.dart';
 import 'layout_code_generator.dart';
+import '../../../../shared/widgets/code_viewer.dart';
 
 import '../../../core/localization/app_localizations.dart';
 import '../../../shared/widgets/property_controls/color_picker_property.dart';
@@ -365,45 +364,6 @@ class _CodeTab extends StatelessWidget {
     final state = context.watch<LayoutConfigBloc>().state;
     final code = LayoutCodeGenerator.generate(state.rootNode);
 
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Container(
-            color: const Color(0xFF1A1A2E),
-            padding: const EdgeInsets.all(16.0),
-            child: SingleChildScrollView(
-              child: SelectableText(
-                code,
-                style: GoogleFonts.jetBrainsMono(
-                  color: const Color(0xFFE2E8F0),
-                  fontSize: 13,
-                ),
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          top: 8,
-          right: 8,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: code));
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('copy code'.tr(context)),
-                  duration: const Duration(seconds: 2),
-                ),
-              );
-            },
-            icon: const Icon(Icons.copy, size: 14),
-            label: Text('copy code'.tr(context)),
-            style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              textStyle: const TextStyle(fontSize: 12),
-            ),
-          ),
-        ),
-      ],
-    );
+    return CodeViewer(code: code);
   }
 }
