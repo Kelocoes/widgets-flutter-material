@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer boundary -->
+  <rect x="12" y="10" width="96" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- 3x2 Grid items -->
+  <!-- Row 1 -->
+  <rect x="18" y="15" width="24" height="22" rx="4" fill="url(#gridItemGrad1)" stroke="#D0BCFF" stroke-width="1.5"/>
+  <circle cx="30" cy="23" r="3" fill="#D0BCFF" opacity="0.8"/>
+  <rect x="23" y="30" width="14" height="2" rx="1" fill="#D0BCFF" opacity="0.6"/>
+
+  <rect x="48" y="15" width="24" height="22" rx="4" fill="url(#gridItemGrad2)" stroke="#EFB8C8" stroke-width="1.5"/>
+  <circle cx="60" cy="23" r="3" fill="#EFB8C8" opacity="0.8"/>
+  <rect x="53" y="30" width="14" height="2" rx="1" fill="#EFB8C8" opacity="0.6"/>
+
+  <rect x="78" y="15" width="24" height="22" rx="4" fill="url(#gridItemGrad1)" stroke="#D0BCFF" stroke-width="1.5"/>
+  <circle cx="90" cy="23" r="3" fill="#D0BCFF" opacity="0.8"/>
+  <rect x="83" y="30" width="14" height="2" rx="1" fill="#D0BCFF" opacity="0.6"/>
+
+  <!-- Row 2 -->
+  <rect x="18" y="43" width="24" height="22" rx="4" fill="url(#gridItemGrad3)" stroke="#CCC2DC" stroke-width="1.5"/>
+  <circle cx="30" cy="51" r="3" fill="#CCC2DC" opacity="0.8"/>
+  <rect x="23" y="58" width="14" height="2" rx="1" fill="#CCC2DC" opacity="0.6"/>
+
+  <rect x="48" y="43" width="24" height="22" rx="4" fill="url(#gridItemGrad1)" stroke="#D0BCFF" stroke-width="1.5"/>
+  <circle cx="60" cy="51" r="3" fill="#D0BCFF" opacity="0.8"/>
+  <rect x="53" y="58" width="14" height="2" rx="1" fill="#D0BCFF" opacity="0.6"/>
+
+  <rect x="78" y="43" width="24" height="22" rx="4" fill="url(#gridItemGrad3)" stroke="#CCC2DC" stroke-width="1.5"/>
+  <circle cx="90" cy="51" r="3" fill="#CCC2DC" opacity="0.8"/>
+  <rect x="83" y="58" width="14" height="2" rx="1" fill="#CCC2DC" opacity="0.6"/>
+
+  <defs>
+    <!-- Purple theme -->
+    <linearGradient id="gridItemGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+    <!-- Pink theme -->
+    <linearGradient id="gridItemGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B232A"/>
+      <stop offset="100%" stop-color="#5C3843"/>
+    </linearGradient>
+    <!-- Slate/Gray theme -->
+    <linearGradient id="gridItemGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252429"/>
+      <stop offset="100%" stop-color="#3E3D45"/>
+    </linearGradient>
+  </defs>
+</svg>

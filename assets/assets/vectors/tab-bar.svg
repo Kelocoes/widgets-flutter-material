@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Tab Bar Container -->
+  <rect x="20" y="25" width="80" height="30" rx="6" fill="url(#tabBarGrad)" stroke="#49454F" stroke-width="1.5"/>
+  
+  <!-- Tab 1 (Inactive) -->
+  <rect x="28" y="37" width="14" height="4" rx="1.5" fill="#625B71"/>
+  
+  <!-- Tab 2 (Active / Selected) -->
+  <rect x="53" y="37" width="14" height="4" rx="1.5" fill="#D0BCFF"/>
+  <!-- Active Underline Indicator -->
+  <rect x="49" y="47" width="22" height="3" rx="1.5" fill="#D0BCFF"/>
+  
+  <!-- Tab 3 (Inactive) -->
+  <rect x="78" y="37" width="14" height="4" rx="1.5" fill="#625B71"/>
+  
+  <defs>
+    <linearGradient id="tabBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#2A2731"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Flex Container (Parent Row) -->
+  <rect x="12" y="15" width="96" height="50" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- Fixed Child Widget (Doesn't expand) -->
+  <rect x="18" y="22" width="22" height="36" rx="5" fill="url(#expandedFixedGrad)" stroke="#625B71" stroke-width="1.5"/>
+  <circle cx="29" cy="40" r="3.5" fill="#625B71"/>
+  
+  <!-- Expanded Child Widget (Expands to fill all remaining space) -->
+  <rect x="46" y="22" width="56" height="36" rx="5" fill="url(#expandedStretchGrad)" stroke="#D0BCFF" stroke-width="2"/>
+  
+  <!-- Expansion Arrows/Indicators (Visualizes stretch action) -->
+  <path d="M 54 40 H 94" stroke="#EFB8C8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 60 34 L 54 40 L 60 46" stroke="#EFB8C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M 88 34 L 94 40 L 88 46" stroke="#EFB8C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <!-- Text-like layout indicator representing 'EXPANDED' -->
+  <rect x="62" y="48" width="24" height="4" rx="2" fill="#D0BCFF" opacity="0.7"/>
+
+  <defs>
+    <!-- Fixed child gradient (slate gray/dark) -->
+    <linearGradient id="expandedFixedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#2D2930"/>
+    </linearGradient>
+    <!-- Expanded child gradient (vibrant purple glow) -->
+    <linearGradient id="expandedStretchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+  </defs>
+</svg>

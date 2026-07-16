@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Outer glowing background circle for progress indicator -->
+  <circle cx="60" cy="40" r="18" fill="none" stroke="#D0BCFF" stroke-width="6" opacity="0.12"/>
+  
+  <!-- Inactive circular track -->
+  <circle cx="60" cy="40" r="18" fill="none" stroke="#625B71" stroke-width="2.5" opacity="0.3"/>
+  
+  <!-- Active progress segment (approx. 70% progress) -->
+  <!-- Circumference = 2 * pi * 18 = 113.1 -->
+  <!-- 70% of 113.1 = 79.2. Gap = 33.9 -->
+  <circle cx="60" cy="40" r="18" fill="none" stroke="url(#circProgressGrad)" stroke-width="3" stroke-dasharray="79.2 33.9" stroke-linecap="round" transform="rotate(-90 60 40)"/>
+  
+  <!-- Centered progress percentage text -->
+  <text x="60" y="42.5" font-family="sans-serif" font-size="7" font-weight="bold" fill="#D0BCFF" text-anchor="middle">70%</text>
+
+  <defs>
+    <linearGradient id="circProgressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D0BCFF"/>
+      <stop offset="100%" stop-color="#EFB8C8"/>
+    </linearGradient>
+  </defs>
+</svg>

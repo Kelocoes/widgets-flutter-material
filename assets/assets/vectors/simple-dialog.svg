@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Simulated Screen Device Frame -->
+  <rect x="20" y="18" width="80" height="44" rx="4" fill="#1D1B20" stroke="#49454F" stroke-width="1"/>
+  
+  <!-- Scrim overlay on screen background -->
+  <rect x="20" y="18" width="80" height="44" rx="4" fill="#000000" fill-opacity="0.45"/>
+  
+  <!-- Simple Dialog Card (Centered) -->
+  <rect x="34" y="23" width="52" height="34" rx="6" fill="url(#simpleDialogGrad)" stroke="#938F99" stroke-width="1"/>
+  
+  <!-- Simple Dialog Title -->
+  <rect x="40" y="29" width="36" height="4.5" rx="1.5" fill="#D0BCFF"/>
+  
+  <!-- Dialog Options (List Tile style) -->
+  <!-- Option 1 -->
+  <circle cx="44" cy="40.5" r="2.5" fill="#CCC2DC"/>
+  <rect x="51" y="39" width="26" height="3" rx="1" fill="#CCC2DC"/>
+  
+  <!-- Option 2 -->
+  <circle cx="44" cy="48.5" r="2.5" fill="#CCC2DC"/>
+  <rect x="51" y="47" width="20" height="3" rx="1" fill="#CCC2DC"/>
+
+  <defs>
+    <linearGradient id="simpleDialogGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2731"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+  </defs>
+</svg>

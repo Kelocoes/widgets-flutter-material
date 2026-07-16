@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+
+  <!-- Row 1: Active Switch (ON) -->
+  <!-- Label representation on left -->
+  <rect x="20" y="27" width="24" height="6" rx="3" fill="#D0BCFF" opacity="0.9"/>
+  <!-- Switch Track ON -->
+  <rect x="60" y="20" width="40" height="20" rx="10" fill="url(#switchTrackOn)" stroke="#D0BCFF" stroke-width="1.5"/>
+  <!-- Switch Thumb ON (Toggled Right) -->
+  <circle cx="88" cy="30" r="7" fill="#FFFFFF"/>
+  <!-- Small Checkmark icon inside active thumb -->
+  <path d="M 85,30 L 87.5,32.5 L 91.5,28" fill="none" stroke="#6750A4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Row 2: Inactive Switch (OFF) -->
+  <!-- Label representation on left -->
+  <rect x="20" y="49" width="28" height="6" rx="3" fill="#938F99" opacity="0.5"/>
+  <!-- Switch Track OFF -->
+  <rect x="60" y="42" width="40" height="20" rx="10" fill="#1D1B20" stroke="#938F99" stroke-width="1.5"/>
+  <!-- Switch Thumb OFF (Toggled Left) -->
+  <circle cx="70" cy="52" r="5" fill="#938F99"/>
+
+  <defs>
+    <linearGradient id="switchTrackOn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6750A4"/>
+      <stop offset="100%" stop-color="#381E72"/>
+    </linearGradient>
+  </defs>
+</svg>

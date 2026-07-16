@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer boundary representation -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Form Container Card -->
+  <rect x="18" y="14" width="84" height="52" rx="6" fill="url(#formBgGrad)" stroke="#49454F" stroke-width="1"/>
+  
+  <!-- Field 1: Text Field (Username / Active State Outline) -->
+  <rect x="24" y="20" width="72" height="10" rx="3" fill="#1D1B20" stroke="#D0BCFF" stroke-width="1"/>
+  <rect x="30" y="23" width="28" height="4" rx="1" fill="#D0BCFF" opacity="0.9"/>
+  <!-- Cursor indicator -->
+  <line x1="59" y1="22" x2="59" y2="28" stroke="#D0BCFF" stroke-width="1"/>
+
+  <!-- Field 2: Text Field (Password / Inactive State) -->
+  <rect x="24" y="34" width="72" height="10" rx="3" fill="#1D1B20" stroke="#49454F" stroke-width="1"/>
+  <!-- Password dots -->
+  <circle cx="32" cy="39" r="1.5" fill="#938F99" opacity="0.6"/>
+  <circle cx="38" cy="39" r="1.5" fill="#938F99" opacity="0.6"/>
+  <circle cx="44" cy="39" r="1.5" fill="#938F99" opacity="0.6"/>
+  <circle cx="50" cy="39" r="1.5" fill="#938F99" opacity="0.6"/>
+
+  <!-- Form Actions -->
+  <!-- Cancel Button (Secondary Outline) -->
+  <rect x="24" y="48" width="32" height="10" rx="5" fill="none" stroke="#938F99" stroke-width="1"/>
+  <rect x="32" y="51" width="16" height="4" rx="1" fill="#938F99"/>
+
+  <!-- Submit Button (Primary Filled) -->
+  <rect x="60" y="48" width="36" height="10" rx="5" fill="url(#formBtnGrad)"/>
+  <rect x="70" y="51" width="16" height="4" rx="1" fill="#1D1B20"/>
+
+  <defs>
+    <linearGradient id="formBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#24212A"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+    <linearGradient id="formBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D0BCFF"/>
+      <stop offset="100%" stop-color="#A88FE6"/>
+    </linearGradient>
+  </defs>
+</svg>

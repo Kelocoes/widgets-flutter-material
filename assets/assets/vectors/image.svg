@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Margin boundary (outer dashed bounds) -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+
+  <!-- Image Bounding Box (representing constraints / crop aspect ratio 16:9) -->
+  <rect x="16" y="18" width="88" height="44" rx="4" fill="none" stroke="#938F99" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/>
+
+  <!-- Actual Image Container -->
+  <g clip-path="url(#imageClip)">
+    <!-- Image Sky Background -->
+    <rect x="18" y="20" width="84" height="40" fill="url(#imageSkyGrad)"/>
+    
+    <!-- Sun -->
+    <circle cx="76" cy="30" r="6" fill="#EFB8C8" opacity="0.9"/>
+    
+    <!-- Mountain Far -->
+    <path d="M 18,60 L 38,40 L 58,52 L 72,44 L 102,60 Z" fill="#625B71" opacity="0.6"/>
+
+    <!-- Mountain Near -->
+    <path d="M 10,60 L 48,34 L 78,54 L 92,46 L 110,60 Z" fill="url(#imageMountainGrad)"/>
+  </g>
+
+  <!-- Image Border / Frame -->
+  <rect x="18" y="20" width="84" height="40" rx="3" fill="none" stroke="#D0BCFF" stroke-width="1.5"/>
+
+  <!-- Aspect ratio text or camera icon badge in the corner -->
+  <circle cx="28" cy="28" r="5" fill="#1D1B20" opacity="0.8"/>
+  <circle cx="28" cy="28" r="2.5" fill="none" stroke="#D0BCFF" stroke-width="1"/>
+
+  <defs>
+    <!-- Clip path to keep image contents inside its rounded rectangle -->
+    <clipPath id="imageClip">
+      <rect x="18.5" y="20.5" width="83" height="39" rx="2.5"/>
+    </clipPath>
+    <linearGradient id="imageSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#381E72"/>
+    </linearGradient>
+    <linearGradient id="imageMountainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6750A4"/>
+      <stop offset="100%" stop-color="#21005D"/>
+    </linearGradient>
+  </defs>
+</svg>

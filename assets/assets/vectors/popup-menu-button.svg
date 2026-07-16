@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Outer margin bounds -->
+  <rect x="10" y="10" width="100" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Trigger Button (Circle with three dots) -->
+  <circle cx="35" cy="40" r="10" fill="url(#popBtnGrad)" stroke="#6750A4" stroke-width="1.5"/>
+  <circle cx="35" cy="35" r="1" fill="#D0BCFF"/>
+  <circle cx="35" cy="40" r="1" fill="#D0BCFF"/>
+  <circle cx="35" cy="45" r="1" fill="#D0BCFF"/>
+  
+  <!-- Pop-up Menu Card -->
+  <rect x="58" y="16" width="44" height="48" rx="6" fill="url(#popMenuGrad)" stroke="#938F99" stroke-width="1"/>
+  
+  <!-- Menu Items -->
+  <!-- Item 1 (Inactive) -->
+  <rect x="64" y="23" width="32" height="5" rx="1.5" fill="#625B71" opacity="0.8"/>
+  
+  <!-- Item 2 (Active/Selected State) -->
+  <rect x="60" y="32" width="40" height="11" rx="2" fill="#6750A4" fill-opacity="0.4" stroke="#D0BCFF" stroke-width="1"/>
+  <rect x="64" y="35" width="22" height="5" rx="1.5" fill="#D0BCFF"/>
+  
+  <!-- Item 3 (Inactive) -->
+  <rect x="64" y="47" width="28" height="5" rx="1.5" fill="#625B71" opacity="0.8"/>
+  
+  <!-- Connection Curve indicating flow from button trigger to popup -->
+  <path d="M 45,40 Q 52,40 58,32" fill="none" stroke="#EFB8C8" stroke-dasharray="3 3" stroke-width="1.2" opacity="0.8"/>
+  
+  <defs>
+    <linearGradient id="popBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2930"/>
+      <stop offset="100%" stop-color="#1D1B20"/>
+    </linearGradient>
+    <linearGradient id="popMenuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1B20"/>
+      <stop offset="100%" stop-color="#2A2731"/>
+    </linearGradient>
+  </defs>
+</svg>

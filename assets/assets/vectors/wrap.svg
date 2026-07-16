@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="100%" height="100%">
+  <!-- Wrap Container bounds -->
+  <rect x="15" y="10" width="90" height="60" rx="8" fill="none" stroke="#938F99" stroke-dasharray="4 3" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- Row 1 Items -->
+  <rect x="20" y="16" width="28" height="14" rx="4" fill="url(#wrapItemGrad1)" stroke="#D0BCFF" stroke-width="1.5"/>
+  <rect x="53" y="16" width="38" height="14" rx="4" fill="url(#wrapItemGrad2)" stroke="#EFB8C8" stroke-width="1.5"/>
+  
+  <!-- Row 2 Items -->
+  <rect x="20" y="36" width="42" height="14" rx="4" fill="url(#wrapItemGrad3)" stroke="#CCC2DC" stroke-width="1.5"/>
+  <rect x="67" y="36" width="22" height="14" rx="4" fill="url(#wrapItemGrad1)" stroke="#D0BCFF" stroke-width="1.5"/>
+  
+  <!-- Row 3 Items -->
+  <rect x="20" y="56" width="25" height="14" rx="4" fill="url(#wrapItemGrad2)" stroke="#EFB8C8" stroke-width="1.5"/>
+  <rect x="50" y="56" width="32" height="14" rx="4" fill="url(#wrapItemGrad3)" stroke="#CCC2DC" stroke-width="1.5"/>
+
+  <!-- Wrapping action path indicators (showing the flow of items wrapping to the next line) -->
+  <path d="M 95 23 C 110 23, 105 32, 95 38 C 85 44, 25 36, 12 43 C 5 47, 10 57, 20 63" 
+        fill="none" stroke="#EFB8C8" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+  
+  <defs>
+    <!-- Purple theme -->
+    <linearGradient id="wrapItemGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2342"/>
+      <stop offset="100%" stop-color="#49386C"/>
+    </linearGradient>
+    <!-- Pink theme -->
+    <linearGradient id="wrapItemGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B232A"/>
+      <stop offset="100%" stop-color="#5C3843"/>
+    </linearGradient>
+    <!-- Slate theme -->
+    <linearGradient id="wrapItemGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252429"/>
+      <stop offset="100%" stop-color="#3E3D45"/>
+    </linearGradient>
+  </defs>
+</svg>
