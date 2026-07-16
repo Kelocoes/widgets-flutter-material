@@ -25,9 +25,5 @@ final appRouter = GoRouter(
       path: '/layout-builder',
       builder: (context, state) => const CatalogShell(activeToolIndex: 2),
     ),
-    GoRoute(
-      path: '/live-sandbox',
-      builder: (context, state) => const CatalogShell(activeToolIndex: 3),
-    ),
   ],
 );

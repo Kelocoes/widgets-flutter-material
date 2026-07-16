@@ -69,9 +69,6 @@ class _LayoutBuilderViewState extends State<LayoutBuilderView> {
           case 2:
             context.go('/layout-builder');
             break;
-          case 3:
-            context.go('/live-sandbox');
-            break;
         }
       },
       labelType: NavigationRailLabelType.all,
@@ -91,11 +88,6 @@ class _LayoutBuilderViewState extends State<LayoutBuilderView> {
           icon: const Icon(Icons.layers_outlined),
           selectedIcon: const Icon(Icons.layers),
           label: Text('layout_tab'.tr(context)),
-        ),
-        NavigationRailDestination(
-          icon: const Icon(Icons.code_outlined),
-          selectedIcon: const Icon(Icons.code),
-          label: Text('sandbox_tab'.tr(context)),
         ),
       ],
     );

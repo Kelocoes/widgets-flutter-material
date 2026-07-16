@@ -23,7 +23,6 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 | 13 | Navigation Rail & Roadmap | `lib/shared/widgets/three_panel_layout.dart`, `lib/features/catalog/views/tool_placeholder_page.dart`, `lib/features/catalog/catalog_shell.dart` | Implement vertical NavigationRail and placeholder pages for roadmap tools |
 | 14 | Theme Playground (Base) | `lib/features/theme_playground/*` | Implement ThemeConfigBloc, 3-panel layout, mock pages preview app, and Dart code tabs |
 | 15 | Layout Builder | `lib/features/layout_builder/*` | 3-panel visual widget tree composer with canvas preview and Dart code export |
-| 16 | Live-Sandbox (Future) | - | Future Phase: Edit-in-browser interactive sandbox |
 | 17 | Theme Playground - Presets | `models/theme_preset.dart`, `widgets/theme_preset_chips.dart` | DONE — 5 color palettes (Nordic, Dracula, Sunset, Emerald, Light Classic) with horizontal scroll |
 | 18 | Theme Playground - Test Bench | `widgets/preview_pages/components_preview.dart` | DONE — Component gallery page with buttons, chips, text fields, switches, indicators |
 | 19 | Theme Playground - WCAG Checker (Future) | - | Future Phase: AA/AAA relative luminance text contrast checker |
@@ -44,7 +43,6 @@ First iteration: Container, ElevatedButton, Text + full agent infrastructure.
 - [x] Step 13: Navigation Rail & Roadmap
 - [x] Step 14: Theme Playground (Base)
 - [x] Step 15: Layout Builder
-- [ ] Step 16: Live-Sandbox (Future)
 - [x] Step 17: Theme Playground - Presets
 - [x] Step 18: Theme Playground - Test Bench
 - [ ] Step 19: Theme Playground - WCAG Checker (Future)
@@ -83,11 +81,6 @@ dependencies:
 - **Objetivo**: Interfaz de 3 paneles (paleta, lienzo+árbol, inspector) para componer jerarquías de widgets de Flutter y exportar código Dart válido.
 - **Especificación completa**: Ver `.agents/specs/step-15-layout-builder.md`
 - **Implementación**: BLoC con `LayoutNode` inmutable (árbol recursivo), `CanvasRenderer` que convierte nodos en widgets reales, `LayoutTreeView` con chips por profundidad inspirados en la ilustración conceptual de `tool_placeholder_page.dart`, y `LayoutInspector` con pestañas de propiedades/código.
-
-### Paso 16: Live-Sandbox Code Editor (Editor Interactivo)
-- **Objetivo**: Habilitar la edición de código fuente Dart en vivo con compilación bidireccional inmediata en el simulador.
-- **Implementación**: Integrar un editor interactivo y un motor de evaluación/compilación rápida de widgets.
-
 ### Paso 17: Theme Playground - Presets (Paletas Predefinidas) ✓ COMPLETADO
 - **Objetivo**: Paletas coordinadas aplicables en un tap desde el panel de propiedades.
 - **Implementado**: `theme_preset.dart` (5 paletas), `theme_preset_chips.dart` (chips con scroll horizontal habilitado para mouse y táctil), evento `ApplyPreset` en BLoC.

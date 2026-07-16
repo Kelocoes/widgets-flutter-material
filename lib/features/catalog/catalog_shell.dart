@@ -12,7 +12,6 @@ import '../../core/bloc/language/language_event.dart';
 import '../../core/models/widget_entry.dart';
 import 'widget_catalog.dart';
 import 'views/all_components_grid.dart';
-import 'views/tool_placeholder_page.dart';
 import '../theme_playground/views/theme_playground_view.dart';
 import '../layout_builder/views/layout_builder_view.dart';
 
@@ -58,26 +57,6 @@ class _CatalogShellState extends State<CatalogShell> {
       if (selectedIndex == 2) {
         return const LayoutBuilderView();
       }
-
-      String pageTitle = '';
-      if (selectedIndex == 3) pageTitle = 'Live Sandbox'.tr(context);
-
-      return Scaffold(
-        appBar: AppBar(
-          title: Text(pageTitle),
-          actions: [
-            _buildLanguageSelector(context),
-            const SizedBox(width: 16),
-          ],
-        ),
-        body: ThreePanelLayout(
-          showSidebar: false,
-          sidebar: const SizedBox.shrink(),
-          navigationRail: _buildNavigationRail(context, selectedIndex),
-          center: ToolPlaceholderPage(toolIndex: selectedIndex),
-          rightPanel: null,
-        ),
-      );
     }
 
     // If we are showing all components in a grid
@@ -209,9 +188,6 @@ class _CatalogShellState extends State<CatalogShell> {
           case 2:
             context.go('/layout-builder');
             break;
-          case 3:
-            context.go('/live-sandbox');
-            break;
         }
       },
       labelType: NavigationRailLabelType.all,
@@ -231,11 +207,6 @@ class _CatalogShellState extends State<CatalogShell> {
           icon: const Icon(Icons.layers_outlined),
           selectedIcon: const Icon(Icons.layers),
           label: Text('layout_tab'.tr(context)),
-        ),
-        NavigationRailDestination(
-          icon: const Icon(Icons.code_outlined),
-          selectedIcon: const Icon(Icons.code),
-          label: Text('sandbox_tab'.tr(context)),
         ),
       ],
     );

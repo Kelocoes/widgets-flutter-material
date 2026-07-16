@@ -22,13 +22,13 @@ class NavigationPanel extends StatefulWidget {
 
 class _NavigationPanelState extends State<NavigationPanel> {
   WidgetCategory? _expandedCategory;
-  final Map<WidgetCategory, ExpansionTileController> _controllers = {};
+  final Map<WidgetCategory, ExpansibleController> _controllers = {};
 
   @override
   void initState() {
     super.initState();
     for (var category in WidgetCategory.values) {
-      _controllers[category] = ExpansionTileController();
+      _controllers[category] = ExpansibleController();
     }
     _autoExpandCategoryForSelectedRoute();
   }
